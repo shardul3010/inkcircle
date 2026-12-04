@@ -1019,6 +1019,47 @@ a.btn { text-decoration: none; }
 .notify-offer > .ico { color: var(--red); flex: none; }
 .notify-offer .ibtn { width: 32px; height: 32px; }
 
+/* one-time news card on the desk */
+.news-card { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 22px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 6px; }
+.news-card .news-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--red-soft); color: var(--red); }
+.news-card h3 { margin: 0 0 4px; font-family: var(--display); font-size: 19px; }
+.news-card p { margin: 0 0 10px; color: var(--ink-2); max-width: 60ch; }
+
+/* genre templates: a row of index cards at the top of "New project", their ink on the top edge */
+.tpl-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.tpl {
+  flex: none; width: 140px; min-height: 78px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  text-align: left; padding: 9px 12px 9px; background: var(--card); color: var(--ink); cursor: pointer; scroll-snap-align: start;
+  border: 1px solid var(--line); border-top: 4px solid var(--tc, var(--line)); border-radius: 4px;
+}
+.tpl b { font-family: var(--display); font-size: 16.5px; line-height: 1.2; font-weight: 700; }
+.tpl small { color: var(--ink-2); font-size: 13px; }
+.tpl:hover { border-color: var(--ink-3); border-top-color: var(--tc, var(--ink-3)); }
+.tpl[aria-checked="true"] { border-color: var(--ink); border-top-color: var(--tc, var(--ink)); box-shadow: 0 0 0 1px var(--ink); }
+.tpl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+:root:lang(mr) .tpl b, :root:lang(hi) .tpl b { line-height: 1.4; font-size: 16px; }
+.tpl-info { margin-top: 4px; padding: 12px 14px; background: var(--card-2); border-radius: 4px; font-size: 15px; }
+.tpl-info p { margin: 0 0 6px; color: var(--ink-2); }
+.tpl-info ol { margin: 0; padding-left: 22px; }
+@media (min-width: 640px) { .tpl-info ol { columns: 2; column-gap: 28px; } }
+.tpl-info li { break-inside: avoid; }
+.tpl-info .check-row { margin-top: 10px; }
+
+/* the plan for a part: a card above the page, ruled in the plot-beat ink */
+.ed-plan {
+  max-width: 46rem; margin: 16px auto 0; display: flex; align-items: flex-start; gap: 6px;
+  padding: 10px 6px 10px 16px; background: var(--card); border-left: 3px solid var(--k-plot); border-radius: 3px;
+  color: var(--ink-2); font-size: 15px; line-height: 1.5;
+}
+.ed-plan .grow { flex: 1; min-width: 0; padding-top: 2px; }
+.ed-plan b { display: block; color: var(--ink); font-size: 13.5px; letter-spacing: .01em; }
+.ed-plan p { margin: 2px 0 0; }
+.ed-plan .ibtn { width: 34px; height: 34px; flex: none; }
+.ed-plan + .page { margin-top: 10px; }
+@media (min-width: 700px) { .ed-plan { margin-top: 30px; } .ed-plan + .page { margin-top: 12px; } }
+.ed.zen .ed-plan { display: none !important; }
+.r-plan { color: var(--ink-2); font-size: 14.5px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
 </style>
 </head>
 <body>
@@ -1525,7 +1566,7 @@ const People = {
       const w = await dget('writers/' + id);
       if (w) this.remember(id, w);
       else {
-        this.cache.set(id, { name: 'A writer', avatarUrl: initialsAvatar('', '#8892A6'), color: '#8892A6', at: Date.now() });
+        this.cache.set(id, { name: 'A writer', avatarUrl: initialsAvatar('', '#8892A6'), color: '#8892A6', at: Date.now(), unknown: true });
         // No profile yet, usually a writer who signed up seconds ago: look again shortly, a few times.
         const n = (this.tries.get(id) || 0) + 1;
         this.tries.set(id, n);
@@ -5503,6 +5544,270 @@ Object.assign(TR, {
 "Notifications are on while Inkcircle is open. They couldn't be set up for when it's closed; try again later from Settings.": [
 "Inkcircle उघडं असताना सूचना सुरू आहेत. ते बंद असतानासाठी त्या सुरू करता आल्या नाहीत; नंतर सेटिंग्जमधून पुन्हा प्रयत्न करा.",
 "Inkcircle खुला रहने पर सूचनाएँ चालू हैं। बंद होने पर के लिए इन्हें चालू नहीं किया जा सका; बाद में सेटिंग्स से फिर कोशिश करें।"
+],
+"New: notifications for your circles": [
+"नवीन: तुमच्या सर्कल्ससाठी सूचना",
+"नया: आपके सर्कलों के लिए सूचनाएँ"
+],
+"Get a buzz when someone writes in your circle or a sprint is about to start, even when Inkcircle is closed.": [
+"तुमच्या सर्कलमध्ये कोणी लिहिलं किंवा स्प्रिंट सुरू होणार असेल, तर Inkcircle बंद असतानाही सूचना मिळवा.",
+"आपके सर्कल में कोई लिखे या स्प्रिंट शुरू होने वाला हो, तो Inkcircle बंद होने पर भी सूचना पाएँ।"
+],
+"Get a buzz when someone writes in your circle or a sprint is about to start, even when Inkcircle is closed. On iPhone, add Inkcircle to your Home Screen first.": [
+"तुमच्या सर्कलमध्ये कोणी लिहिलं किंवा स्प्रिंट सुरू होणार असेल, तर Inkcircle बंद असतानाही सूचना मिळवा. iPhone वर आधी Inkcircle होम स्क्रीनवर जोडा.",
+"आपके सर्कल में कोई लिखे या स्प्रिंट शुरू होने वाला हो, तो Inkcircle बंद होने पर भी सूचना पाएँ। iPhone पर पहले Inkcircle को होम स्क्रीन पर जोड़ें।"
+],
+"Show me how": [
+"कसं ते दाखवा",
+"कैसे, दिखाइए"
+],
+"Circle emails": [
+"सर्कल ईमेल",
+"सर्कल ईमेल"
+],
+"Daily summary": [
+"दैनिक सारांश",
+"दैनिक सारांश"
+],
+"Weekly summary": [
+"साप्ताहिक सारांश",
+"साप्ताहिक सारांश"
+],
+"As it happens": [
+"घडेल तसं",
+"जैसे-जैसे हो"
+],
+"A daily summary": [
+"दररोजचा सारांश",
+"रोज़ का सारांश"
+],
+"A weekly summary": [
+"साप्ताहिक सारांश",
+"हफ़्ते का सारांश"
+],
+"One email a day with everything from your circles.": [
+"दिवसातून एक ईमेल, तुमच्या सर्कलमधल्या सगळ्या घडामोडींसह.",
+"दिन में एक ईमेल, आपके सर्कल की हर ख़बर के साथ।"
+],
+"An email soon after something happens, at most one an hour.": [
+"काही घडल्यावर थोड्याच वेळात एक ईमेल, तासाला जास्तीत जास्त एक.",
+"कुछ होने के थोड़ी देर बाद एक ईमेल, घंटे में ज़्यादा से ज़्यादा एक।"
+],
+"One email on Sundays with the week in your circles.": [
+"दर रविवारी एक ईमेल, तुमच्या सर्कलमधल्या आठवड्याचा आढावा.",
+"हर रविवार एक ईमेल, आपके सर्कल के पूरे हफ़्ते के साथ।"
+],
+"No emails from Inkcircle.": [
+"Inkcircle कडून कोणतेही ईमेल नाहीत.",
+"Inkcircle से कोई ईमेल नहीं।"
+],
+"How often": [
+"किती वेळा",
+"कितनी बार"
+],
+"When it arrives": [
+"तो कधी येईल",
+"यह कब आए"
+],
+"Morning, 8 AM": [
+"सकाळी 8 वाजता",
+"सुबह 8 बजे"
+],
+"Evening, 7 PM": [
+"संध्याकाळी 7 वाजता",
+"शाम 7 बजे"
+],
+"Hear about your circles by email: new messages, shared work, sprints and their results, new members, and notes on your writing.": [
+"तुमच्या सर्कलच्या बातम्या ईमेलवर मिळवा: नवे संदेश, शेअर केलेलं लेखन, स्प्रिंट आणि त्यांचे निकाल, नवे सदस्य, आणि तुमच्या लेखनावरच्या टिपा.",
+"अपने सर्कल की ख़बरें ईमेल पर पाएँ: नए संदेश, साझा किया काम, स्प्रिंट और उनके नतीजे, नए सदस्य, और आपके लेखन पर नोट।"
+],
+"Emails go to {0}. Other writers never see your address.": [
+"ईमेल {0} वर जातात. इतर लेखकांना तुमचा पत्ता कधीच दिसत नाही.",
+"ईमेल {0} पर जाते हैं। दूसरे लेखकों को आपका पता कभी नहीं दिखता।"
+],
+"Waiting for you to confirm. Open the email we sent to {0} and tap the button.": [
+"तुमच्या पुष्टीची वाट पाहत आहोत. आम्ही {0} वर पाठवलेला ईमेल उघडा आणि बटण दाबा.",
+"आपकी पुष्टि का इंतज़ार है। हमने {0} पर जो ईमेल भेजा है, उसे खोलें और बटन दबाएँ।"
+],
+"Almost done. Open the email we sent to {0} and tap the button to confirm.": [
+"जवळजवळ झालं. आम्ही {0} वर पाठवलेला ईमेल उघडा आणि पुष्टी करण्यासाठी बटण दाबा.",
+"लगभग हो गया। हमने {0} पर जो ईमेल भेजा है, उसे खोलें और पुष्टि के लिए बटन दबाएँ।"
+],
+"We already sent a confirmation to {0}. Check your inbox and your spam folder.": [
+"आम्ही {0} वर आधीच पुष्टीचा ईमेल पाठवला आहे. तुमचा इनबॉक्स आणि स्पॅम फोल्डर पाहा.",
+"हम {0} पर पुष्टि का ईमेल पहले ही भेज चुके हैं। अपना इनबॉक्स और स्पैम फ़ोल्डर देखें।"
+],
+"Circle emails are off.": [
+"सर्कल ईमेल बंद आहेत.",
+"सर्कल ईमेल बंद हैं।"
+],
+"Circle emails aren't set up for this Inkcircle yet.": [
+"या Inkcircle साठी सर्कल ईमेल अजून सुरू केलेले नाहीत.",
+"इस Inkcircle के लिए सर्कल ईमेल अभी चालू नहीं किए गए हैं।"
+],
+"Couldn't change your emails. Check your connection and try again.": [
+"तुमचे ईमेल बदलता आले नाहीत. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+"आपके ईमेल नहीं बदले जा सके। कनेक्शन जाँचें और फिर कोशिश करें।"
+],
+"Your account has no email address, so Inkcircle can't send you emails.": [
+"तुमच्या खात्याला ईमेल पत्ता नाही, म्हणून Inkcircle तुम्हाला ईमेल पाठवू शकत नाही.",
+"आपके खाते में ईमेल पता नहीं है, इसलिए Inkcircle आपको ईमेल नहीं भेज सकता।"
+],
+"Done. You'll get an email soon after something happens.": [
+"झालं. काही घडल्यावर थोड्याच वेळात तुम्हाला ईमेल येईल.",
+"हो गया। कुछ होने के थोड़ी देर बाद आपको ईमेल मिलेगा।"
+],
+"Done. Your daily summary arrives each evening at 7.": [
+"झालं. तुमचा दैनिक सारांश रोज संध्याकाळी 7 वाजता येईल.",
+"हो गया। आपका दैनिक सारांश हर शाम 7 बजे आएगा।"
+],
+"Done. Your daily summary arrives each morning at 8.": [
+"झालं. तुमचा दैनिक सारांश रोज सकाळी 8 वाजता येईल.",
+"हो गया। आपका दैनिक सारांश हर सुबह 8 बजे आएगा।"
+],
+"Done. Your weekly summary arrives on Sunday evenings.": [
+"झालं. तुमचा साप्ताहिक सारांश दर रविवारी संध्याकाळी येईल.",
+"हो गया। आपका साप्ताहिक सारांश हर रविवार शाम को आएगा।"
+],
+"Done. Your weekly summary arrives on Sunday mornings.": [
+"झालं. तुमचा साप्ताहिक सारांश दर रविवारी सकाळी येईल.",
+"हो गया। आपका साप्ताहिक सारांश हर रविवार सुबह आएगा।"
+],
+"New: your circles by email": [
+"नवं: तुमची सर्कल्स ईमेलवर",
+"नया: आपके सर्कल ईमेल पर"
+],
+"One short email each evening with new messages, shared work, sprint results and notes on your writing. Change or stop it any time.": [
+"रोज संध्याकाळी एक छोटा ईमेल: नवे संदेश, शेअर केलेलं लेखन, स्प्रिंटचे निकाल आणि तुमच्या लेखनावरच्या टिपा. कधीही बदला किंवा थांबवा.",
+"हर शाम एक छोटा ईमेल: नए संदेश, साझा किया काम, स्प्रिंट के नतीजे और आपके लेखन पर नोट। कभी भी बदलें या बंद करें।"
+],
+"Send me a daily summary": [
+"मला दैनिक सारांश पाठवा",
+"मुझे दैनिक सारांश भेजें"
+],
+"Choose how often": [
+"किती वेळा ते निवडा",
+"कितनी बार, यह चुनें"
+],
+"Notifications and emails": [
+"सूचना आणि ईमेल",
+"सूचनाएँ और ईमेल"
+],
+"If you turn on notifications or circle emails, a small Inkcircle service on Cloudflare keeps what it needs to send them: the address of your device for notifications, and for emails your email address, your language and how often you want them.": [
+"तुम्ही सूचना किंवा सर्कल ईमेल सुरू केले, तर Cloudflare वरची Inkcircle ची एक छोटी सेवा ते पाठवण्यासाठी लागणारी माहिती ठेवते: सूचनांसाठी तुमच्या डिव्हाइसचा पत्ता, आणि ईमेलसाठी तुमचा ईमेल पत्ता, तुमची भाषा आणि ते तुम्हाला किती वेळा हवे आहेत.",
+"अगर आप सूचनाएँ या सर्कल ईमेल चालू करते हैं, तो Cloudflare पर Inkcircle की एक छोटी सेवा उन्हें भेजने के लिए ज़रूरी जानकारी रखती है: सूचनाओं के लिए आपके डिवाइस का पता, और ईमेल के लिए आपका ईमेल पता, आपकी भाषा और आप उन्हें कितनी बार चाहते हैं।"
+],
+"Circle emails go only to members of the circle. They can include other members' names, short parts of their messages and notes, and the titles of work they shared. Emails are sent through Resend, an email delivery service.": [
+"सर्कल ईमेल फक्त त्या सर्कलच्या सदस्यांनाच जातात. त्यात इतर सदस्यांची नावं, त्यांच्या संदेशांचे आणि टिपांचे छोटे भाग, आणि त्यांनी शेअर केलेल्या लेखनाची शीर्षकं असू शकतात. ईमेल Resend या ईमेल पोहोचवणाऱ्या सेवेमार्फत पाठवले जातात.",
+"सर्कल ईमेल सिर्फ़ उस सर्कल के सदस्यों को जाते हैं। उनमें दूसरे सदस्यों के नाम, उनके संदेशों और नोट के छोटे हिस्से, और उनके साझा किए काम के शीर्षक हो सकते हैं। ईमेल Resend नाम की ईमेल पहुँचाने वाली सेवा से भेजे जाते हैं।"
+],
+"You can turn emails off in Settings or with the link at the end of any email. That deletes your email address from the service.": [
+"सेटिंग्जमधून किंवा कोणत्याही ईमेलच्या शेवटच्या लिंकने तुम्ही ईमेल बंद करू शकता. त्यामुळे त्या सेवेतून तुमचा ईमेल पत्ता काढून टाकला जातो.",
+"आप सेटिंग्स से या किसी भी ईमेल के आख़िर में दिए लिंक से ईमेल बंद कर सकते हैं। इससे उस सेवा से आपका ईमेल पता मिटा दिया जाता है।"
+],
+"Genre template": [
+"लेखनप्रकाराचा साचा",
+"विधा का साँचा"
+],
+"Genre templates": [
+"लेखनप्रकारांचे साचे",
+"विधाओं के साँचे"
+],
+"Mystery, romance, fantasy and more, with a plan for every part.": [
+"रहस्यकथा, प्रेमकथा, फँटसी आणि आणखी बरंच, प्रत्येक भागाच्या आराखड्यासह.",
+"रहस्य, प्रेम कहानी, फ़ैंटेसी और भी बहुत कुछ, हर हिस्से की योजना के साथ।"
+],
+"Start from": [
+"सुरुवात कशापासून",
+"किससे शुरू करें"
+],
+"Start from a genre template": [
+"लेखनप्रकाराच्या साच्याने सुरुवात करा",
+"विधा के साँचे से शुरू करें"
+],
+"Blank page": [
+"कोरं पान",
+"कोरा पन्ना"
+],
+"Start from nothing": [
+"शून्यापासून सुरुवात",
+"शून्य से शुरुआत"
+],
+"A genre template names the parts, gives each one a plan, and can set up a plot board.": [
+"लेखनप्रकाराचा साचा भागांना नावं देतो, प्रत्येक भागासाठी आराखडा देतो, आणि कथानकाचा बोर्डही तयार करू शकतो.",
+"विधा का साँचा हिस्सों के नाम रखता है, हर हिस्से के लिए एक योजना देता है, और कथानक का बोर्ड भी बना सकता है।"
+],
+"Also make a plot board with the beats and the characters": [
+"कथानकाचे टप्पे आणि पात्रं असलेला बोर्डही तयार करा",
+"कथानक के मोड़ और पात्रों वाला बोर्ड भी बनाएँ"
+],
+"Setting up your project…": [
+"तुमचा प्रोजेक्ट तयार होत आहे…",
+"आपका प्रोजेक्ट तैयार हो रहा है…"
+],
+"Your {0} is ready: {1} with a plan for each, and a plot board.": [
+"{0} तयार आहे: प्रत्येकासाठी आराखडा असलेले {1}, आणि कथानकाचा बोर्ड.",
+"{0} तैयार है: हर एक की योजना के साथ {1}, और कथानक का बोर्ड।"
+],
+"Your {0} is ready: {1} with a plan for each.": [
+"{0} तयार आहे: प्रत्येकासाठी आराखडा असलेले {1}.",
+"{0} तैयार है: हर एक की योजना के साथ {1}।"
+],
+"{0}: plot": [
+"{0}: कथानक",
+"{0}: कथानक"
+],
+"Plan": [
+"आराखडा",
+"योजना"
+],
+"Plan for this part": [
+"या भागाचा आराखडा",
+"इस हिस्से की योजना"
+],
+"Edit the plan": [
+"आराखडा बदला",
+"योजना बदलें"
+],
+"Hide the plan": [
+"आराखडा लपवा",
+"योजना छिपाएँ"
+],
+"Show the plan": [
+"आराखडा दाखवा",
+"योजना दिखाएँ"
+],
+"Add a plan for this part": [
+"या भागासाठी आराखडा जोडा",
+"इस हिस्से के लिए योजना जोड़ें"
+],
+"Save plan": [
+"आराखडा सेव्ह करा",
+"योजना सेव करें"
+],
+"Plan saved.": [
+"आराखडा सेव्ह केला.",
+"योजना सेव हो गई।"
+],
+"Plan removed.": [
+"आराखडा काढला.",
+"योजना हटा दी गई।"
+],
+"Plan hidden. Bring it back from the More menu.": [
+"आराखडा लपवला. “आणखी” मेनूमधून तो परत आणता येईल.",
+"योजना छिपा दी गई। “और” मेन्यू से इसे वापस ला सकते हैं।"
+],
+"What happens in this part, and why does it matter?": [
+"या भागात काय घडतं, आणि ते का महत्त्वाचं आहे?",
+"इस हिस्से में क्या होता है, और यह क्यों मायने रखता है?"
+],
+"Shown above the page, to you and your co-authors.": [
+"हा पानाच्या वर, तुम्हाला आणि सहलेखकांना दिसतो.",
+"यह पन्ने के ऊपर, आपको और सह-लेखकों को दिखती है।"
+],
+"English": [
+"English",
+"English"
 ]
 });
 Object.assign(NOUNS, {"word": {"mr": ["शब्द", "शब्द"], "hi": ["शब्द", "शब्द"]}, "member": {"mr": ["सदस्य", "सदस्य"], "hi": ["सदस्य", "सदस्य"]}, "writer": {"mr": ["लेखक", "लेखक"], "hi": ["लेखक", "लेखक"]}, "card": {"mr": ["कार्ड", "कार्डं"], "hi": ["कार्ड", "कार्ड"]}, "part": {"mr": ["भाग", "भाग"], "hi": ["हिस्सा", "हिस्से"]}});
@@ -6093,6 +6398,7 @@ function swatchGroup(value) {
   const paint = () => Array.from(wrap.children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
   paint();
   wrap.get = () => cur;
+  wrap.set = v => { cur = inkIdx(v); paint(); };
   return wrap;
 }
 function visPicker(vis, circleId) {
@@ -6280,6 +6586,7 @@ function openSettings() {
     h('div', { class: 'pick-list', style: { marginTop: '6px' } },
       opt('user', 'Your profile', 'Pen name, bio and what you write', () => openProfile(meId())),
       opt('bell', 'Notifications', NOTIFY_LABEL[notifyState()], () => (notifyState() === 'on' ? disableNotify() : notifyState() === 'open' && pushReady() ? enableNotify() : notifyOn() ? disableNotify() : enableNotify())),
+      cmailReady() && cmailPref() !== 'na' ? opt('mail', 'Circle emails', CMAIL_LABEL[(CMAIL.status && CMAIL.status.mode) || cmailPref()] || 'Off', () => cmailSheet()) : null,
       installReady() ? opt('download', 'Install Inkcircle', 'Put it on your home screen like an app', () => installApp()) : null,
       blockedList().length ? opt('lock', 'Blocked writers', plural(blockedList().length, 'writer'), () => blockedSheet()) : null,
       opt('download', 'Export my writing', 'Every project you write in, as one Markdown file', () => exportAll()),
@@ -6296,8 +6603,8 @@ function langPicker() {
 
 // ---------- report and block ----------
 const blockedList = () => Object.keys((S.state && S.state.blocked) || {}).filter(k => S.state.blocked[k]);
-function blockWriter(uid) { patchState({ blocked: { [uid]: true } }); emitChange('people'); toast(fmt('You blocked {0}.', People.name(uid))); setTimeout(() => syncPush(true), 500); }
-function unblockWriter(uid) { patchState({ blocked: { [uid]: DEL } }); emitChange('people'); toast(fmt('You unblocked {0}.', People.name(uid))); setTimeout(() => syncPush(true), 500); }
+function blockWriter(uid) { patchState({ blocked: { [uid]: true } }); emitChange('people'); toast(fmt('You blocked {0}.', People.name(uid))); setTimeout(() => { syncPush(true); syncCmail(); }, 500); }
+function unblockWriter(uid) { patchState({ blocked: { [uid]: DEL } }); emitChange('people'); toast(fmt('You unblocked {0}.', People.name(uid))); setTimeout(() => { syncPush(true); syncCmail(); }, 500); }
 function blockSheet(uid) {
   const s = openSheet({
     title: fmt('Block {0}?', People.name(uid)),
@@ -6427,7 +6734,7 @@ async function pushCall(path, body) {
   try {
     const tok = P.auth && P.auth.token ? await P.auth.token() : '';
     if (!tok) return null;
-    const r = await fetch(P.pushUrl + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body || {}) });
+    const r = await fetch(P.pushUrl + path, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body || {}) });
     return r.ok ? await r.json().catch(() => ({})) : null;
   } catch (e) { return null; }
 }
@@ -6496,6 +6803,23 @@ async function disableNotify() {
   toast('Notifications are off.');
   emitChange('notify');
 }
+// A one-time card on the desk, so writers already in circles hear about notifications.
+function notifyNews() {
+  let seen = false;
+  try { seen = localStorage.getItem('ink-news-notify') === '1'; } catch (e) { /* ignore */ }
+  const st = notifySupported() ? notifyState() : 'unsupported';
+  if (seen || P.mode !== 'firebase' || !pushReady() || !['off', 'open', 'ios'].includes(st) || !myCircles().some(c => memberState(meId(), c) === 'member')) return null;
+  const done = () => { try { localStorage.setItem('ink-news-notify', '1'); } catch (e) { /* ignore */ } card.remove(); };
+  const card = h('section', { class: 'news-card' },
+    h('span', { class: 'news-ico' }, icon('bell')),
+    h('div', { class: 'grow' },
+      h('h3', { text: 'New: notifications for your circles' }),
+      h('p', { text: st === 'ios' ? 'Get a buzz when someone writes in your circle or a sprint is about to start, even when Inkcircle is closed. On iPhone, add Inkcircle to your Home Screen first.' : 'Get a buzz when someone writes in your circle or a sprint is about to start, even when Inkcircle is closed.' }),
+      h('div', { class: 'acts-row' },
+        st === 'ios' ? btn('Show me how', () => { done(); installApp(); }, 'dark small') : btn('Turn on', async () => { if (await enableNotify()) done(); }, 'primary small', 'bell'),
+        btn('Not now', done, 'ghost small'))));
+  return card;
+}
 async function showNote(title, body, hash, tag) {
   if (!notifyOn()) return;
   const opts = { body, tag, icon: P.site ? 'icon-192.png' : undefined, data: { hash }, renotify: true };
@@ -6507,6 +6831,170 @@ async function showNote(title, body, hash, tag) {
     const n = new Notification(title, opts);
     n.onclick = () => { try { window.focus(); } catch (e) { /* ignore */ } location.hash = hash; n.close(); };
   } catch (e) { /* this browser only allows notifications from an installed app */ }
+}
+// ---------- circle emails ----------
+// A summary of what happened in your circles, sent by the Inkcircle Worker: each day, each week, or soon after it happens.
+// The address comes from your sign-in. Other writers never see it.
+const CMAIL = { status: null, loading: null };
+const cmailReady = () => !!(P.pushUrl && P.mode === 'firebase' && P.me && P.me.email);
+function cmailPref() { try { return localStorage.getItem('ink-cmail') || ''; } catch (e) { return ''; } }
+const myTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+const cmailSig = () => JSON.stringify([LANG, myTz(), blockedList().sort()]);
+// Like pushCall, but keeps the Worker's answer when it says no, so the app can say why.
+async function mailCall(path, body) {
+  if (!P.pushUrl) return null;
+  try {
+    const tok = P.auth && P.auth.token ? await P.auth.token() : '';
+    if (!tok) return null;
+    const r = await fetch(P.pushUrl + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body || {}) });
+    const data = await r.json().catch(() => ({}));
+    return Object.assign({}, data, { httpOk: r.ok });
+  } catch (e) { return null; }
+}
+function keepCmailStatus(r) {
+  CMAIL.status = r;
+  try { localStorage.setItem('ink-cmail', r.available === false ? 'na' : r.mode || 'off'); } catch (e) { /* ignore */ }
+  emitChange('email');
+}
+async function cmailStatus(force) {
+  if (!cmailReady()) return null;
+  if (CMAIL.status && !force) return CMAIL.status;
+  if (!CMAIL.loading) {
+    CMAIL.loading = mailCall('/email/status', {}).then(r => {
+      CMAIL.loading = null;
+      if (r && r.ok) keepCmailStatus(r);
+      return CMAIL.status;
+    });
+  }
+  return CMAIL.loading;
+}
+async function saveCmail(mode, hour) {
+  const r = await mailCall('/email', { mode, hour, lang: LANG, tz: myTz(), blocked: blockedList() });
+  if (!r || !r.ok) {
+    toast(r && r.error === 'no email' ? "Your account has no email address, so Inkcircle can't send you emails." : "Couldn't change your emails. Check your connection and try again.", { kind: 'error', ms: 6000 });
+    return null;
+  }
+  keepCmailStatus(r);
+  try { localStorage.setItem('ink-cmail-sig', cmailSig()); } catch (e) { /* ignore */ }
+  return r;
+}
+// Keeps the Worker's copy of your language, time zone and blocked writers up to date. It never turns emails on.
+async function syncCmail() {
+  const st = await cmailStatus(true);
+  if (!st || !st.available || !st.mode || st.mode === 'off') return;
+  let old = '';
+  try { old = localStorage.getItem('ink-cmail-sig') || ''; } catch (e) { /* ignore */ }
+  if (old === cmailSig()) return;
+  const r = await mailCall('/email', { mode: st.mode, hour: st.hour, lang: LANG, tz: myTz(), blocked: blockedList(), keep: true });
+  if (r && r.ok) { try { localStorage.setItem('ink-cmail-sig', cmailSig()); } catch (e) { /* ignore */ } }
+}
+const CMAIL_MODES = [
+  ['daily', 'A daily summary', 'One email a day with everything from your circles.', 'mail'],
+  ['hourly', 'As it happens', 'An email soon after something happens, at most one an hour.', 'bell'],
+  ['weekly', 'A weekly summary', 'One email on Sundays with the week in your circles.', 'book'],
+  ['off', 'Off', 'No emails from Inkcircle.', 'close'],
+];
+const CMAIL_LABEL = { daily: 'Daily summary', hourly: 'As it happens', weekly: 'Weekly summary', off: 'Off' };
+function cmailDone(r, mode, hour) {
+  if (mode === 'off') { toast('Circle emails are off.'); return; }
+  if (r.confirm) {
+    toast(r.wait ? fmt('We already sent a confirmation to {0}. Check your inbox and your spam folder.', P.me.email)
+      : fmt('Almost done. Open the email we sent to {0} and tap the button to confirm.', P.me.email), { ms: 9000 });
+    return;
+  }
+  toast(mode === 'hourly' ? "Done. You'll get an email soon after something happens."
+    : mode === 'weekly' ? (hour === 8 ? 'Done. Your weekly summary arrives on Sunday mornings.' : 'Done. Your weekly summary arrives on Sunday evenings.')
+      : hour === 8 ? 'Done. Your daily summary arrives each morning at 8.' : 'Done. Your daily summary arrives each evening at 7.');
+}
+function cmailSheet() {
+  if (!cmailReady()) return;
+  const st = CMAIL.status || {};
+  let mode = st.mode && st.mode !== 'off' ? st.mode : 'daily';
+  let hour = Number(st.hour) === 8 ? 8 : 19;
+  const radios = h('div', { class: 'radios', role: 'radiogroup', 'aria-label': 'How often' }, CMAIL_MODES.map(([v, t, sub, ic]) => h('button', {
+    type: 'button', class: 'radio', role: 'radio', dataset: { v }, onClick: () => { mode = v; paint(); },
+  }, icon(ic), h('span', null, h('b', { text: t }), h('small', { text: sub })))));
+  const time = chipGroup([['8', 'Morning, 8 AM'], ['19', 'Evening, 7 PM']], String(hour), { onChange: v => { hour = Number(v); } });
+  const timeRow = group('When it arrives', time);
+  const pending = h('p', { class: 'small', style: { margin: '10px 0 0', color: 'var(--red)' } });
+  const paint = () => {
+    for (const b of radios.children) b.setAttribute('aria-checked', String(b.dataset.v === mode));
+    timeRow.style.display = mode === 'daily' || mode === 'weekly' ? '' : 'none';
+    pending.textContent = CMAIL.status && CMAIL.status.confirm && mode !== 'off' ? fmt('Waiting for you to confirm. Open the email we sent to {0} and tap the button.', P.me.email) : '';
+  };
+  const body = h('div', null,
+    h('p', { class: 'muted', style: { marginTop: '0' }, text: 'Hear about your circles by email: new messages, shared work, sprints and their results, new members, and notes on your writing.' }),
+    group('How often', radios), timeRow,
+    h('p', { class: 'hint', style: { margin: '2px 0 0' }, raw: fmt('Emails go to {0}. Other writers never see your address.', P.me.email) }),
+    pending);
+  paint();
+  const save = async () => {
+    const r = await saveCmail(mode, hour);
+    if (!r) return;
+    s.close();
+    cmailDone(r, mode, hour);
+  };
+  const s = openSheet({ title: 'Circle emails', body, actions: [btn('Cancel', () => s.close(), 'ghost'), btn('Save', save, 'primary')] });
+  cmailStatus(true).then(x => {
+    if (!x) return;
+    if (x.available === false) { s.close(); toast("Circle emails aren't set up for this Inkcircle yet."); return; }
+    if (x.mode && x.mode !== 'off' && !st.mode) { mode = x.mode; hour = Number(x.hour) === 8 ? 8 : 19; time.set(String(hour)); }
+    paint();
+  });
+}
+// A one-time card on the desk, for writers in a circle who haven't chosen yet.
+function cmailNews() {
+  if (!cmailReady() || cmailPref() !== 'off') return null;
+  let seen = false;
+  try { seen = localStorage.getItem('ink-news-cmail') === '1'; } catch (e) { /* ignore */ }
+  if (seen || !myCircles().some(c => memberState(meId(), c) === 'member')) return null;
+  const done = () => { try { localStorage.setItem('ink-news-cmail', '1'); } catch (e) { /* ignore */ } card.remove(); };
+  const card = h('section', { class: 'news-card' },
+    h('span', { class: 'news-ico' }, icon('mail')),
+    h('div', { class: 'grow' },
+      h('h3', { text: 'New: your circles by email' }),
+      h('p', { text: 'One short email each evening with new messages, shared work, sprint results and notes on your writing. Change or stop it any time.' }),
+      h('div', { class: 'acts-row' },
+        btn('Send me a daily summary', async () => { const r = await saveCmail('daily', 19); if (r) { done(); cmailDone(r, 'daily', 19); } }, 'primary small', 'mail'),
+        btn('Choose how often', () => { done(); cmailSheet(); }, 'ghost small'),
+        btn('Not now', done, 'ghost small'))));
+  return card;
+}
+
+// ---------- circle activity, kept by the Worker for the emails ----------
+// The Worker checks each one against Firestore, so if the write was still on its way, it asks again once.
+async function mailEvent(body) {
+  if (!P.pushUrl || P.mode !== 'firebase') return;
+  if (!await pushCall('/event', body)) setTimeout(() => pushCall('/event', body), 4000);
+}
+// Words written and cards added are added up and sent at most every 10 minutes, and when you leave the page.
+const EVQ = new Map();
+function queueEvent(key, body, n) {
+  if (!P.pushUrl || P.mode !== 'firebase' || !(n > 0)) return;
+  const cur = EVQ.get(key) || { body, n: 0, t: null };
+  cur.n += n;
+  if (!cur.t) cur.t = setTimeout(() => flushEvent(key), 10 * 60000);
+  EVQ.set(key, cur);
+}
+function flushEvent(key) {
+  const cur = EVQ.get(key);
+  if (!cur) return;
+  EVQ.delete(key);
+  clearTimeout(cur.t);
+  mailEvent(Object.assign({}, cur.body, { n: cur.n }));
+}
+function flushEvents() { for (const k of Array.from(EVQ.keys())) flushEvent(k); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushEvents(); });
+
+// A new member's name may still be loading: wait a moment for it rather than saying "A writer".
+function withName(uid, fn, tries = 0) {
+  const g = People.get(uid);
+  if ((g.pending || g.unknown) && tries < 10) {
+    if (g.unknown && tries % 3 === 0) People.request(uid);
+    setTimeout(() => withName(uid, fn, tries + 1), 300);
+    return;
+  }
+  fn(g.name);
 }
 function watchingCircle(cid, tab) {
   return !document.hidden && current && current.name === (tab === 'pad' ? 'pad' : 'circle') && current.params && current.params[0] === cid
@@ -6522,7 +7010,7 @@ function checkNotify() {
     if (base === undefined) NOTIFY.base.set(c.id, Math.max(at, NOTIFY.started));
     else if (at > base) {
       NOTIFY.base.set(c.id, at);
-      if (!pushOn() && l.by !== meId() && !isBlocked(l.by) && !watchingCircle(c.id, 'chat')) showNote(str(c.name, 60), People.name(l.by) + ': ' + lastText(l), '#c-' + c.id, 'c-' + c.id);
+      if (!pushOn() && l.by !== meId() && !isBlocked(l.by) && !watchingCircle(c.id, 'chat')) withName(l.by, name => showNote(str(c.name, 60), name + ': ' + lastText(l), '#c-' + c.id, 'c-' + c.id));
     }
     const sp = sprintOf(c);
     if (sp && sp.running && sp.at > NOTIFY.started && !NOTIFY.sprints.has(sp.id)) {
@@ -6596,6 +7084,15 @@ function route() {
     else { try { localStorage.setItem('ink-invite', jm[1]); } catch (e) { /* ignore */ } }
   }
   if (hs === '#privacy') { showView('privacy', []); return; }
+  // Links from emails and posts: #emails opens the email settings, #templates the genre templates.
+  if (hs === '#emails' || hs === '#templates') {
+    if (!signedIn()) { try { localStorage.setItem('ink-next', hs); } catch (e) { /* ignore */ } showView('landing', []); return; }
+    const emails = hs === '#emails';
+    try { history.replaceState(null, '', emails ? '#desk' : '#write'); } catch (e) { /* ignore */ }
+    showView(emails ? 'desk' : 'write', []);
+    setTimeout(() => { if (!emails) templateSheet(); else if (cmailReady()) cmailSheet(); }, 350);
+    return;
+  }
   if (!signedIn()) { showView('landing', []); return; }
   let name = 'desk', params = [];
   for (const [re, n] of ROUTES) { const m = hs.match(re); if (m) { name = n; params = m.slice(1).filter(x => x !== undefined); break; } }
@@ -6776,6 +7273,10 @@ Views.privacy = {
           'Inkcircle has no advertising and no tracking for advertisers.'),
         sec('Where it is kept',
           'Sign-in and storage are provided by Google Firebase. Your work is stored on Google Cloud servers. The person who runs Inkcircle can access the database to keep the service working and to act on reports.'),
+        sec('Notifications and emails',
+          'If you turn on notifications or circle emails, a small Inkcircle service on Cloudflare keeps what it needs to send them: the address of your device for notifications, and for emails your email address, your language and how often you want them.',
+          'Circle emails go only to members of the circle. They can include other members\' names, short parts of their messages and notes, and the titles of work they shared. Emails are sent through Resend, an email delivery service.',
+          'You can turn emails off in Settings or with the link at the end of any email. That deletes your email address from the service.'),
         sec('Be a good circle member',
           'Post only work that is yours to share. No harassment, hate, threats or spam.',
           'You can report a message or a writer, and block a writer, from their profile or from any message. Reports go to the person who runs Inkcircle. Accounts that break these rules can be removed.'),
@@ -6965,7 +7466,9 @@ async function syncShelf(type, item, before) {
   const was = before && visOf(before.vis) === 'circle' && before.circle ? before.circle : null;
   const now = visOf(item.vis) === 'circle' && item.circle ? item.circle : null;
   if (was && was !== now) await ddel(`circles/${was}/shelf/${type}-${item.id}`, true);
-  if (now && isMember(meId(), now)) await dset(`circles/${now}/shelf/${type}-${item.id}`, { type, id: item.id, title: str(item.title, 100), by: meId(), at: Date.now() }, true);
+  if (now && isMember(meId(), now) && await dset(`circles/${now}/shelf/${type}-${item.id}`, { type, id: item.id, title: str(item.title, 100), by: meId(), at: Date.now() }, true)) {
+    if (now !== was) mailEvent({ kind: 'shelf', circle: now, type, id: item.id });
+  }
 }
 
 function projectRow(p) {
@@ -7011,6 +7514,7 @@ function newMenu() {
   const s = openSheet({
     title: 'Start something', body: h('div', { class: 'pick-list' },
       opt('write', 'Project', 'A manuscript with chapters: a novel, stories, poems, a script.', () => newProjectSheet()),
+      opt('book', 'Genre template', 'Mystery, romance, fantasy and more, with a plan for every part.', () => templateSheet()),
       opt('board', 'Brainstorm board', 'Index cards for characters, places and plot.', () => newBoardSheet()),
       opt('brush', 'Sketch', 'Draw a character, a map or a scene.', () => go('#draw')),
       opt('circles', 'Circle', 'A group to write, share and sprint with.', () => newCircleSheet())),
@@ -7033,29 +7537,55 @@ function projectForm(p) {
     return { title: title.value.trim().slice(0, 140), kind: kind.get(), logline: logline.value.trim().slice(0, 300), goal: clamp(parseInt(goal.value, 10) || GOALS[kind.get()] || 10000, 100, 2000000), vis: v.vis, circle: v.circle, color: color.get() };
   };
   el.titleIn = title;
+  // A genre template sets the kind, the goal and the cover ink, and shows its logline pattern.
+  el.applyTemplate = t => {
+    logline.placeholder = t ? tplText(t).logline : T('In a sentence or two, what is it about?');
+    if (!t) return;
+    kind.set(t.kind);
+    if (!goalTouched) goal.value = String(t.goal);
+    color.set(t.ink);
+  };
   return el;
 }
-async function createChapter(pid, title, order, html = '', words = 0) {
+async function createChapter(pid, title, order, html = '', words = 0, plan = '') {
   const id = newId(), now = Date.now();
-  const ok = await dset(`projects/${pid}/chapters/${id}`, { title, order, words, created: now, updated: now, updatedBy: meId() });
+  const ok = await dset(`projects/${pid}/chapters/${id}`, Object.assign({ title, order, words, created: now, updated: now, updatedBy: meId() }, plan ? { plan: str(plan, 600) } : {}));
   if (!ok) return null;
   await dset(`projects/${pid}/bodies/${id}`, { html, updated: now, updatedBy: meId() });
   return id;
 }
 function newProjectSheet(preset = {}) {
   const form = projectForm(Object.assign({ vis: preset.circle ? 'circle' : 'private' }, preset));
+  const picker = templatePicker(tplById(preset.template), t => form.applyTemplate(t));
+  form.applyTemplate(picker.get());
+  let busy = false;
   const create = async () => {
+    if (busy) return;
     const d = form.read();
     if (!d.title) { form.titleIn.focus(); toast('Give your project a working title.'); return; }
+    const tpl = picker.get();
     const id = newId(), now = Date.now();
-    const doc = Object.assign(d, { owner: meId(), members: [meId()], words: 0, created: now, updated: now, updatedBy: meId() });
-    if (!await dset('projects/' + id, doc)) return;
+    const doc = Object.assign(d, { owner: meId(), members: [meId()], words: 0, created: now, updated: now, updatedBy: meId() }, tpl ? { genre: tpl.id } : {});
+    busy = true;
+    if (!await dset('projects/' + id, doc)) { busy = false; return; }
+    if (tpl) {
+      const L = tplText(tpl);
+      s.setTitle('Setting up your project…');
+      await applyTemplate(Object.assign({ id }, doc), L, picker.withBoard());
+      syncShelf('project', Object.assign({ id }, doc), null);
+      s.close();
+      go('#p-' + id);
+      toast(picker.withBoard() ? fmt('Your {0} is ready: {1} with a plan for each, and a plot board.', L.name, plural(L.parts.length, 'part')) : fmt('Your {0} is ready: {1} with a plan for each.', L.name, plural(L.parts.length, 'part')), { ms: 6000 });
+      return;
+    }
     const ch = await createChapter(id, chapterLabel(d.kind, 1), 1);
     syncShelf('project', Object.assign({ id }, doc), null);
     s.close();
     go(ch ? `#ch-${id}-${ch}` : '#p-' + id);
   };
-  const s = openSheet({ title: 'New project', body: form, actions: [btn('Cancel', () => s.close(), 'ghost'), btn('Create and start writing', create, 'primary')] });
+  const body = h('div', null, group('Start from', picker, 'A genre template names the parts, gives each one a plan, and can set up a plot board.'), form);
+  const s = openSheet({ title: preset.pick ? 'Start from a genre template' : 'New project', body, actions: [btn('Cancel', () => s.close(), 'ghost'), btn('Create and start writing', create, 'primary')] });
+  if (preset.template) requestAnimationFrame(() => picker.scrollToPick());
 }
 function projectSettings(p, chapters, notes) {
   const form = projectForm(p);
@@ -7219,6 +7749,8 @@ Views.desk = {
     wrap.appendChild(h('div', { class: 'vh' },
       h('div', { class: 'greet' }, h('h1', { raw: name ? fmt('{0}, {1}.', T(greet), name) : T(greet) + '.' }), this.todayLine()),
       h('div', { class: 'acts hide-sm' }, btn('New', newMenu, 'primary', 'plus'))));
+    const news = notifyNews() || cmailNews();
+    if (news) wrap.appendChild(news);
     const left = h('div');
     left.appendChild(S.ready.has('projects') ? this.hero() : h('article', { class: 'ms' }, skeleton(2)));
     const mineP = visibleProjects().filter(x => isItemMember(x));
@@ -7318,14 +7850,14 @@ Views.write = {
     const labels = { mine: 'Yours', circles: 'From your circles', open: 'Open to everyone' };
     const wrap = h('div', { class: 'wrap' });
     wrap.appendChild(h('div', { class: 'vh' }, h('div', null, h('h1', { text: 'Write' }), h('p', { class: 'sub', text: 'Your manuscripts, and the ones your circles are sharing.' })),
-      h('div', { class: 'acts hide-sm' }, btn('New project', () => newProjectSheet(), 'primary', 'plus'))));
+      h('div', { class: 'acts hide-sm' }, btn('Genre templates', () => templateSheet(), 'ghost', 'book'), btn('New project', () => newProjectSheet(), 'primary', 'plus'))));
     wrap.appendChild(h('div', { class: 'chips', style: { marginBottom: '16px' } }, Object.keys(sets).map(k => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(this.filter === k), onClick: () => { this.filter = k; this.render(); } }, labels[k], k === 'mine' || (k === 'circles' && this.shelfDone) || (k === 'open' && S.projects.ready('open')) ? h('span', { class: 'n', text: String(sets[k].length) }) : null))));
     const list = sets[this.filter] || [];
     const loading = !S.ready.has('projects') || (this.filter === 'open' && !S.projects.ready('open')) || (this.filter === 'circles' && !this.shelfDone);
     if (loading && !list.length) wrap.appendChild(skeleton(3));
     else if (!list.length) {
       wrap.appendChild(this.filter === 'mine'
-        ? emptyState('No projects yet. Start one: a novel, a poem cycle, a comic, anything with pages.', 'write', btn('New project', () => newProjectSheet(), 'dark', 'plus'), btn('Add the example story', async () => { const { pid } = await writeExampleStory({ owner: meId(), members: [], vis: 'private', quiet: false }); go('#p-' + pid); }, 'ghost'))
+        ? emptyState('No projects yet. Start one: a novel, a poem cycle, a comic, anything with pages.', 'write', btn('New project', () => newProjectSheet(), 'dark', 'plus'), btn('Start from a genre template', () => templateSheet(), 'ghost', 'book'), btn('Add the example story', async () => { const { pid } = await writeExampleStory({ owner: meId(), members: [], vis: 'private', quiet: false }); go('#p-' + pid); }, 'ghost'))
         : emptyState(this.filter === 'circles' ? 'When writers in your circles share projects with the circle, they show up here.' : 'Nothing is open to everyone yet. Projects set to "Everyone on Inkcircle" appear here.', 'write'));
     } else wrap.appendChild(h('div', { class: 'rows' }, list.map(projectRow)));
     fill(this.el, wrap);
@@ -7384,6 +7916,7 @@ Views.project = {
         h('span', { class: 'chapter-n', text: String(i + 1) }),
         h('span', { class: 'grow' },
           h('div', { class: 'r-title', style: { fontSize: '18.5px' }, raw: str(ch.title, 140) || T('Untitled') }),
+          ch.plan && editable ? h('div', { class: 'r-plan', raw: str(ch.plan, 600) }) : null,
           h('div', { class: 'r-meta', text: plural(Number(ch.words) || 0, 'word') + (ch.updated && ch.words ? ', ' + (!ch.updatedBy ? fmt('edited {0}', ago(ch.updated)) : ch.updatedBy === meId() ? fmt('edited {0} by you', ago(ch.updated)) : fmt('edited {0} by {1}', ago(ch.updated), People.name(ch.updatedBy))) : '') }),
           writer ? h('div', { class: 'live', style: { marginTop: '4px' }, text: fmt('{0} is writing here', People.name(writer)) }) : null),
         loves.get(ch.id) ? h('span', { class: 'loves-n', title: 'Readers who loved this part' }, icon('heart'), h('span', { class: 'num', text: String(loves.get(ch.id)) })) : null,
@@ -7479,6 +8012,418 @@ Views.project = {
 };
 
 /* =====================================================================
+   Genre templates. A template starts a project with its parts already
+   named, a short plan for each part, and (if you like) a plot board with
+   the beats and the characters to think about. The words are in the
+   language you use Inkcircle in.
+   Each language has: name, about, logline (a pattern for the logline
+   box), parts: [title, plan], cards: [kind, text].
+   ===================================================================== */
+
+const TEMPLATES = [
+  { id: 'short', kind: 'Short story', goal: 4000, ink: 2,
+    en: { name: "Short story", about: "Five short parts that carry one change, from the first line to the last image.",
+      logline: "[Someone] wants [something], but [what stands in the way]. In the end, [what changes].",
+      parts: [["Opening", "Start close to the trouble. Who is this, where are they, and what do they want right now?"],
+        ["The push", "Something happens that they can't ignore, and it forces a choice."],
+        ["Trying", "They go after what they want and it gets harder. Raise the cost each time."],
+        ["The turn", "The moment everything tips: a truth comes out, or they make the choice that changes them."],
+        ["Last image", "Show who they are now. End on a picture, not an explanation."]],
+      cards: [["character", "Main character: what do they want, and what are they afraid of?"], ["character", "The one in the way: what do they want?"],
+        ["place", "Where it happens: one detail the reader can smell, hear or touch."], ["question", "What is the one change this story is about?"]] },
+    mr: { name: "लघुकथा", about: "पाच छोट्या भागांत एक बदल: पहिल्या ओळीपासून शेवटच्या दृश्यापर्यंत.",
+      logline: "[कोणाला तरी] [काहीतरी] हवं आहे, पण [आड येणारी गोष्ट]. शेवटी [काय बदलतं].",
+      parts: [["सुरुवात", "अडचणीच्या जवळूनच सुरुवात करा. पात्र कोण आहे, कुठे आहे, आणि त्याला आत्ता काय हवं आहे?"],
+        ["धक्का", "असं काहीतरी घडतं ज्याकडे दुर्लक्ष करता येत नाही. त्यामुळे निवड करावीच लागते."],
+        ["प्रयत्न", "हवं ते मिळवण्यासाठी पात्र धडपडतं, आणि ते अवघड होत जातं. प्रत्येक वेळी किंमत वाढवा."],
+        ["वळण", "सगळं पलटतं तो क्षण: एखादं सत्य समोर येतं, किंवा पात्र स्वतःला बदलणारी निवड करतं."],
+        ["शेवटचं दृश्य", "पात्र आता कोण आहे ते दाखवा. शेवट स्पष्टीकरणाने नको, एका दृश्याने करा."]],
+      cards: [["character", "मुख्य पात्र: त्याला काय हवं आहे, आणि त्याला कशाची भीती वाटते?"], ["character", "आड येणारं पात्र: त्याला काय हवं आहे?"],
+        ["place", "कथा जिथे घडते ती जागा: वाचकाला वास, आवाज किंवा स्पर्श जाणवेल असा एक तपशील."], ["question", "ही कथा कोणत्या एका बदलाबद्दल आहे?"]] },
+    hi: { name: "लघुकथा", about: "पाँच छोटे हिस्सों में एक बदलाव: पहली पंक्ति से आख़िरी दृश्य तक।",
+      logline: "[कोई] [कुछ] चाहता है, लेकिन [रुकावट]। अंत में [क्या बदलता है]।",
+      parts: [["शुरुआत", "मुश्किल के पास से शुरू करें। पात्र कौन है, कहाँ है, और उसे अभी क्या चाहिए?"],
+        ["धक्का", "कुछ ऐसा होता है जिसे अनदेखा नहीं किया जा सकता। इससे एक चुनाव करना ही पड़ता है।"],
+        ["कोशिश", "जो चाहिए उसे पाने के लिए पात्र कोशिश करता है, और राह मुश्किल होती जाती है। हर बार दाँव बढ़ाएँ।"],
+        ["मोड़", "वह पल जब सब पलट जाता है: कोई सच सामने आता है, या पात्र ऐसा चुनाव करता है जो उसे बदल देता है।"],
+        ["आख़िरी दृश्य", "दिखाएँ कि पात्र अब कौन है। अंत समझाकर नहीं, एक दृश्य से करें।"]],
+      cards: [["character", "मुख्य पात्र: उसे क्या चाहिए, और उसे किस बात का डर है?"], ["character", "रास्ते का रोड़ा: वह पात्र क्या चाहता है?"],
+        ["place", "कहानी कहाँ घटती है: एक ऐसा ब्योरा जिसे पाठक सूँघ, सुन या छू सके।"], ["question", "यह कहानी किस एक बदलाव के बारे में है?"]] } },
+
+  { id: 'mystery', kind: 'Novel', goal: 70000, ink: 0,
+    en: { name: "Mystery", about: "A crime, a detective, clues that play fair, and a reveal the reader could have guessed.",
+      logline: "When [victim] is found [dead or missing], [detective] must find out who did it before [what is at stake].",
+      parts: [["The crime", "Open on the crime or its discovery. Show the victim as a person, and what was lost."],
+        ["On the case", "The detective takes the case. Show their method, their flaw, and why this case matters to them."],
+        ["Suspects and clues", "Meet the suspects, each with a motive and a secret. Plant the real clue where nobody will notice it."],
+        ["The wrong answer", "A suspect looks guilty and the case seems solved. Then a new fact breaks it open."],
+        ["Closing in", "The danger turns on the detective. The real clue finally makes sense."],
+        ["The reveal", "Gather everyone. Explain who, how and why, and let the reader see every clue was there all along."]],
+      cards: [["character", "The detective: method, flaw, and a reason this case is personal."], ["character", "The victim: what did they know that got them killed?"],
+        ["idea", "Clue list: every clue, the part it appears in, and how it is hidden."], ["question", "Who had the motive, the means and the chance?"]] },
+    mr: { name: "रहस्यकथा", about: "एक गुन्हा, एक गुप्तहेर, प्रामाणिक सुगावे, आणि वाचकाला अंदाज लावता आला असता असा उलगडा.",
+      logline: "[कोणीतरी] [मृत किंवा बेपत्ता] सापडतं, आणि [काय पणाला लागलं आहे] त्याआधी [गुप्तहेराला] गुन्हेगार शोधायचा आहे.",
+      parts: [["गुन्हा", "गुन्ह्याने किंवा तो उघडकीस येण्याने सुरुवात करा. बळी एक माणूस म्हणून दाखवा, आणि काय हरवलं तेही."],
+        ["तपास सुरू", "गुप्तहेर केस हाती घेतो. त्याची पद्धत, त्याची कमजोरी, आणि ही केस त्याच्यासाठी का महत्त्वाची आहे ते दाखवा."],
+        ["संशयित आणि सुगावे", "संशयितांची ओळख करून द्या: प्रत्येकाकडे हेतू आणि एक गुपित. खरा सुगावा कोणाच्या लक्षात येणार नाही अशा जागी पेरा."],
+        ["चुकीचं उत्तर", "एक संशयित दोषी वाटतो आणि केस सुटल्यासारखी वाटते. मग एक नवी गोष्ट सगळं उलटं करते."],
+        ["जवळ पोहोचणं", "धोका आता गुप्तहेरावरच उलटतो. खऱ्या सुगाव्याचा अर्थ शेवटी लागतो."],
+        ["उलगडा", "सगळ्यांना एकत्र आणा. कोणी, कसं आणि का ते सांगा, आणि प्रत्येक सुगावा आधीपासून तिथेच होता हे वाचकाला दिसू द्या."]],
+      cards: [["character", "गुप्तहेर: तपासाची पद्धत, कमजोरी, आणि ही केस वैयक्तिक का आहे."], ["character", "बळी: त्याला असं काय माहीत होतं ज्यामुळे त्याचा जीव गेला?"],
+        ["idea", "सुगाव्यांची यादी: प्रत्येक सुगावा, तो कोणत्या भागात येतो, आणि तो कसा लपवला आहे."], ["question", "कोणाकडे हेतू, साधन आणि संधी होती?"]] },
+    hi: { name: "रहस्य कथा", about: "एक अपराध, एक जासूस, ईमानदार सुराग, और ऐसा खुलासा जिसका अंदाज़ा पाठक लगा सकता था।",
+      logline: "जब [कोई] [मरा हुआ या लापता] मिलता है, तो [जासूस] को [क्या दाँव पर है] से पहले पता लगाना है कि यह किसने किया।",
+      parts: [["अपराध", "अपराध या उसके पता चलने से शुरू करें। पीड़ित को एक इंसान की तरह दिखाएँ, और यह भी कि क्या खो गया।"],
+        ["जाँच शुरू", "जासूस केस हाथ में लेता है। उसका तरीका, उसकी कमज़ोरी, और यह केस उसके लिए क्यों मायने रखता है, दिखाएँ।"],
+        ["संदिग्ध और सुराग", "संदिग्धों से मिलवाएँ: हर एक के पास मकसद और एक राज़। असली सुराग ऐसी जगह रखें जहाँ किसी का ध्यान न जाए।"],
+        ["ग़लत जवाब", "एक संदिग्ध दोषी लगता है और केस सुलझा हुआ लगता है। फिर एक नई बात सब पलट देती है।"],
+        ["शिकंजा कसता है", "ख़तरा अब जासूस पर ही मुड़ता है। असली सुराग का मतलब आख़िर समझ आता है।"],
+        ["खुलासा", "सबको इकट्ठा करें। कौन, कैसे और क्यों, बताएँ, और पाठक को दिखने दें कि हर सुराग पहले से वहीं था।"]],
+      cards: [["character", "जासूस: जाँच का तरीका, कमज़ोरी, और यह केस निजी क्यों है।"], ["character", "पीड़ित: उसे ऐसा क्या पता था जिसकी वजह से उसकी जान गई?"],
+        ["idea", "सुरागों की सूची: हर सुराग, वह किस हिस्से में आता है, और उसे कैसे छिपाया गया है।"], ["question", "किसके पास मकसद, साधन और मौक़ा था?"]] } },
+
+  { id: 'romance', kind: 'Novel', goal: 70000, ink: 7,
+    en: { name: "Romance", about: "Two people, what keeps them apart, and the choice that brings them together.",
+      logline: "[First lead] wants [something], and then meets [second lead], the last person they should fall for.",
+      parts: [["Before", "Show the lead's life before love: what is missing, and what they tell themselves about it."],
+        ["First meeting", "They meet, and it goes wrong in a way that shows who they both are."],
+        ["Thrown together", "Something keeps them close: work, family, a journey. Sparks, and small moments of trust."],
+        ["Falling", "They let their guard down. A real date, a secret shared, a first kiss."],
+        ["Apart", "The old wound wins. A misunderstanding or a choice pulls them apart, and it hurts."],
+        ["Together", "One of them changes and takes a real risk to win the other back. End with a promise."]],
+      cards: [["character", "First lead: what do they want, and what old wound keeps them from love?"], ["character", "Second lead: why are they exactly wrong, and exactly right?"],
+        ["idea", "What keeps them apart? Family, distance, a secret, a rule?"], ["question", "What will each of them have to give up?"]] },
+    mr: { name: "प्रेमकथा", about: "दोन माणसं, त्यांना दूर ठेवणारं काहीतरी, आणि त्यांना जवळ आणणारी एक निवड.",
+      logline: "[पहिल्या पात्राला] [काहीतरी] हवं आहे, आणि मग भेट होते [दुसऱ्या पात्राशी], ज्याच्या प्रेमात अजिबात पडायला नको.",
+      parts: [["आधी", "प्रेमाआधीचं मुख्य पात्राचं आयुष्य दाखवा: काय कमी आहे, आणि त्याबद्दल ते स्वतःला काय समजावतं."],
+        ["पहिली भेट", "दोघं भेटतात, आणि ती भेट अशी बिघडते की दोघं कसे आहेत ते कळतं."],
+        ["एकत्र अडकलेले", "काहीतरी त्यांना जवळ ठेवतं: काम, कुटुंब, प्रवास. ठिणग्या, आणि विश्वासाचे छोटे क्षण."],
+        ["प्रेमात पडणं", "ते मनाचे दरवाजे उघडतात. खरी भेट, सांगितलेलं गुपित, पहिलं चुंबन."],
+        ["दुरावा", "जुनी जखम जिंकते. एखादा गैरसमज किंवा निवड त्यांना दूर नेते, आणि ते दुखतं."],
+        ["पुन्हा एकत्र", "दोघांपैकी एक बदलतो आणि दुसऱ्याला परत मिळवण्यासाठी खरा धोका पत्करतो. शेवट एका वचनाने करा."]],
+      cards: [["character", "पहिलं पात्र: त्याला काय हवं आहे, आणि कोणती जुनी जखम त्याला प्रेमापासून दूर ठेवते?"], ["character", "दुसरं पात्र: ते अगदी चुकीचं, आणि तरीही अगदी योग्य का आहे?"],
+        ["idea", "त्यांना काय दूर ठेवतं? कुटुंब, अंतर, एखादं गुपित, एखादा नियम?"], ["question", "दोघांना काय सोडावं लागेल?"]] },
+    hi: { name: "प्रेम कहानी", about: "दो लोग, उन्हें दूर रखने वाली कोई बात, और वह चुनाव जो उन्हें पास लाता है।",
+      logline: "[पहले पात्र] को [कुछ] चाहिए, और फिर उसकी मुलाक़ात होती है [दूसरे पात्र] से, जिससे प्यार हरगिज़ नहीं होना चाहिए।",
+      parts: [["पहले", "प्यार से पहले मुख्य पात्र की ज़िंदगी दिखाएँ: क्या कमी है, और वह ख़ुद को उसके बारे में क्या समझाता है।"],
+        ["पहली मुलाक़ात", "दोनों मिलते हैं, और बात ऐसे बिगड़ती है कि दोनों का स्वभाव सामने आ जाता है।"],
+        ["साथ रहने की मजबूरी", "कुछ उन्हें पास रखता है: काम, परिवार, सफ़र। चिंगारियाँ, और भरोसे के छोटे पल।"],
+        ["प्यार", "वे दिल खोलते हैं। एक असली डेट, एक साझा राज़, पहला चुंबन।"],
+        ["दूरी", "पुराना घाव जीत जाता है। कोई ग़लतफ़हमी या चुनाव उन्हें दूर कर देता है, और यह चुभता है।"],
+        ["फिर साथ", "दोनों में से एक बदलता है और दूसरे को वापस पाने के लिए सच्चा जोखिम उठाता है। अंत एक वादे से करें।"]],
+      cards: [["character", "पहला पात्र: उसे क्या चाहिए, और कौन-सा पुराना घाव उसे प्यार से दूर रखता है?"], ["character", "दूसरा पात्र: वह बिल्कुल ग़लत, फिर भी बिल्कुल सही क्यों है?"],
+        ["idea", "उन्हें क्या दूर रखता है? परिवार, दूरी, कोई राज़, कोई नियम?"], ["question", "दोनों को क्या छोड़ना पड़ेगा?"]] } },
+
+  { id: 'thriller', kind: 'Novel', goal: 80000, ink: 1,
+    en: { name: "Thriller", about: "A ticking clock, a dangerous enemy, and a hero who keeps running out of time.",
+      logline: "[Hero] has [time limit] to stop [villain] from [terrible plan], or [what will be lost].",
+      parts: [["The threat", "Open with danger. Show what the enemy can do, and start the clock."],
+        ["Pulled in", "The hero is dragged in and can't walk away. Make it personal."],
+        ["The chase", "Every move the hero makes, the enemy answers. End each chapter on a hook."],
+        ["The twist", "Someone the hero trusted is not who they seemed. The plan falls apart."],
+        ["All is lost", "The hero is caught, alone or beaten. The clock has nearly run out."],
+        ["Showdown", "The hero faces the enemy with what they have learned, and wins at a cost."]],
+      cards: [["character", "The hero: what skill helps, and what weakness will the enemy use?"], ["character", "The villain: what do they want, and why do they think they are right?"],
+        ["idea", "The clock: what is the deadline, and how does the reader watch it shrink?"], ["question", "What twist will the reader not see coming?"]] },
+    mr: { name: "थरारकथा", about: "घड्याळाची टिकटिक, धोकादायक शत्रू, आणि सतत वेळ संपत चाललेला नायक.",
+      logline: "[खलनायकाला] [भयंकर योजना] करण्यापासून थांबवण्यासाठी [नायकाकडे] फक्त [वेळ] आहे, नाहीतर [काय गमवावं लागेल].",
+      parts: [["धोका", "धोक्याने सुरुवात करा. शत्रू काय करू शकतो ते दाखवा, आणि घड्याळ सुरू करा."],
+        ["ओढला गेलेला नायक", "नायक या सगळ्यात ओढला जातो आणि त्याला माघार घेता येत नाही. हे वैयक्तिक बनवा."],
+        ["पाठलाग", "नायकाच्या प्रत्येक चालीला शत्रू उत्तर देतो. प्रत्येक प्रकरण उत्सुकता ताणून संपवा."],
+        ["कलाटणी", "नायकाने ज्याच्यावर विश्वास ठेवला तो दिसत होता तसा नाही. योजना कोसळते."],
+        ["सगळं संपलं", "नायक पकडला जातो, एकटा पडतो किंवा हरतो. वेळ जवळजवळ संपत आली आहे."],
+        ["आमनेसामने", "जे शिकला ते वापरून नायक शत्रूचा सामना करतो. विजय मिळतो, पण किंमत मोजून."]],
+      cards: [["character", "नायक: कोणतं कौशल्य उपयोगी पडतं, आणि शत्रू कोणत्या कमजोरीचा फायदा घेईल?"], ["character", "खलनायक: त्याला काय हवं आहे, आणि आपण बरोबर आहोत असं त्याला का वाटतं?"],
+        ["idea", "घड्याळ: अंतिम मुदत कोणती, आणि ती कमी होत असल्याचं वाचकाला कसं दिसतं?"], ["question", "कोणती कलाटणी वाचकाला अजिबात अपेक्षित नसेल?"]] },
+    hi: { name: "थ्रिलर", about: "टिक-टिक करती घड़ी, ख़तरनाक दुश्मन, और एक नायक जिसका वक़्त लगातार ख़त्म हो रहा है।",
+      logline: "[नायक] के पास [समय सीमा] है [खलनायक] को [भयानक योजना] से रोकने के लिए, वरना [क्या खो जाएगा]।",
+      parts: [["ख़तरा", "ख़तरे से शुरू करें। दिखाएँ कि दुश्मन क्या कर सकता है, और घड़ी चालू कर दें।"],
+        ["खिंचा चला आया", "नायक इसमें खिंच आता है और पीछे नहीं हट सकता। इसे निजी बना दें।"],
+        ["पीछा", "नायक की हर चाल का दुश्मन जवाब देता है। हर अध्याय सस्पेंस पर ख़त्म करें।"],
+        ["ट्विस्ट", "जिस पर नायक ने भरोसा किया, वह वैसा नहीं निकलता। योजना बिखर जाती है।"],
+        ["सब ख़त्म", "नायक पकड़ा जाता है, अकेला पड़ जाता है या हार जाता है। घड़ी लगभग रुकने को है।"],
+        ["आमना-सामना", "जो सीखा उसके सहारे नायक दुश्मन का सामना करता है। जीत मिलती है, पर क़ीमत चुकाकर।"]],
+      cards: [["character", "नायक: कौन-सा हुनर काम आता है, और दुश्मन किस कमज़ोरी का फ़ायदा उठाएगा?"], ["character", "खलनायक: उसे क्या चाहिए, और उसे क्यों लगता है कि वह सही है?"],
+        ["idea", "घड़ी: आख़िरी समय-सीमा क्या है, और पाठक उसे घटते हुए कैसे देखता है?"], ["question", "कौन-सा ट्विस्ट पाठक को बिल्कुल नहीं सूझेगा?"]] } },
+
+  { id: 'fantasy', kind: 'Novel', goal: 90000, ink: 4,
+    en: { name: "Fantasy", about: "A world with its own rules, a call to adventure, and a hero who comes home changed.",
+      logline: "In [world], [hero] must [quest] before [dark force] [does what].",
+      parts: [["The ordinary world", "Show the hero's home and the world's rules through daily life, not lectures."],
+        ["The call", "Something breaks the routine: a message, a theft, a stranger. The hero says no, then yes."],
+        ["Into the unknown", "Cross into new lands. Meet allies, a mentor, and the first real danger."],
+        ["Trials", "The quest tests the hero. Magic has a price, and every win costs something."],
+        ["The darkest hour", "The enemy wins a battle. A friend is lost, or the hero's power fails."],
+        ["Return", "The final battle, won by the hero's growth, not by luck. Show how home has changed."]],
+      cards: [["character", "The hero: what do they want at the start, and what do they need by the end?"], ["character", "The mentor: what do they know, and what are they hiding?"],
+        ["place", "Map: three places the quest has to pass through."], ["idea", "Magic rules: what can it do, what can't it do, and what does it cost?"]] },
+    mr: { name: "फँटसी", about: "स्वतःचे नियम असलेलं जग, साहसाची हाक, आणि बदलून घरी परतणारा नायक.",
+      logline: "[जगात], [अंधारी शक्ती] [काहीतरी] करण्याआधी [नायकाला] [मोहीम] पूर्ण करायची आहे.",
+      parts: [["रोजचं जग", "नायकाचं घर आणि जगाचे नियम रोजच्या आयुष्यातून दाखवा, व्याख्यानातून नाही."],
+        ["हाक", "काहीतरी रोजची घडी मोडतं: एक संदेश, एक चोरी, एक अनोळखी माणूस. नायक आधी नाही म्हणतो, मग हो."],
+        ["अनोळखी प्रदेशात", "नव्या प्रदेशात पाऊल. साथीदार, एक गुरू, आणि पहिला खरा धोका."],
+        ["कसोटी", "मोहीम नायकाची परीक्षा घेते. जादूची किंमत असते, आणि प्रत्येक विजय काहीतरी घेऊन जातो."],
+        ["सगळ्यात काळोखा क्षण", "शत्रू एक लढाई जिंकतो. एखादा मित्र गमावला जातो, किंवा नायकाची शक्ती कमी पडते."],
+        ["परतीचा प्रवास", "अंतिम लढाई, नशिबाने नाही तर नायकाच्या वाढीमुळे जिंकलेली. घर कसं बदललं ते दाखवा."]],
+      cards: [["character", "नायक: सुरुवातीला त्याला काय हवं असतं, आणि शेवटी त्याला खरी कशाची गरज असते?"], ["character", "गुरू: त्याला काय माहीत आहे, आणि तो काय लपवतो आहे?"],
+        ["place", "नकाशा: मोहिमेला पार कराव्या लागणाऱ्या तीन जागा."], ["idea", "जादूचे नियम: ती काय करू शकते, काय करू शकत नाही, आणि तिची किंमत काय?"]] },
+    hi: { name: "फ़ैंटेसी", about: "अपने नियमों वाली दुनिया, रोमांच की पुकार, और बदलकर घर लौटता नायक।",
+      logline: "[दुनिया] में, [नायक] को [खोज] पूरी करनी है, इससे पहले कि [अँधेरी ताक़त] [कुछ कर दे]।",
+      parts: [["आम दुनिया", "नायक का घर और दुनिया के नियम रोज़ की ज़िंदगी से दिखाएँ, भाषण से नहीं।"],
+        ["पुकार", "कुछ रोज़ का ढर्रा तोड़ता है: एक संदेश, एक चोरी, एक अजनबी। नायक पहले मना करता है, फिर हाँ।"],
+        ["अनजानी राह", "नई ज़मीन पर क़दम। साथी, एक गुरु, और पहला असली ख़तरा।"],
+        ["इम्तिहान", "खोज नायक की परीक्षा लेती है। जादू की क़ीमत होती है, और हर जीत कुछ छीन लेती है।"],
+        ["सबसे अँधेरा पल", "दुश्मन एक लड़ाई जीत लेता है। कोई दोस्त खो जाता है, या नायक की ताक़त जवाब दे देती है।"],
+        ["वापसी", "आख़िरी लड़ाई, जो क़िस्मत से नहीं, नायक के बदलाव से जीती जाती है। दिखाएँ कि घर कैसे बदल गया।"]],
+      cards: [["character", "नायक: शुरू में उसे क्या चाहिए, और आख़िर तक उसे असल में किसकी ज़रूरत है?"], ["character", "गुरु: उसे क्या पता है, और वह क्या छिपा रहा है?"],
+        ["place", "नक़्शा: तीन जगहें जिनसे होकर खोज गुज़रती है।"], ["idea", "जादू के नियम: वह क्या कर सकता है, क्या नहीं, और उसकी क़ीमत क्या है?"]] } },
+
+  { id: 'horror', kind: 'Novel', goal: 60000, ink: 1,
+    en: { name: "Horror", about: "Something wrong, slowly getting worse, until there is nowhere left to hide.",
+      logline: "When [character] [moves into a place or finds something], [something] begins to [haunt or hunt] them.",
+      parts: [["Normal, almost", "Open on a normal life with one small wrong detail. Let the reader like these people first."],
+        ["The first sign", "Something happens that can't be explained away. Fear starts, but nobody believes it."],
+        ["Getting worse", "The signs grow. Someone gets hurt. Leaving should be easy, but it isn't."],
+        ["The truth", "They find out what it is and what it wants. The truth is worse than the fear."],
+        ["Trapped", "No way out and no help. The horror comes for them."],
+        ["The end?", "They fight, run or give in. Leave one last chill: is it really over?"]],
+      cards: [["character", "The one who sees it first: why won't anyone believe them?"], ["idea", "The horror: what does it want, and what are its rules?"],
+        ["place", "The place: what makes it feel wrong even in daylight?"], ["question", "What is each character's deepest fear, and how will the horror use it?"]] },
+    mr: { name: "भयकथा", about: "काहीतरी चुकीचं, हळूहळू वाढत जाणारं, जोपर्यंत लपायला कुठेच जागा उरत नाही.",
+      logline: "[पात्र] [एखाद्या जागेत राहायला येतं किंवा एखादी वस्तू त्याला सापडते], आणि [काहीतरी] त्याचा [पिच्छा पुरवू] लागतं.",
+      parts: [["जवळजवळ सामान्य", "सामान्य आयुष्यातल्या एका छोट्या विचित्र तपशिलाने सुरुवात करा. आधी वाचकाला ही माणसं आवडू द्या."],
+        ["पहिली खूण", "असं काहीतरी घडतं ज्याचं स्पष्टीकरण देता येत नाही. भीती सुरू होते, पण कोणी विश्वास ठेवत नाही."],
+        ["वाढती भीती", "खुणा वाढतात. कोणीतरी जखमी होतं. निघून जाणं सोपं असायला हवं, पण नसतं."],
+        ["सत्य", "ते काय आहे आणि त्याला काय हवं आहे ते कळतं. सत्य भीतीपेक्षाही वाईट असतं."],
+        ["अडकलेले", "सुटका नाही, मदत नाही. भीती त्यांच्यापर्यंत येऊन पोहोचते."],
+        ["शेवट?", "ते लढतात, पळतात किंवा शरण जातात. शेवटी एक शहारा ठेवा: खरंच संपलं का?"]],
+      cards: [["character", "हे सगळ्यात आधी पाहणारं पात्र: कोणीच त्याच्यावर विश्वास का ठेवत नाही?"], ["idea", "भीतीचं रूप: त्याला काय हवं आहे, आणि त्याचे नियम कोणते?"],
+        ["place", "ती जागा: दिवसाउजेडीसुद्धा ती विचित्र का वाटते?"], ["question", "प्रत्येक पात्राची सगळ्यात खोल भीती कोणती, आणि ही भीती तिचा कसा वापर करेल?"]] },
+    hi: { name: "हॉरर कहानी", about: "कुछ ग़लत, जो धीरे-धीरे बढ़ता जाता है, जब तक छिपने की कोई जगह नहीं बचती।",
+      logline: "जब [पात्र] [किसी जगह रहने आता है या कोई चीज़ पाता है], तो [कुछ] उसका [पीछा करने] लगता है।",
+      parts: [["लगभग आम", "आम ज़िंदगी में एक छोटी अजीब बात से शुरू करें। पहले पाठक को इन लोगों से लगाव होने दें।"],
+        ["पहला संकेत", "कुछ ऐसा होता है जिसे समझाया नहीं जा सकता। डर शुरू होता है, पर कोई यक़ीन नहीं करता।"],
+        ["बढ़ता डर", "संकेत बढ़ते हैं। कोई घायल होता है। चले जाना आसान होना चाहिए, पर है नहीं।"],
+        ["सच", "पता चलता है कि वह क्या है और क्या चाहता है। सच डर से भी बुरा है।"],
+        ["फँसे हुए", "न बचने का रास्ता, न मदद। डर उन तक आ पहुँचता है।"],
+        ["अंत?", "वे लड़ते हैं, भागते हैं या हार मान लेते हैं। आख़िर में एक सिहरन छोड़ें: क्या सच में ख़त्म हो गया?"]],
+      cards: [["character", "सबसे पहले देखने वाला पात्र: कोई उस पर यक़ीन क्यों नहीं करता?"], ["idea", "डर का रूप: उसे क्या चाहिए, और उसके नियम क्या हैं?"],
+        ["place", "वह जगह: दिन के उजाले में भी वह अजीब क्यों लगती है?"], ["question", "हर पात्र का सबसे गहरा डर क्या है, और यह डरावनी चीज़ उसका इस्तेमाल कैसे करेगी?"]] } },
+
+  { id: 'scifi', kind: 'Novel', goal: 80000, ink: 6,
+    en: { name: "Science fiction", about: "One big “what if”, a world built around it, and people living with what follows.",
+      logline: "In a future where [big change], [character] must [goal] before [what will happen].",
+      parts: [["The world", "Show the future through one ordinary day. What do people take for granted?"],
+        ["The discovery", "The character finds something the world wants hidden: a flaw, a secret, a signal."],
+        ["Further in", "Follow the idea further. The technology has a cost nobody talks about."],
+        ["Pushback", "The system fights back. Allies turn, and the stakes grow from one person to many."],
+        ["The cost", "The character must choose between their own life and what is right."],
+        ["A new world", "Show what changed. The ending answers your “what if”."]],
+      cards: [["character", "The character: how does the big change touch their everyday life?"], ["idea", "The “what if”: write it in one line."],
+        ["place", "Where it happens: a city, a ship, a colony. What does it look and sound like?"], ["question", "Who gains from the world as it is, and who pays?"]] },
+    mr: { name: "विज्ञानकथा", about: "एक मोठं “असं झालं तर?”, त्याभोवती उभं केलेलं जग, आणि त्याचे परिणाम भोगणारी माणसं.",
+      logline: "[मोठा बदल] झालेल्या भविष्यात, [परिणाम] होण्याआधी [पात्राला] [ध्येय] गाठायचं आहे.",
+      parts: [["जग", "एका साध्या दिवसातून भविष्य दाखवा. लोक कोणत्या गोष्टी गृहीत धरतात?"],
+        ["शोध", "जगाला लपवून ठेवायचं आहे असं काहीतरी पात्राला सापडतं: एक दोष, एक गुपित, एक संकेत."],
+        ["आणखी खोल", "कल्पनेचा पाठपुरावा करा. तंत्रज्ञानाची एक किंमत आहे, ज्याबद्दल कोणी बोलत नाही."],
+        ["प्रतिकार", "व्यवस्था उलटून लढते. साथीदार बाजू बदलतात, आणि धोका एका माणसापासून अनेकांपर्यंत पोहोचतो."],
+        ["किंमत", "पात्राला स्वतःचं आयुष्य आणि योग्य गोष्ट यांच्यात निवड करावी लागते."],
+        ["नवं जग", "काय बदललं ते दाखवा. शेवट तुमच्या “असं झालं तर?” चं उत्तर देतो."]],
+      cards: [["character", "पात्र: हा मोठा बदल त्याच्या रोजच्या आयुष्याला कसा स्पर्श करतो?"], ["idea", "“असं झालं तर?”: एका ओळीत लिहा."],
+        ["place", "कथा कुठे घडते: शहर, यान, वसाहत. ती कशी दिसते आणि कशी ऐकू येते?"], ["question", "आजच्या जगाचा फायदा कोणाला होतो, आणि किंमत कोण मोजतं?"]] },
+    hi: { name: "विज्ञान कथा", about: "एक बड़ा “अगर ऐसा हो तो?”, उसके इर्द-गिर्द बनी दुनिया, और उसके नतीजे झेलते लोग।",
+      logline: "एक ऐसे भविष्य में जहाँ [बड़ा बदलाव] हो चुका है, [पात्र] को [लक्ष्य] पाना है, इससे पहले कि [नतीजा]।",
+      parts: [["दुनिया", "एक आम दिन के ज़रिए भविष्य दिखाएँ। लोग किन चीज़ों को मानकर चलते हैं?"],
+        ["खोज", "पात्र को कुछ ऐसा मिलता है जिसे दुनिया छिपाना चाहती है: एक ख़ामी, एक राज़, एक संकेत।"],
+        ["और गहरे", "विचार का पीछा करें। तकनीक की एक क़ीमत है, जिसके बारे में कोई बात नहीं करता।"],
+        ["पलटवार", "व्यवस्था पलटकर लड़ती है। साथी पाला बदलते हैं, और दाँव एक इंसान से बढ़कर बहुतों का हो जाता है।"],
+        ["क़ीमत", "पात्र को अपनी ज़िंदगी और सही बात के बीच चुनना पड़ता है।"],
+        ["नई दुनिया", "दिखाएँ कि क्या बदला। अंत आपके “अगर ऐसा हो तो?” का जवाब देता है।"]],
+      cards: [["character", "पात्र: यह बड़ा बदलाव उसकी रोज़ की ज़िंदगी को कैसे छूता है?"], ["idea", "“अगर ऐसा हो तो?”: एक पंक्ति में लिखें।"],
+        ["place", "कहानी कहाँ घटती है: शहर, यान, बस्ती। वह कैसी दिखती और सुनाई देती है?"], ["question", "आज की दुनिया से किसे फ़ायदा है, और क़ीमत कौन चुकाता है?"]] } },
+
+  { id: 'myth', kind: 'Novel', goal: 70000, ink: 5,
+    en: { name: "Mythology retold", about: "An old story from the Puranas, the epics or folk tales, told through new eyes.",
+      logline: "The story of [myth], retold through the eyes of [character], who [wants or hides something].",
+      parts: [["The story we know", "Choose the myth and the character whose eyes we see it through. What does everyone get wrong about them?"],
+        ["Before the legend", "Their life before the famous events: family, hopes, the world as it was."],
+        ["The famous moment", "Retell the scene everyone knows, from their side. Change one thing the reader expects."],
+        ["What was hidden", "Show what the old tellings left out: a choice, a cost, a feeling."],
+        ["The reckoning", "The story's great conflict, now with your character's stakes at its heart."],
+        ["The new meaning", "End with what this retelling says that the old one didn't."]],
+      cards: [["character", "Your narrator: whose voice was left out of the old telling?"], ["idea", "Source: which version of the story are you starting from?"],
+        ["place", "The world: a palace, a forest, a battlefield. What does it feel like up close?"], ["question", "What does this story mean for readers today?"]] },
+    mr: { name: "पुराणकथेचं पुनर्कथन", about: "पुराणं, महाकाव्यं किंवा लोककथांमधली एक जुनी कथा, नव्या नजरेतून.",
+      logline: "[पुराणकथेचं] पुनर्कथन, [पात्राच्या] नजरेतून, ज्याला [काहीतरी हवं आहे किंवा जे काहीतरी लपवतं].",
+      parts: [["आपल्याला माहीत असलेली कथा", "मिथक निवडा, आणि ज्याच्या नजरेतून ते दिसेल ते पात्र. त्याच्याबद्दल सगळे काय चुकीचं समजतात?"],
+        ["दंतकथेआधी", "प्रसिद्ध घटनांआधीचं त्याचं आयुष्य: कुटुंब, आशा, तेव्हाचं जग."],
+        ["प्रसिद्ध प्रसंग", "सगळ्यांना माहीत असलेला प्रसंग त्याच्या बाजूने पुन्हा सांगा. वाचकाची एक अपेक्षा बदला."],
+        ["जे लपलं होतं", "जुन्या कथनांनी काय वगळलं ते दाखवा: एक निवड, एक किंमत, एक भावना."],
+        ["हिशोब", "कथेचा मोठा संघर्ष, आता तुमच्या पात्राच्या आयुष्याचा प्रश्न त्याच्या केंद्रस्थानी."],
+        ["नवा अर्थ", "जुनी कथा जे सांगत नव्हती ते हे पुनर्कथन काय सांगतं, त्यावर शेवट करा."]],
+      cards: [["character", "तुमचा निवेदक: जुन्या कथनात कोणाचा आवाज ऐकू आला नाही?"], ["idea", "मूळ स्रोत: कथेच्या कोणत्या आवृत्तीपासून तुम्ही सुरुवात करत आहात?"],
+        ["place", "जग: राजवाडा, अरण्य, रणांगण. जवळून ते कसं वाटतं?"], ["question", "आजच्या वाचकांसाठी या कथेचा अर्थ काय?"]] },
+    hi: { name: "पौराणिक पुनर्कथा", about: "पुराणों, महाकाव्यों या लोककथाओं की एक पुरानी कहानी, नई नज़र से।",
+      logline: "[कथा] को [पात्र] की नज़र से दोबारा कहना, जो [कुछ चाहता है या कुछ छिपाता है]।",
+      parts: [["जो कहानी हम जानते हैं", "मिथक चुनें, और वह पात्र जिसकी नज़र से हम उसे देखेंगे। उसके बारे में सब क्या ग़लत समझते हैं?"],
+        ["किंवदंती से पहले", "मशहूर घटनाओं से पहले उसकी ज़िंदगी: परिवार, उम्मीदें, तब की दुनिया।"],
+        ["मशहूर पल", "वह दृश्य जो सब जानते हैं, उसकी तरफ़ से दोबारा कहें। पाठक की एक उम्मीद बदल दें।"],
+        ["जो छिपा था", "दिखाएँ कि पुरानी कथाओं ने क्या छोड़ दिया: एक चुनाव, एक क़ीमत, एक एहसास।"],
+        ["हिसाब", "कहानी का बड़ा संघर्ष, अब आपके पात्र के दाँव उसके केंद्र में।"],
+        ["नया अर्थ", "अंत इस पर करें कि यह पुनर्कथा वह क्या कहती है जो पुरानी नहीं कहती थी।"]],
+      cards: [["character", "आपका सूत्रधार: पुरानी कथा में किसकी आवाज़ छूट गई?"], ["idea", "मूल स्रोत: आप कहानी के किस रूप से शुरू कर रहे हैं?"],
+        ["place", "दुनिया: महल, जंगल, रणभूमि। पास से वह कैसी लगती है?"], ["question", "आज के पाठकों के लिए इस कहानी का क्या मतलब है?"]] } },
+
+  { id: 'children', kind: 'Short story', goal: 1500, ink: 3,
+    en: { name: "Children's story", about: "A small hero, a big wish, three tries and a warm ending. For ages 5 to 9.",
+      logline: "[Little hero] wants [wish], but [problem].",
+      parts: [["Meet the hero", "Who are they and what do they love? Show it in one funny or warm moment."],
+        ["The wish", "They want something badly, or a problem lands in their lap."],
+        ["First try", "They try, and it goes wrong in a funny way."],
+        ["Second try", "They try again, bigger. It goes even more wrong."],
+        ["The idea", "They find a clever way, often with a friend's help. Let the child solve it, not a grown-up."],
+        ["Home again", "A warm ending that shows what they learned, without saying it out loud."]],
+      cards: [["character", "The hero: age, one thing they love, one thing they're scared of."], ["character", "The friend: who helps, and how are they different?"],
+        ["idea", "A line or a sound that comes back on every page, for children to join in."], ["question", "What will the child reading feel at the end?"]] },
+    mr: { name: "बालकथा", about: "एक छोटा नायक, एक मोठी इच्छा, तीन प्रयत्न आणि उबदार शेवट. 5 ते 9 वयोगटासाठी.",
+      logline: "[छोट्या नायकाला] [इच्छा] आहे, पण [अडचण].",
+      parts: [["नायकाची ओळख", "तो कोण आहे आणि त्याला काय आवडतं? एका गमतीदार किंवा गोड क्षणातून दाखवा."],
+        ["इच्छा", "त्याला काहीतरी मनापासून हवं आहे, किंवा अचानक एखादी अडचण येऊन पडते."],
+        ["पहिला प्रयत्न", "तो प्रयत्न करतो, आणि गमतीदार पद्धतीने फसतो."],
+        ["दुसरा प्रयत्न", "तो पुन्हा, जास्त जोरात प्रयत्न करतो. आता गोंधळ आणखी वाढतो."],
+        ["युक्ती", "त्याला एक हुशार मार्ग सापडतो, बहुधा मित्राच्या मदतीने. प्रश्न मुलानेच सोडवू द्या, मोठ्या माणसाने नाही."],
+        ["पुन्हा घरी", "उबदार शेवट, ज्यातून तो काय शिकला ते दिसतं, पण मोठ्याने सांगितलं जात नाही."]],
+      cards: [["character", "नायक: वय, त्याला आवडणारी एक गोष्ट, आणि त्याला वाटणारी एक भीती."], ["character", "मित्र: कोण मदत करतो, आणि तो वेगळा कसा आहे?"],
+        ["idea", "प्रत्येक पानावर परत येणारी एक ओळ किंवा आवाज, मुलांनी सोबत म्हणावा असा."], ["question", "शेवटी वाचणाऱ्या मुलाला काय वाटेल?"]] },
+    hi: { name: "बाल कहानी", about: "एक छोटा नायक, एक बड़ी इच्छा, तीन कोशिशें और एक प्यारा अंत। 5 से 9 साल के बच्चों के लिए।",
+      logline: "[छोटे नायक] की इच्छा है [इच्छा], लेकिन [मुश्किल]।",
+      parts: [["नायक से मिलिए", "वह कौन है और उसे क्या पसंद है? किसी मज़ेदार या प्यारे पल से दिखाएँ।"],
+        ["इच्छा", "उसे कुछ बहुत चाहिए, या अचानक कोई मुश्किल आ पड़ती है।"],
+        ["पहली कोशिश", "वह कोशिश करता है, और बात मज़ेदार ढंग से बिगड़ जाती है।"],
+        ["दूसरी कोशिश", "वह फिर, और ज़ोर से कोशिश करता है। गड़बड़ और बढ़ जाती है।"],
+        ["तरकीब", "उसे एक चतुर रास्ता मिलता है, अक्सर किसी दोस्त की मदद से। मुश्किल बच्चा ही हल करे, कोई बड़ा नहीं।"],
+        ["फिर घर", "एक प्यारा अंत, जिससे दिखे कि उसने क्या सीखा, पर ज़ोर से कहा न जाए।"]],
+      cards: [["character", "नायक: उम्र, उसकी पसंद की एक चीज़, और उसका एक डर।"], ["character", "दोस्त: कौन मदद करता है, और वह कैसे अलग है?"],
+        ["idea", "हर पन्ने पर लौटने वाली एक पंक्ति या आवाज़, जिसे बच्चे साथ में बोलें।"], ["question", "आख़िर में पढ़ने वाले बच्चे को कैसा लगेगा?"]] } },
+
+  { id: 'poetry', kind: 'Poetry', goal: 3000, ink: 7,
+    en: { name: "Poetry collection", about: "Six poems around one theme, each finding a different way in.",
+      logline: "Poems about [theme], from [where you stand].",
+      parts: [["A place", "Write the place this theme lives in. Use what you can see, smell and hear."],
+        ["A person", "Speak to one person. Say what you never said out loud."],
+        ["A list", "Write a list poem: ten things, each truer than the last."],
+        ["A form", "Try a form you love: a ghazal, an abhang, a haiku sequence, a sonnet."],
+        ["A memory", "One memory, slowed down. Stay inside one moment."],
+        ["The last word", "The poem that closes the book. Leave the reader with a picture."]],
+      cards: [["idea", "The theme in one word, and its opposite."], ["idea", "Images to come back to: three objects that hold the theme."],
+        ["question", "Who are these poems for?"], ["note", "Sound: which words, rhymes or refrains do you want to repeat?"]] },
+    mr: { name: "कवितासंग्रह", about: "एका विषयाभोवती सहा कविता, प्रत्येक वेगळ्या वाटेने आत शिरणारी.",
+      logline: "[विषयावरच्या] कविता, [तुम्ही जिथे उभे आहात] तिथून.",
+      parts: [["एक जागा", "हा विषय जिथे राहतो ती जागा लिहा. जे दिसतं, ज्याचा वास येतो आणि जे ऐकू येतं ते वापरा."],
+        ["एक व्यक्ती", "एका व्यक्तीशी बोला. जे कधीच मोठ्याने बोलला नाहीत ते सांगा."],
+        ["एक यादी", "यादी-कविता लिहा: दहा गोष्टी, प्रत्येक आधीच्यापेक्षा जास्त खरी."],
+        ["एक रचनाप्रकार", "तुम्हाला आवडणारा प्रकार वापरून पाहा: गझल, अभंग, हायकूंची मालिका, सुनीत."],
+        ["एक आठवण", "एक आठवण, सावकाश. एकाच क्षणात थांबा."],
+        ["शेवटचा शब्द", "संग्रह संपवणारी कविता. वाचकाच्या मनात एक चित्र ठेवून जा."]],
+      cards: [["idea", "विषय एका शब्दात, आणि त्याचा विरुद्ध शब्द."], ["idea", "पुन्हा पुन्हा येणाऱ्या प्रतिमा: विषय मनात धरून ठेवणाऱ्या तीन वस्तू."],
+        ["question", "या कविता कोणासाठी आहेत?"], ["note", "नाद: कोणते शब्द, यमक किंवा ध्रुवपद तुम्हाला पुन्हा पुन्हा आणायचं आहे?"]] },
+    hi: { name: "कविता संग्रह", about: "एक विषय के इर्द-गिर्द छह कविताएँ, हर एक अलग रास्ते से भीतर उतरती।",
+      logline: "[विषय] पर कविताएँ, [आप जहाँ खड़े हैं] वहाँ से।",
+      parts: [["एक जगह", "वह जगह लिखें जहाँ यह विषय बसता है। जो दिखता है, महकता है और सुनाई देता है, उसे बरतें।"],
+        ["एक इंसान", "किसी एक इंसान से बात करें। वह कहें जो कभी ज़ोर से नहीं कहा।"],
+        ["एक सूची", "सूची-कविता लिखें: दस चीज़ें, हर एक पिछली से ज़्यादा सच।"],
+        ["एक विधा", "अपनी पसंद की विधा आज़माएँ: ग़ज़ल, दोहा, हाइकु की शृंखला, सॉनेट।"],
+        ["एक याद", "एक याद, धीमे-धीमे। एक ही पल में ठहरें।"],
+        ["आख़िरी बात", "संग्रह को ख़त्म करने वाली कविता। पाठक के मन में एक तस्वीर छोड़ जाएँ।"]],
+      cards: [["idea", "विषय एक शब्द में, और उसका उलटा।"], ["idea", "बार-बार लौटने वाले बिंब: तीन चीज़ें जो विषय को थामे रखें।"],
+        ["question", "ये कविताएँ किसके लिए हैं?"], ["note", "ध्वनि: कौन-से शब्द, तुक या टेक आप बार-बार लाना चाहते हैं?"]] } },
+
+  { id: 'webseries', kind: 'Screenplay', goal: 9000, ink: 3,
+    en: { name: "Web series episode", about: "A 25 to 30 minute episode: a cold open, three acts and a cliffhanger.",
+      logline: "In this episode, [character] must [goal] while [complication].",
+      parts: [["Cold open", "A short scene before the titles that grabs the viewer: a question, a shock or a laugh."],
+        ["Act one: the setup", "Show this episode's problem, and what the main character wants."],
+        ["Act two: complications", "Things get harder. Cut between the main story and a smaller second story."],
+        ["Midpoint twist", "A reveal that changes the plan or flips what we believed."],
+        ["Act three: the crisis", "The big confrontation. The character makes a choice we will remember."],
+        ["Cliffhanger", "End on a question that makes viewers press “next episode”."]],
+      cards: [["character", "Lead: what do they want in this episode, and across the season?"], ["character", "Opponent: who stands in their way this time?"],
+        ["idea", "Second story: a smaller plot for the supporting cast."], ["question", "What is the hook that ends this episode?"]] },
+    mr: { name: "वेब सिरीजचा भाग", about: "25 ते 30 मिनिटांचा भाग: सुरुवातीचा धक्का, तीन अंक आणि उत्सुकता ताणणारा शेवट.",
+      logline: "या भागात [पात्राला] [ध्येय] गाठायचं आहे, आणि त्याच वेळी [गुंतागुंत].",
+      parts: [["कोल्ड ओपन", "टायटल्सआधीचं छोटं दृश्य जे प्रेक्षकाला खिळवून ठेवतं: एक प्रश्न, एक धक्का किंवा एक हसू."],
+        ["पहिला अंक: मांडणी", "या भागाची समस्या काय आहे, आणि मुख्य पात्राला काय हवं आहे, ते दाखवा."],
+        ["दुसरा अंक: गुंतागुंत", "गोष्टी अवघड होतात. मुख्य कथा आणि एक छोटी उपकथा यांच्यात आलटून पालटून जा."],
+        ["मधलं वळण", "असा उलगडा जो योजना बदलतो किंवा आपला समज उलटा करतो."],
+        ["तिसरा अंक: संकट", "मोठा संघर्ष. पात्र अशी निवड करतं जी लक्षात राहील."],
+        ["क्लिफहँगर", "असा प्रश्न ठेवून शेवट करा की प्रेक्षक “पुढचा भाग” दाबतील."]],
+      cards: [["character", "मुख्य पात्र: या भागात त्याला काय हवं आहे, आणि पूर्ण सीझनमध्ये काय?"], ["character", "विरोधक: या वेळी त्याला कोण अडवतं?"],
+        ["idea", "उपकथा: सहकलाकारांसाठी एक छोटी कथा."], ["question", "हा भाग कोणत्या उत्सुकतेवर संपतो?"]] },
+    hi: { name: "वेब सीरीज़ एपिसोड", about: "25 से 30 मिनट का एपिसोड: कोल्ड ओपन, तीन अंक और एक क्लिफ़हैंगर।",
+      logline: "इस एपिसोड में [पात्र] को [लक्ष्य] पाना है, जबकि [उलझन]।",
+      parts: [["कोल्ड ओपन", "टाइटल से पहले का छोटा दृश्य जो दर्शक को पकड़ ले: एक सवाल, एक झटका या एक हँसी।"],
+        ["पहला अंक: शुरुआत", "दिखाएँ कि इस एपिसोड की समस्या क्या है, और मुख्य पात्र क्या चाहता है।"],
+        ["दूसरा अंक: उलझनें", "मुश्किलें बढ़ती हैं। मुख्य कहानी और एक छोटी उप-कहानी के बीच आते-जाते रहें।"],
+        ["बीच का ट्विस्ट", "एक खुलासा जो योजना बदल दे या हमारी समझ पलट दे।"],
+        ["तीसरा अंक: संकट", "बड़ा टकराव। पात्र ऐसा चुनाव करता है जो याद रहे।"],
+        ["क्लिफ़हैंगर", "ऐसे सवाल पर ख़त्म करें कि दर्शक “अगला एपिसोड” दबा दें।"]],
+      cards: [["character", "मुख्य पात्र: इस एपिसोड में उसे क्या चाहिए, और पूरे सीज़न में क्या?"], ["character", "विरोधी: इस बार उसे कौन रोकता है?"],
+        ["idea", "उप-कहानी: सहायक किरदारों के लिए एक छोटी कहानी।"], ["question", "यह एपिसोड किस हुक पर ख़त्म होता है?"]] } },
+];
+const tplText = t => t[LANG] || t.en;
+const tplById = id => TEMPLATES.find(t => t.id === id) || null;
+
+// The row of templates at the top of "New project", and what the chosen one adds.
+function templatePicker(start, onPick) {
+  let cur = start || null;
+  const tiles = h('div', { class: 'tpl-row', role: 'radiogroup', 'aria-label': 'Start from' });
+  const info = h('div', { class: 'tpl-info', 'aria-live': 'polite' });
+  const boardBox = h('input', { type: 'checkbox', checked: true });
+  const boardRow = h('label', { class: 'check-row' }, boardBox, h('span', { text: 'Also make a plot board with the beats and the characters' }));
+  const pickIt = t => { cur = t; paint(); onPick(cur); el.scrollToPick(); };
+  const tile = (t, name, sub, ink) => h('button', {
+    type: 'button', class: 'tpl', role: 'radio', dataset: { v: t ? t.id : '' }, style: { '--tc': ink == null ? 'var(--line)' : `var(--c${ink})` }, onClick: () => pickIt(t),
+  }, h('b', { raw: name }), h('small', { raw: sub }));
+  tiles.appendChild(tile(null, T('Blank page'), T('Start from nothing'), null));
+  for (const t of TEMPLATES) { const L = tplText(t); tiles.appendChild(tile(t, L.name, plural(L.parts.length, 'part'), t.ink)); }
+  const paint = () => {
+    for (const b of tiles.children) b.setAttribute('aria-checked', String(b.dataset.v === (cur ? cur.id : '')));
+    if (!cur) { info.style.display = 'none'; fill(info); return; }
+    const L = tplText(cur);
+    info.style.display = '';
+    fill(info, h('p', { raw: L.about }), h('ol', null, L.parts.map(([t]) => h('li', { raw: t }))), boardRow);
+  };
+  paint();
+  const el = h('div', null, tiles, info);
+  el.get = () => cur;
+  el.withBoard = () => boardBox.checked;
+  el.scrollToPick = () => {
+    const b = tiles.querySelector('[aria-checked="true"]');
+    if (!b) return;
+    const left = b.offsetLeft - tiles.offsetLeft, right = left + b.offsetWidth;
+    if (left < tiles.scrollLeft || right > tiles.scrollLeft + tiles.clientWidth) tiles.scrollTo({ left: Math.max(0, left - (tiles.clientWidth - b.offsetWidth) / 2), behavior: 'smooth' });
+  };
+  return el;
+}
+// Parts with their plans, and the plot board: beats in story order (linked), then the cards to think about.
+async function applyTemplate(p, L, withBoard) {
+  const ids = await Promise.all(L.parts.map(([title, plan], i) => createChapter(p.id, title, i + 1, '', 0, plan)));
+  if (!withBoard) return ids;
+  const bid = newId(), now = Date.now();
+  const doc = { title: fmt('{0}: plot', str(p.title, 80)).slice(0, 100), project: p.id, vis: p.vis, circle: p.circle || null, owner: meId(), members: [meId()], created: now, updated: now };
+  if (!await dset('boards/' + bid, doc)) return ids;
+  const beats = L.parts.map(([title, plan], i) => ({ id: 'beat' + (i + 1), kind: 'plot', text: title + ': ' + plan, x: (i % 3) * 252, y: Math.floor(i / 3) * 196 }));
+  beats.forEach((b, i) => { b.links = i + 1 < beats.length ? [beats[i + 1].id] : []; });
+  const top = Math.ceil(beats.length / 3) * 196 + 24;
+  const more = L.cards.map(([kind, text], i) => ({ id: 'card' + (i + 1), kind, text, x: (i % 3) * 252, y: top + Math.floor(i / 3) * 180, links: [] }));
+  await Promise.all(beats.concat(more).map(c => dset(`boards/${bid}/cards/${c.id}`, { kind: c.kind, text: c.text.slice(0, 600), x: c.x, y: c.y, by: meId(), at: now, links: c.links, votes: {} }, true)));
+  syncShelf('board', Object.assign({ id: bid }, doc), null);
+  return ids;
+}
+// "Genre templates" from the menu, the Write page and #templates links.
+function templateSheet() { newProjectSheet({ pick: true }); }
+
+/* =====================================================================
    Chapter editor: one writer at a time per chapter (renewable lease),
    live reading for everyone else, notes, contents drawer, Muse.
    ===================================================================== */
@@ -7544,6 +8489,7 @@ const ChapterView = {
   unmount() {
     this.flush();
     this.alive = false;
+    setTimeout(() => flushEvent('w:' + this.pid), 4000);
     if (!this.saving && !this.dirty) {
       if (this.metaT) this.saveMeta(this.baseWords);
       this.releaseLease();
@@ -7577,7 +8523,7 @@ const ChapterView = {
     this.titleIn = h('input', { class: 'ed-title-in', 'aria-label': 'Chapter title', maxlength: '140', readonly: true });
     this.titleIn.addEventListener('change', () => this.saveTitle());
     this.titleIn.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); this.titleIn.blur(); } });
-    this.projName = h('span', { class: 'proj', text: p ? str(p.title, 140) : '' });
+    this.projName = h('span', { class: 'proj', raw: p ? str(p.title, 140) : '' });
     this.status = h('span', { class: 'ed-status', 'aria-live': 'polite' });
     this.status2 = h('span', { class: 'ed-status in-ttl', 'aria-hidden': 'true' });
     this.contentsBtn = ibtn('list', 'Contents', () => this.togglePanel('contents'));
@@ -7608,7 +8554,8 @@ const ChapterView = {
     this.page.addEventListener('blur', () => this.flush());
     this.page.addEventListener('focus', () => { if (this.mode === 'write') this.renew(); });
     this.nav = h('nav', { class: 'ed-nav' });
-    this.scroll = h('div', { class: 'ed-scroll' }, this.page, this.nav);
+    this.planEl = h('aside', { class: 'ed-plan', 'aria-label': 'Plan for this part', style: { display: 'none' } });
+    this.scroll = h('div', { class: 'ed-scroll' }, this.planEl, this.page, this.nav);
     this.side = h('aside', { class: 'side', 'aria-label': 'Side panel' });
     this.root = h('div', { class: 'work ed' }, head, this.banner, this.tools, h('div', { class: 'ed-body' }, this.scroll, this.side));
     fill(this.el, this.root);
@@ -7632,6 +8579,7 @@ const ChapterView = {
     this.ch = Object.assign({ id: snap.id }, snap.data());
     if (document.activeElement !== this.titleIn) this.titleIn.value = str(this.ch.title, 140);
     if (first) this.baseWords = Number(this.ch.words) || 0;
+    this.paintPlan();
     this.renderNav();
     if (first && this.bodyLoaded) this.decideMode();
   },
@@ -7825,7 +8773,11 @@ const ChapterView = {
     this.saving = false;
     if (!ok) { this.dirty = true; if (this.alive) this.setStatus('Not saved', true); return; }
     this.savedBody = body;
-    if (words > this.baseWords) addWords(words - this.baseWords);
+    if (words > this.baseWords) {
+      addWords(words - this.baseWords);
+      const p = S.projects.get(this.pid);
+      if (p && visOf(p.vis) === 'circle' && p.circle) queueEvent('w:' + this.pid, { kind: 'words', project: this.pid }, words - this.baseWords);
+    }
     const metaDue = final || !this.alive || Date.now() - this.lastMeta > 60000 || !this.ch || Math.abs((Number(this.ch.words) || 0) - words) > 150;
     this.baseWords = words;
     noteLastWritten(this.pid, this.chid);
@@ -7847,6 +8799,38 @@ const ChapterView = {
     let total = 0;
     for (const c of this.chapters.values()) total += c.id === this.chid ? words : (Number(c.words) || 0);
     if (total !== Number(p.words)) dupdate('projects/' + this.pid, { words: total, updated: Date.now(), updatedBy: meId() }, true);
+  },
+  // The plan for this part, from a genre template or written by an author: a card above the page.
+  planKey() { return this.pid + ':' + this.chid; },
+  planHidden() { try { return JSON.parse(localStorage.getItem('ink-plan-hide') || '[]').includes(this.planKey()); } catch (e) { return false; } },
+  setPlanHidden(on) {
+    try {
+      const list = JSON.parse(localStorage.getItem('ink-plan-hide') || '[]').filter(k => k !== this.planKey());
+      if (on) list.push(this.planKey());
+      localStorage.setItem('ink-plan-hide', JSON.stringify(list.slice(-200)));
+    } catch (e) { /* ignore */ }
+    this.paintPlan();
+  },
+  paintPlan() {
+    if (!this.planEl) return;
+    const plan = str(this.ch && this.ch.plan, 600);
+    const p = S.projects.get(this.pid);
+    // The plan is the authors' working note: readers see only the writing.
+    if (!plan || this.planHidden() || !p || !canEditProject(p)) { this.planEl.style.display = 'none'; return; }
+    this.planEl.style.display = '';
+    fill(this.planEl,
+      h('div', { class: 'grow' }, h('b', { text: 'Plan for this part' }), h('p', { raw: plan })),
+      ibtn('write', 'Edit the plan', () => this.editPlan()),
+      ibtn('close', 'Hide the plan', () => { this.setPlanHidden(true); toast('Plan hidden. Bring it back from the More menu.'); }));
+  },
+  editPlan() {
+    const ta = h('textarea', { class: 'inp', rows: '4', maxlength: '600', placeholder: 'What happens in this part, and why does it matter?', autofocus: true });
+    ta.value = str(this.ch && this.ch.plan, 600);
+    const save = async () => {
+      const plan = ta.value.trim().slice(0, 600);
+      if (await dupdate(this.chPath(), { plan: plan || DEL })) { s.close(); if (plan) this.setPlanHidden(false); toast(plan ? 'Plan saved.' : 'Plan removed.'); }
+    };
+    const s = openSheet({ title: 'Plan for this part', body: h('div', null, field('Plan', ta, 'Shown above the page, to you and your co-authors.')), actions: [btn('Cancel', () => s.close(), 'ghost'), btn('Save plan', save, 'primary')] });
   },
   async saveTitle() {
     const t = this.titleIn.value.trim().slice(0, 140);
@@ -7896,12 +8880,13 @@ const ChapterView = {
   async love() {
     const quote = this.selectedText().slice(0, 300);
     if (quote) {
-      if (await dset(`projects/${this.pid}/notes/${newId()}`, { ch: this.chid, quote, text: '', kind: 'love', by: meId(), at: Date.now(), done: false })) toast('The authors will see the line you loved.');
+      const lid = newId();
+      if (await dset(`projects/${this.pid}/notes/${lid}`, { ch: this.chid, quote, text: '', kind: 'love', by: meId(), at: Date.now(), done: false })) { toast('The authors will see the line you loved.'); mailEvent({ kind: 'note', project: this.pid, note: lid }); }
       return;
     }
     const id = this.myLoveId();
     if (this.notes.has(id)) { await ddel(`projects/${this.pid}/notes/${id}`); return; }
-    if (await dset(`projects/${this.pid}/notes/${id}`, { ch: this.chid, quote: '', text: '', kind: 'love', by: meId(), at: Date.now(), done: false })) toast('The authors will see that you loved this part. Select a line first to love just that line.');
+    if (await dset(`projects/${this.pid}/notes/${id}`, { ch: this.chid, quote: '', text: '', kind: 'love', by: meId(), at: Date.now(), done: false })) { toast('The authors will see that you loved this part. Select a line first to love just that line.'); mailEvent({ kind: 'note', project: this.pid, note: id }); }
   },
   paintNoteCount() {
     const p = S.projects.get(this.pid);
@@ -7971,7 +8956,8 @@ const ChapterView = {
     const post = async () => {
       const text = ta.value.trim();
       if (!text) { ta.focus(); return; }
-      if (await dset(`projects/${this.pid}/notes/${newId()}`, { ch: this.chid, quote, text: text.slice(0, 1000), by: meId(), at: Date.now(), done: false })) { s.close(); toast('Note posted.'); if (this.panel !== 'notes') this.togglePanel('notes'); }
+      const nid = newId();
+      if (await dset(`projects/${this.pid}/notes/${nid}`, { ch: this.chid, quote, text: text.slice(0, 1000), by: meId(), at: Date.now(), done: false })) { s.close(); toast('Note posted.'); mailEvent({ kind: 'note', project: this.pid, note: nid }); if (this.panel !== 'notes') this.togglePanel('notes'); }
     };
     const body = h('div', null,
       quote ? h('div', { class: 'note', style: { paddingTop: '0' } }, h('span', { class: 'q', style: { cursor: 'default' }, text: quote })) : h('p', { class: 'hint', style: { marginTop: '0' }, text: 'Tip: select a line first to pin your note to it.' }),
@@ -8061,6 +9047,8 @@ const ChapterView = {
       p ? opt('book', 'Export the whole project', () => exportProject(p)) : null,
       opt('copy', 'Copy the text of this part', () => copyText(htmlToText(this.page.innerHTML))),
       opt('expand', this.root.classList.contains('zen') ? 'Leave focus mode' : 'Focus mode', () => this.toggleZen()),
+      this.ch && this.ch.plan && this.planHidden() ? opt('list', 'Show the plan', () => this.setPlanHidden(false))
+        : p && canEditProject(p) ? opt('list', this.ch && this.ch.plan ? 'Edit the plan' : 'Add a plan for this part', () => this.editPlan()) : null,
       opt('font', 'Text size', () => textSizeSheet()),
       this.mode === 'write' && p && canEditProject(p) ? opt('trash', 'Delete this part', async () => {
         const yes = await confirmSheet({ title: 'Delete this part?', text: fmt('"{0}" will be deleted for everyone.', str(this.ch && this.ch.title, 100)), ok: 'Delete' });
@@ -8215,6 +9203,7 @@ Views.board = {
   unmount() {
     this.touchBoard.flush();
     this.alive = false;
+    flushEvent('b:' + this.bid);
     clearTimeout(this.presT);
     this.presT = null;
     (this.unsubs || []).forEach(u => u());
@@ -8574,6 +9563,8 @@ Views.board = {
     if (!ok) return;
     bumpCounter('cards');
     this.touchBoard();
+    const b = S.boards.get(this.bid);
+    if (b && visOf(b.vis) === 'circle' && b.circle) queueEvent('b:' + this.bid, { kind: 'board', board: this.bid }, 1);
     if (!text) setTimeout(() => { if (this.alive && this.nodes.has(id)) this.editCard(id); else if (this.alive) this.pendingEdit = id; }, 60);
   },
   editCard(id) {
@@ -9295,7 +10286,7 @@ async function joinCircle(c) {
   const st = memberState(meId(), c);
   if (st !== 'none') return true;
   const ok = await dupdate('circles/' + c.id, { ['members.' + meId()]: c.open === false ? 'pending' : 'member' });
-  if (ok) toast(c.open === false ? 'Request sent. The host will let you in.' : fmt('You joined {0}.', str(c.name, 60)));
+  if (ok) { toast(c.open === false ? 'Request sent. The host will let you in.' : fmt('You joined {0}.', str(c.name, 60))); mailEvent({ kind: 'join', circle: c.id }); }
   return ok;
 }
 async function leaveCircle(c) {
@@ -9719,7 +10710,7 @@ Views.circle = {
       if (v === 'private' || (v === 'circle' && it.circle !== c.id)) {
         if (!await dupdate(SHELF_COL[type] + '/' + it.id, { vis: 'circle', circle: c.id, updated: now })) return;
         await syncShelf(type, Object.assign({}, it, { vis: 'circle', circle: c.id }), it);
-      } else await dset(`circles/${c.id}/shelf/${type}-${it.id}`, { type, id: it.id, title: str(it.title, 100), by: meId(), at: now }, true);
+      } else if (await dset(`circles/${c.id}/shelf/${type}-${it.id}`, { type, id: it.id, title: str(it.title, 100), by: meId(), at: now }, true)) mailEvent({ kind: 'shelf', circle: c.id, type, id: it.id });
       if (!this.input) return;
       this.input.value = note.value;
       this.send({ ref: { type, id: it.id, title: str(it.title, 100) } });
@@ -9932,7 +10923,7 @@ Views.circle = {
       inner.appendChild(h('section', { style: { marginBottom: '28px' } }, h('div', { class: 'sec-h' }, h('h2', { text: 'Waiting to join' })),
         h('div', { class: 'panel' }, pend.map(uid => h('div', { class: 'board-row' }, h('div', { class: 'grow' }, personBtn(uid, str(People.profileOf(uid).bio, 80) || 'Asked to join', 34)),
           btn('Decline', () => dupdate('circles/' + c.id, { ['members.' + uid]: DEL }), 'small ghost'),
-          btn('Let in', () => dupdate('circles/' + c.id, { ['members.' + uid]: 'member' }).then(ok => ok && toast(People.name(uid) + ' is in.')), 'small dark'))))));
+          btn('Let in', () => dupdate('circles/' + c.id, { ['members.' + uid]: 'member' }).then(ok => { if (ok) { toast(People.name(uid) + ' is in.'); mailEvent({ kind: 'join', circle: c.id, who: uid }); } }), 'small dark'))))));
     }
     const members = membersOf(c).sort((a, b) => (isOnline(b) ? 1 : 0) - (isOnline(a) ? 1 : 0));
     inner.appendChild(h('div', { class: 'sec-h' }, h('h2', { text: plural(members.length, 'member') })));
@@ -10108,7 +11099,7 @@ Views.pad = {
     this.savePad();
     setPresence({ spr: null });
     bumpCounter('sprints');
-    await dupdate(`circles/${this.cid}/sprints/${this.sp.id}`, { ['results.' + meId()]: { w, at: Date.now() } }, true);
+    if (await dupdate(`circles/${this.cid}/sprints/${this.sp.id}`, { ['results.' + meId()]: { w, at: Date.now() } }, true) && w > 0) mailEvent({ kind: 'result', circle: this.cid, sprint: this.sp.id });
     if (!this.alive) return;
     const text = this.ta.value;
     const body = h('div', null,
@@ -10241,6 +11232,7 @@ function onAuth(user) {
   if (user) {
     startSession();
     setTimeout(() => syncPush(false), 4000);
+    setTimeout(() => syncCmail(), 5000);
     const invite = takeInvite();
     if (invite) {
       autoJoin(invite);
