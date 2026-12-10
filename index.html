@@ -1074,6 +1074,122 @@ a.btn { text-decoration: none; }
 .card-ta { width: 100%; box-sizing: border-box; resize: vertical; line-height: 1.5; }
 .card-warn { margin: -4px 0 12px; color: var(--red); font-size: 14px; }
 @media (max-width: 759px) { .card-canvas { max-height: 34vh; } }
+
+/* ---------- daily prompt ----------
+   The day's prompt is an index card: a red rule under the heading, blue rules under the words. */
+.dp-k { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 14px; font-weight: 700; }
+.dp-k .ico { width: 16px; height: 16px; color: var(--red); }
+.dp-s { display: inline-flex; align-items: center; gap: 3px; color: var(--c5); font-weight: 800; font-size: 14px; white-space: nowrap; }
+.dp-s .ico { width: 16px; height: 16px; }
+.dp-s.small { font-size: 13px; }
+.dp-s.small .ico { width: 14px; height: 14px; }
+.dp-card {
+  background: var(--card); border-radius: 4px; padding: 0 20px 16px; margin: 0 0 26px;
+  box-shadow: 0 1px 0 rgba(var(--shadow), .05), 0 18px 40px -30px rgba(var(--shadow), .55);
+}
+.dp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0 8px; border-bottom: 1.5px solid var(--red); }
+.dp-card-q {
+  display: block; width: 100%; text-align: left; border: 0; padding: 0 2px; margin: 4px 0 14px; cursor: pointer; color: var(--ink);
+  font-family: var(--display); line-height: 32px; background: repeating-linear-gradient(to bottom, transparent 0 30px, var(--rule) 30px 31px, transparent 31px 32px);
+}
+.dp-card-q .q { display: block; font-weight: 700; font-size: 24px; }
+.dp-card-q .alt { display: block; font-size: 16.5px; color: var(--ink-2); }
+.dp-card-q:hover .q { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.dp-card-foot { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.dp-done { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 700; }
+.dp-done .ico, .dp-likes .ico { width: 17px; height: 17px; }
+.dp-likes { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); font-weight: 700; }
+.dp-likes .ico { color: var(--red); }
+
+.dp-page { max-width: 760px; }
+.dp-head {
+  background: var(--card); border-radius: 4px; padding: 0 24px 18px; margin: 4px 0 18px;
+  box-shadow: 0 1px 0 rgba(var(--shadow), .05), 0 22px 48px -32px rgba(var(--shadow), .6);
+}
+.dp-head-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; padding: 12px 0 9px; border-bottom: 1.5px solid var(--red); }
+.dp-date { color: var(--ink-3); font-size: 14px; }
+.dp-q, .dp-alt { font-family: var(--display); line-height: 44px; background: repeating-linear-gradient(to bottom, transparent 0 42px, var(--rule) 42px 43px, transparent 43px 44px); }
+.dp-q { font-weight: 800; font-size: clamp(25px, 4.4vw, 35px); letter-spacing: -0.01em; margin: 6px 0 0; padding: 0 2px; }
+.dp-alt { font-size: 19px; color: var(--ink-2); margin: 0; padding: 0 2px; }
+.dp-meta { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; }
+.dp-streak { color: var(--c5); }
+
+.dp-write, .dp-mine {
+  background: var(--card); border-radius: 4px; padding: 14px 20px 12px;
+  box-shadow: 0 1px 0 rgba(var(--shadow), .05), 0 14px 32px -28px rgba(var(--shadow), .5);
+}
+.dp-write:focus-within { box-shadow: 0 0 0 2px var(--focus); }
+.dp-hint { margin: 0 0 6px; color: var(--ink-2); font-size: 14.5px; }
+.dp-ta {
+  display: block; width: 100%; min-height: 168px; resize: none; border: 0; outline: none; padding: 0 2px; margin: 0;
+  font-family: var(--display); font-size: 19px; line-height: 32px; color: var(--ink); background-color: transparent;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 30px, var(--rule) 30px 31px, transparent 31px 32px); background-attachment: local;
+}
+.dp-ta::placeholder { color: var(--ink-3); font-style: italic; }
+.dp-write-foot, .dp-mine-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.dp-mine { border-top: 3px solid var(--ok); padding-top: 12px; }
+.dp-mine-h { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.dp-text { font-family: var(--display); font-size: 18.5px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; color: var(--ink); }
+
+.dp-wall .sec-h { align-items: center; flex-wrap: wrap; }
+.dp-list { display: grid; gap: 14px; }
+.dp-entry {
+  background: var(--card); border-radius: 4px; padding: 10px 16px 6px 18px; border-left: 3px solid var(--wc, var(--rule));
+  box-shadow: 0 1px 0 rgba(var(--shadow), .05), 0 10px 26px -24px rgba(var(--shadow), .55);
+}
+.dp-entry-h { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; min-width: 0; }
+.dp-entry-h .ibtn { width: 34px; height: 34px; flex: none; }
+.dp-who { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; min-width: 0; font-weight: 700; color: var(--ink); }
+.dp-who .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dp-who:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
+.dp-entry-f { display: flex; margin: 4px 0 0 -6px; }
+.dp-like {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; min-width: 40px; padding: 4px 10px 4px 7px;
+  border-radius: 999px; border: 0; background: none; color: var(--ink-2); cursor: pointer; font-weight: 700;
+}
+.dp-like .ico { width: 20px; height: 20px; }
+.dp-like:hover:not(:disabled) { background: var(--card-2); }
+.dp-like[aria-pressed="true"], .dp-mine .dp-like .ico { color: var(--red); }
+.dp-like[aria-pressed="true"] svg path { fill: currentColor; }
+.dp-like:disabled { cursor: default; }
+
+.dp-gate { position: relative; }
+.dp-ghosts { display: grid; gap: 14px; filter: blur(5px); opacity: .75; pointer-events: none; user-select: none; }
+.dp-ghost { background: var(--card); border-radius: 4px; padding: 16px 18px; display: grid; gap: 11px; }
+.dp-ghost i { display: block; height: 11px; border-radius: 6px; background: var(--rule); }
+.dp-ghost i:nth-child(1) { width: 30%; background: var(--line); }
+.dp-ghost i:nth-child(2) { width: 92%; }
+.dp-ghost i:nth-child(3) { width: 76%; }
+.dp-ghost i:nth-child(4) { width: 52%; }
+.dp-gate-msg { display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; padding: 26px 20px; }
+.dp-ghosts + .dp-gate-msg { position: absolute; inset: 0; background: color-mix(in srgb, var(--desk) 45%, transparent); }
+.dp-gate-msg b { font-family: var(--display); font-size: 21px; line-height: 1.25; max-width: 30ch; }
+.dp-days { display: flex; align-items: center; gap: 8px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+.due-dot { display: none; }
+.due-dot.on { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-left: auto; flex: none; }
+.tab .due-dot.on { position: absolute; top: 7px; left: calc(50% + 9px); margin: 0; box-shadow: 0 0 0 2px var(--card); }
+
+/* the prompt on the welcome page */
+.land-daily {
+  max-width: 1180px; margin: 0 auto; padding: 60px 20px 72px; display: grid; gap: 40px; align-items: center;
+  border-top: 1px solid var(--line);
+}
+.land.daily-first .land-daily { border-top: 0; padding-top: 22px; }
+.land-daily + .hero, .land-daily + .pillars { border-top: 1px solid var(--line); padding-top: 60px; }
+.ld-card {
+  background: var(--card); border-radius: 4px; padding: 0 26px 22px; width: 100%; max-width: 520px; justify-self: center;
+  box-shadow: 0 1px 0 rgba(var(--shadow), .05), 0 30px 60px -40px rgba(var(--shadow), .7); transform: rotate(-1.2deg);
+}
+.ld-k { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 0 10px; border-bottom: 1.5px solid var(--red); color: var(--ink-2); font-weight: 700; }
+.ld-date { color: var(--ink-3); font-weight: 500; font-size: 15px; }
+.ld-q, .ld-alt { font-family: var(--display); line-height: 48px; margin: 0; padding: 0 2px; background: repeating-linear-gradient(to bottom, transparent 0 46px, var(--rule) 46px 47px, transparent 47px 48px); }
+.ld-q { font-weight: 800; font-size: clamp(27px, 3.4vw, 37px); margin-top: 8px; letter-spacing: -0.01em; }
+.ld-alt { font-size: 20px; color: var(--ink-2); }
+.ld-copy p { color: var(--ink-2); font-size: 17.5px; line-height: 1.6; max-width: 46ch; margin: 0 0 26px; }
+@media (min-width: 860px) { .land-daily { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+.dp-card .grow, .dp-page .grow { flex: 1; min-width: 0; }
+.dp-s .ico path:first-child, .dp-streak .ico path:first-child { fill: currentColor; fill-opacity: .18; }
 </style>
 </head>
 <body>
@@ -1172,6 +1288,7 @@ const ICONS = {
   upload: '<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/>',
   people: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.6.6 2.7 2.3 3 4.9"/>',
   user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/>',
+  flame: '<path d="M12 21.2c-3.8 0-6.6-2.7-6.6-6.3 0-2.4 1.1-4.2 2.6-5.8.3 1.5 1 2.5 2.1 3-.5-3.6 1.3-6.8 4.4-9 .1 3.1 1.5 5 3 6.8 1.2 1.5 2.1 3.1 2.1 5.2 0 3.6-3 6.1-7.6 6.1z"/><path d="M12.2 21.2c-1.7 0-2.9-1.2-2.9-2.8 0-1.8 1.4-3 3-4.8.4 1.5 2.7 2.6 2.7 4.8 0 1.6-1.2 2.8-2.8 2.8z"/>',
   heart: '<path d="M12 19.5s-7.5-4.3-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.3-7.5 9.6-7.5 9.6z"/>',
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.8 6.7M8.2 13.2l7.6 4.1"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
@@ -5865,6 +5982,7 @@ Object.assign(TR, {
 ]
 });
 Object.assign(TR, {"Share as an image": ["चित्र म्हणून शेअर करा", "तस्वीर के रूप में शेयर करें"], "Share these lines as an image": ["या ओळी चित्र म्हणून शेअर करा", "इन पंक्तियों को तस्वीर के रूप में शेयर करें"], "For WhatsApp status, Instagram and anywhere else.": ["WhatsApp स्टेटस, Instagram आणि कुठेही.", "WhatsApp स्टेटस, Instagram और कहीं भी।"], "Preview of the image": ["चित्राचा प्रीव्ह्यू", "तस्वीर का प्रीव्यू"], "Text on the image": ["चित्रावरचा मजकूर", "तस्वीर पर लिखा पाठ"], "Too long to fit, so the end is cut off. Shorten it, or try Story.": ["मजकूर बसत नाही, म्हणून शेवट कापला आहे. थोडा कमी करा, किंवा स्टोरी आकार वापरून पाहा.", "पाठ पूरा नहीं आ रहा, इसलिए आख़िरी हिस्सा कट गया है। थोड़ा छोटा करें, या स्टोरी आकार आज़माएँ।"], "Style": ["शैली", "शैली"], "Shape": ["आकार", "आकार"], "Letters": ["अक्षरं", "अक्षर"], "Alignment": ["मांडणी", "संरेखण"], "Paper": ["कागद", "काग़ज़"], "Night": ["रात्र", "रात"], "Ink": ["शाई", "स्याही"], "Monsoon": ["पावसाळा", "मानसून"], "Dusk": ["संध्याकाळ", "सांझ"], "Portrait": ["उभा", "खड़ा"], "Story": ["स्टोरी", "स्टोरी"], "Book": ["पुस्तकी", "किताबी"], "Plain": ["साधी", "सादा"], "Centre": ["मध्यभागी", "बीच में"], "Left": ["डावीकडे", "बाईं ओर"], "Show my name": ["माझं नाव दाखवा", "मेरा नाम दिखाएँ"], "Share": ["शेअर करा", "शेयर करें"], "Save image": ["चित्र सेव्ह करा", "तस्वीर सेव करें"], "Nothing to put on the image yet. Write a few lines first.": ["चित्रावर टाकायला अजून काही नाही. आधी काही ओळी लिहा.", "तस्वीर पर डालने को अभी कुछ नहीं है। पहले कुछ पंक्तियाँ लिखें।"]});
+Object.assign(TR, {"Today's prompt on Inkcircle: {0}": ["Inkcircle वरचा आजचा विषय: {0}", "Inkcircle पर आज का विषय: {0}"], "Write yours, then read what others wrote.": ["तुमचं लिहा, मग इतरांनी काय लिहिलं ते वाचा.", "अपना लिखें, फिर पढ़ें कि दूसरों ने क्या लिखा।"], "Link copied. Send it to a writer friend.": ["लिंक कॉपी झाली. लेखक मित्राला पाठवा.", "लिंक कॉपी हो गया। किसी लेखक दोस्त को भेजें।"], "Daily prompt": ["रोजचा विषय", "रोज़ का विषय"], "{0}-day streak": ["सलग {0} दिवस", "लगातार {0} दिन"], "Today's prompt": ["आजचा विषय", "आज का विषय"], "You wrote today": ["आज तुम्ही लिहिलंत", "आज आपने लिखा"], "Likes": ["पसंती", "पसंद"], "Read what others wrote": ["इतरांनी काय लिहिलं ते वाचा", "पढ़ें दूसरों ने क्या लिखा"], "Write yours": ["तुमचं लिहा", "अपना लिखें"], "Keep your {0}-day streak going.": ["सलग {0} दिवसांची लय सोडू नका.", "लगातार {0} दिनों की लय बनाए रखें।"], "Ten minutes is enough.": ["दहा मिनिटं पुरेत.", "दस मिनट काफ़ी हैं।"], "A new prompt every day at midnight, India time.": ["रोज मध्यरात्री (भारतीय वेळेनुसार) नवा विषय.", "हर रोज़ आधी रात (भारतीय समय) को नया विषय।"], "A poem, a scene, a memory. A few lines are enough.": ["कविता, प्रसंग, आठवण. चार ओळीसुद्धा पुरेत.", "कविता, दृश्य, कोई याद। चार पंक्तियाँ भी काफ़ी हैं।"], "Your piece": ["तुमचं लेखन", "आपकी रचना"], "Post": ["पोस्ट करा", "पोस्ट करें"], "Write first. Everyone else's pieces open once yours is posted.": ["आधी लिहा. तुमचं पोस्ट झालं की इतरांचं लेखन उघडतं.", "पहले लिखें। आपकी रचना पोस्ट होते ही बाक़ी सबकी रचनाएँ खुल जाती हैं।"], "edited": ["बदललेलं", "संपादित"], "Who liked it": ["कोणाकोणाला आवडलं", "किस-किस को पसंद आया"], "Invite a friend": ["मित्राला बोलवा", "दोस्त को बुलाएँ"], "Edit": ["बदला", "बदलें"], "Write a few words first.": ["आधी थोडं तरी लिहा.", "पहले कुछ तो लिखें।"], "Posted. That's a {0}-day streak.": ["पोस्ट झालं. सलग {0} दिवस!", "पोस्ट हो गया। लगातार {0} दिन!"], "Posted. Now read what others wrote.": ["पोस्ट झालं. आता इतरांनी काय लिहिलं ते वाचा.", "पोस्ट हो गया। अब पढ़ें कि दूसरों ने क्या लिखा।"], "Delete your piece?": ["तुमचं लेखन हटवायचं?", "अपनी रचना हटाएँ?"], "It's removed from the day's writing for everyone.": ["त्या दिवसाच्या लेखनातून ते सगळ्यांसाठी हटवलं जाईल.", "उस दिन के लेखन से यह सबके लिए हट जाएगी।"], "Today's writing": ["आजचं लेखन", "आज का लेखन"], "Writing from this day": ["या दिवसाचं लेखन", "इस दिन का लेखन"], "Newest": ["नवीन आधी", "नए पहले"], "Most liked": ["सर्वाधिक पसंतीचं", "सबसे ज़्यादा पसंद"], "Today's writing isn't open yet. Try again in a little while.": ["आजचं लेखन अजून उघडलेलं नाही. थोड्या वेळाने पुन्हा पाहा.", "आज का लेखन अभी खुला नहीं है। थोड़ी देर बाद फिर देखें।"], "Nobody else has written yet today. Invite a writer friend to answer the same prompt.": ["आज अजून इतर कोणी लिहिलेलं नाही. याच विषयावर लिहायला एखाद्या लेखक मित्राला बोलवा.", "आज अभी तक किसी और ने नहीं लिखा। इसी विषय पर लिखने के लिए किसी लेखक दोस्त को बुलाएँ।"], "Nobody else wrote on this day.": ["या दिवशी इतर कोणी लिहिलं नाही.", "इस दिन किसी और ने नहीं लिखा।"], "Be the first to write today.": ["आज सगळ्यात आधी तुम्ही लिहा.", "आज सबसे पहले आप लिखें।"], "One writer has written today.": ["आज एका लेखकाने लिहिलं आहे.", "आज एक लेखक ने लिखा है।"], "{0} writers have written today.": ["आज {0} लेखकांनी लिहिलं आहे.", "आज {0} लेखकों ने लिखा है।"], "Post yours to read theirs.": ["तुमचं पोस्ट करा, मग त्यांचं वाचा.", "अपनी रचना पोस्ट करें, फिर उनकी पढ़ें।"], "Writers who come later will read yours.": ["नंतर येणारे लेखक तुमचं वाचतील.", "बाद में आने वाले लेखक आपकी रचना पढ़ेंगे।"], "Like": ["आवडलं", "पसंद"], "This piece": ["हे लेखन", "यह रचना"], "Report this piece": ["या लेखनाची तक्रार करा", "इस रचना की शिकायत करें"], "Other days": ["इतर दिवस", "दूसरे दिन"], "Yesterday's writing": ["कालचं लेखन", "कल का लेखन"], "Previous day": ["आदला दिवस", "पिछला दिन"], "Back to today": ["आजच्या विषयावर परत", "आज के विषय पर लौटें"], "Next day": ["पुढचा दिवस", "अगला दिन"], "Show the prompt": ["विषय दाखवा", "विषय दिखाएँ"], "This piece is sent with your report. The writer is not told who reported it.": ["हे लेखन तुमच्या तक्रारीसोबत पाठवलं जातं. तक्रार कोणी केली हे लेखकाला सांगितलं जात नाही.", "यह रचना आपकी शिकायत के साथ भेजी जाती है। लेखक को नहीं बताया जाता कि शिकायत किसने की।"], "Not written yet today": ["आज अजून लिहिलं नाही", "आज अभी लिखा नहीं"], "One prompt a day. Write yours in ten minutes.": ["रोज एक विषय. दहा मिनिटांत तुमचं लिहा.", "रोज़ एक विषय। दस मिनट में अपना लिखें।"], "Every writer on Inkcircle gets the same prompt. Post a poem, a scene or a memory, and the day's writing opens: read what everyone else made of it.": ["Inkcircle वरच्या प्रत्येक लेखकाला रोज एकच विषय मिळतो. कविता, प्रसंग किंवा आठवण पोस्ट करा, की त्या दिवसाचं लेखन उघडतं: इतरांनी त्या विषयावर काय लिहिलं ते वाचा.", "Inkcircle पर हर लेखक को रोज़ एक ही विषय मिलता है। कविता, दृश्य या कोई याद पोस्ट करें, और उस दिन का लेखन खुल जाता है: पढ़ें कि बाक़ी सबने उस विषय पर क्या लिखा।"], "Pieces you post for the daily prompt can be read by every signed-in writer. You can edit or delete yours at any time.": ["रोजच्या विषयावर तुम्ही पोस्ट केलेलं लेखन साइन इन केलेला प्रत्येक लेखक वाचू शकतो. तुमचं लेखन तुम्ही कधीही बदलू किंवा हटवू शकता.", "रोज़ के विषय पर आपकी पोस्ट की गई रचनाएँ साइन इन किया हुआ हर लेखक पढ़ सकता है। आप अपनी रचना कभी भी बदल या हटा सकते हैं।"]});
 Object.assign(NOUNS, {"word": {"mr": ["शब्द", "शब्द"], "hi": ["शब्द", "शब्द"]}, "member": {"mr": ["सदस्य", "सदस्य"], "hi": ["सदस्य", "सदस्य"]}, "writer": {"mr": ["लेखक", "लेखक"], "hi": ["लेखक", "लेखक"]}, "card": {"mr": ["कार्ड", "कार्डं"], "hi": ["कार्ड", "कार्ड"]}, "part": {"mr": ["भाग", "भाग"], "hi": ["हिस्सा", "हिस्से"]}});
 
 /* =====================================================================
@@ -6343,6 +6461,7 @@ async function startDemo() {
   P.optimistic = false;
   P.me = { id: 'demo-you', name: 'You', photo: '', email: '' };
   if (!(await dget('circles/founders'))) await seedDemo();
+  await seedDailyDemo();
   P.live = DemoLive();
   if (P.preview) {
     try { P.sample = await window.claude.use('sample'); } catch (e) { P.sample = null; }
@@ -6629,6 +6748,20 @@ function cardLayout(ctx, text, family, maxW, maxH, big, small) {
   if (kept.length) kept[kept.length - 1] = { t: kept[kept.length - 1].t.replace(/[\s.,;:!?।]*$/, '') + '…' };
   return Object.assign(L, { lines: kept, height: h2, cut: true });
 }
+function cardWrap(ctx, text, maxW, most) {
+  const lines = [];
+  let line = '';
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    const t = line ? line + ' ' + w : w;
+    if (!line || ctx.measureText(t).width <= maxW) line = t;
+    else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  if (lines.length <= most) return lines;
+  const kept = lines.slice(0, most);
+  kept[most - 1] = kept[most - 1].replace(/[\s.,;:!?।]*$/, '') + '…';
+  return kept;
+}
 async function drawCard(canvas, o) {
   await cardFonts();
   const [W, H] = CARD_SHAPES[o.shape] || CARD_SHAPES.square;
@@ -6638,13 +6771,30 @@ async function drawCard(canvas, o) {
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const family = o.font === 'sans' ? '"Alegreya Sans", "Mukta", sans-serif' : '"Alegreya", "Noto Serif Devanagari", serif';
   const story = o.shape === 'story';
-  const padX = 120, top = story ? 360 : 170, bottom = story ? 420 : 200, nameH = o.name ? 100 : 0;
-  const maxW = W - padX * 2, maxH = H - top - bottom - nameH;
-  const L = cardLayout(ctx, o.text || '', family, maxW, maxH, story ? 84 : 76, 30);
+  const padX = 120, bottom = story ? 420 : 200, nameH = o.name ? 100 : 0;
+  let top = story ? 360 : 170;
+  const maxW = W - padX * 2;
   const center = o.align !== 'left', x = center ? W / 2 : padX;
-  let y = top + Math.max(0, (maxH - L.height) / 2);
   ctx.textAlign = center ? 'center' : 'left';
   ctx.textBaseline = 'alphabetic';
+  if (o.title) {
+    // the prompt this piece answers, above it
+    const tfs = story ? 52 : 46, tlh = Math.round(tfs * 1.3);
+    let hy = (story ? 300 : 112) + 30;
+    if (o.kicker) {
+      ctx.fillStyle = accent; ctx.font = `700 30px ${family}`;
+      ctx.fillText(o.kicker, x, hy);
+      hy += 22 + tfs;
+    } else hy += tfs - 30;
+    // Devanagari has no italic; a slanted copy looks wrong, so it stays upright
+    ctx.fillStyle = sub; ctx.font = `${/[\u0900-\u097F]/.test(o.title) ? '' : 'italic '}500 ${tfs}px ${family}`;
+    const tl = cardWrap(ctx, o.title, maxW, 2);
+    tl.forEach((t, i) => ctx.fillText(t, x, hy + i * tlh));
+    top = hy + (tl.length - 1) * tlh + 110;
+  }
+  const maxH = H - top - bottom - nameH;
+  const L = cardLayout(ctx, o.text || '', family, maxW, maxH, story ? 84 : 76, 30);
+  let y = top + Math.max(0, (maxH - L.height) / 2);
   ctx.fillStyle = accent;
   ctx.fillRect(center ? W / 2 - 32 : padX, y - 56, 64, 6);
   ctx.fillStyle = fg;
@@ -6674,11 +6824,11 @@ async function drawCard(canvas, o) {
   if (host) { ctx.fillStyle = sub; ctx.font = '500 28px "Alegreya Sans", sans-serif'; ctx.fillText(host, fx + w1 + 22, fy); }
   return { cut: !!L.cut };
 }
-function cardSheet(text) {
+function cardSheet(text, extra = {}) {
   text = str(text, 1200).trim();
   if (!text) { toast('Nothing to put on the image yet. Write a few lines first.'); return; }
   const pref = cardPrefs();
-  const o = { text, style: pref.style || 'paper', shape: pref.shape || 'square', font: pref.font || 'serif', align: pref.align || 'center', name: pref.name !== false };
+  const o = { text, style: pref.style || 'paper', shape: pref.shape || 'square', font: pref.font || 'serif', align: pref.align || 'center', name: pref.name !== false, title: str(extra.title, 240), kicker: str(extra.kicker, 80), showTitle: true };
   const myName = str(People.name(meId()), 60);
   const save = () => { try { localStorage.setItem('ink-card', JSON.stringify({ style: o.style, shape: o.shape, font: o.font, align: o.align, name: o.name })); } catch (e) { /* ignore */ } };
   const canvas = h('canvas', { class: 'card-canvas', role: 'img', 'aria-label': 'Preview of the image' });
@@ -6689,7 +6839,7 @@ function cardSheet(text) {
     clearTimeout(timer);
     timer = setTimeout(async () => {
       const my = ++seq;
-      const r = await drawCard(canvas, Object.assign({}, o, { name: o.name && myName ? myName : '' }));
+      const r = await drawCard(canvas, Object.assign({}, o, { name: o.name && myName ? myName : '', title: o.showTitle ? o.title : '', kicker: o.showTitle ? o.kicker : '' }));
       if (my === seq) warn.style.display = r.cut ? '' : 'none';
     }, wait);
   };
@@ -6697,6 +6847,7 @@ function cardSheet(text) {
   ta.value = o.text;
   const pick = (key, opts) => chipGroup(opts, o[key], { onChange: v => { o[key] = v; save(); redraw(0); } });
   const nameBox = h('input', { type: 'checkbox', checked: o.name, onChange: () => { o.name = nameBox.checked; save(); redraw(0); } });
+  const titleBox = h('input', { type: 'checkbox', checked: true, onChange: () => { o.showTitle = titleBox.checked; redraw(0); } });
   const imageFile = async () => {
     const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
     const base = slug(o.text.split('\n')[0]).slice(0, 40) || 'inkcircle';
@@ -6721,6 +6872,7 @@ function cardSheet(text) {
         group('Shape', pick('shape', [['square', 'Square'], ['portrait', 'Portrait'], ['story', 'Story']])),
         group('Letters', pick('font', [['serif', 'Book'], ['sans', 'Plain']])),
         group('Alignment', pick('align', [['center', 'Centre'], ['left', 'Left']])),
+        o.title ? h('label', { class: 'check-row' }, titleBox, h('span', { text: 'Show the prompt' })) : null,
         myName ? h('label', { class: 'check-row' }, nameBox, h('span', { text: 'Show my name' })) : null)),
     actions: [
       shareFiles ? btn('Save image', saveImage, 'ghost', 'download') : null,
@@ -6834,7 +6986,7 @@ function blockedSheet() {
   const s = openSheet({ title: 'Blocked writers', body: list, actions: [btn('Done', () => s.close(), 'ghost')], onClose: off });
 }
 const REPORT_REASONS = [['harassment', 'Harassment or bullying'], ['spam', 'Spam'], ['content', 'Inappropriate content'], ['copy', 'Copied work'], ['other', 'Something else']];
-function reportSheet({ type, about, circle = null, ref = null, text = '' }) {
+function reportSheet({ type, about, circle = null, ref = null, text = '', label = '' }) {
   const reason = chipGroup(REPORT_REASONS, 'harassment');
   const note = h('textarea', { class: 'inp', rows: '3', maxlength: '1000', placeholder: 'Anything that helps us understand (optional)' });
   const send = async () => {
@@ -6844,10 +6996,10 @@ function reportSheet({ type, about, circle = null, ref = null, text = '' }) {
     toast('Thank you. Your report was sent to the people who run Inkcircle.', about && about !== meId() && !isBlocked(about) ? { action: { label: T('Block writer'), fn: () => blockSheet(about) } } : {});
   };
   const body = h('div', null,
-    h('p', { class: 'muted', style: { marginTop: '0' }, text: type === 'message' ? 'This message is sent with your report. The writer is not told who reported it.' : 'The writer is not told who reported them.' }),
+    h('p', { class: 'muted', style: { marginTop: '0' }, text: label ? 'This piece is sent with your report. The writer is not told who reported it.' : type === 'message' ? 'This message is sent with your report. The writer is not told who reported it.' : 'The writer is not told who reported them.' }),
     text ? h('div', { class: 'note', style: { paddingTop: '0' } }, h('span', { class: 'q', style: { cursor: 'default' }, raw: str(text, 300) })) : null,
     group('What is wrong?', reason), field('Details', note));
-  const s = openSheet({ title: type === 'message' ? 'Report this message' : fmt('Report {0}', People.name(about)), body, actions: [btn('Cancel', () => s.close(), 'ghost'), btn('Send report', send, 'primary')] });
+  const s = openSheet({ title: label || (type === 'message' ? 'Report this message' : fmt('Report {0}', People.name(about))), body, actions: [btn('Cancel', () => s.close(), 'ghost'), btn('Send report', send, 'primary')] });
 }
 
 // ---------- install ----------
@@ -6887,11 +7039,11 @@ const NAV = [['desk', 'Desk', 'desk'], ['write', 'Write', 'write'], ['brainstorm
 function renderShell() {
   const brand = () => h('button', { class: 'brand', type: 'button', 'aria-label': 'Inkcircle: go to your desk', onClick: () => go(signedIn() ? '#desk' : '#welcome') }, markSvg(true), h('span', { class: 'word', text: 'Inkcircle' }));
   const rail = h('aside', { id: 'rail' }, brand(),
-    h('nav', { class: 'nav', 'aria-label': 'Sections' }, NAV.map(([k, label, ic]) => h('button', { class: 'nav-item', type: 'button', dataset: { sec: k }, onClick: () => go('#' + k) }, icon(ic), h('span', { text: label }), k === 'circles' ? h('span', { class: 'nav-badge', id: 'rail-badge' }) : null))),
+    h('nav', { class: 'nav', 'aria-label': 'Sections' }, NAV.slice(0, 1).concat([['daily', "Today's prompt", 'spark']], NAV.slice(1)).map(([k, label, ic]) => h('button', { class: 'nav-item', type: 'button', dataset: { sec: k }, onClick: () => go('#' + k) }, icon(ic), h('span', { text: label }), k === 'circles' ? h('span', { class: 'nav-badge', id: 'rail-badge' }) : k === 'daily' ? h('span', { class: 'due-dot', id: 'rail-daily-dot', title: 'Not written yet today' }) : null))),
     h('div', { id: 'rail-dyn' }),
     h('div', { class: 'rail-foot', id: 'rail-foot' }));
   const top = h('header', { id: 'topbar' }, brand(), h('span', { class: 'grow' }), h('span', { id: 'top-live' }), h('button', { class: 'ibtn', id: 'top-me', type: 'button', 'aria-label': 'Settings', onClick: () => openSettings() }));
-  const tabbar = h('nav', { id: 'tabbar', 'aria-label': 'Sections' }, NAV.map(([k, label, ic]) => h('button', { class: 'tab', type: 'button', dataset: { sec: k }, onClick: () => go('#' + k) }, icon(ic), h('span', { text: label }), k === 'circles' ? h('span', { class: 'tab-badge', id: 'tab-badge' }) : null)));
+  const tabbar = h('nav', { id: 'tabbar', 'aria-label': 'Sections' }, NAV.map(([k, label, ic]) => h('button', { class: 'tab', type: 'button', dataset: { sec: k }, onClick: () => go('#' + k) }, icon(ic), h('span', { text: label }), k === 'circles' ? h('span', { class: 'tab-badge', id: 'tab-badge' }) : k === 'desk' ? h('span', { class: 'due-dot', id: 'tab-daily-dot' }) : null)));
   const fab = h('button', { id: 'fab', type: 'button', 'aria-label': 'Create', onClick: () => fabAction && fabAction() }, icon('plus'));
   fill($('#app'), rail, h('div', { id: 'col' }, top, h('div', { id: 'notice', role: 'status' }), h('main', { id: 'main', tabindex: '-1' }), tabbar), fab);
 }
@@ -7246,6 +7398,8 @@ function updateChrome() {
   const live = liveSprints().filter(x => x.mine);
   const tl = $('#top-live');
   if (tl) fill(tl, live.length ? h('button', { class: 'btn ghost small', type: 'button', onClick: () => openCircle(live[0].c.id, 'sprint') }, h('span', { class: 'live', text: 'Sprint' })) : null);
+  const due = !dailyDone();
+  for (const id of ['rail-daily-dot', 'tab-daily-dot']) { const d = document.getElementById(id); if (d) d.classList.toggle('on', due); }
   const unread = unreadCount();
   for (const id of ['rail-badge', 'tab-badge']) { const b = document.getElementById(id); if (b) { b.textContent = unread ? String(unread) : ''; b.classList.toggle('on', !!unread); } }
   // the number on the home-screen icon, where the phone supports it
@@ -7275,8 +7429,9 @@ const ROUTES = [
   [/^#brainstorm$/, 'boards'], [/^#b-([a-z0-9]+)$/, 'board'],
   [/^#illustrate$/, 'sketches'], [/^#s-([a-z0-9]+)$/, 'sketch'], [/^#draw(?:-([a-z0-9]+))?$/, 'draw'],
   [/^#circles$/, 'circles'], [/^#c-([a-z0-9]+)$/, 'circle'], [/^#pad-([a-z0-9]+)$/, 'pad'],
+  [/^#daily(?:-(\d{4}-\d{2}-\d{2}))?$/, 'daily'],
 ];
-const SECTION = { desk: 'desk', write: 'write', project: 'write', chapter: 'write', boards: 'brainstorm', board: 'brainstorm', sketches: 'illustrate', sketch: 'illustrate', draw: 'illustrate', circles: 'circles', circle: 'circles', pad: 'circles' };
+const SECTION = { desk: 'desk', write: 'write', project: 'write', chapter: 'write', boards: 'brainstorm', board: 'brainstorm', sketches: 'illustrate', sketch: 'illustrate', draw: 'illustrate', circles: 'circles', circle: 'circles', pad: 'circles', daily: 'daily' };
 const Views = {};
 let current = null;
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -7301,7 +7456,11 @@ function route() {
     setTimeout(() => { if (!emails) templateSheet(); else if (cmailReady()) cmailSheet(); }, 350);
     return;
   }
-  if (!signedIn()) { showView('landing', []); return; }
+  if (!signedIn()) {
+    if (/^#daily/.test(hs)) { try { localStorage.setItem('ink-next', '#daily'); } catch (e) { /* ignore */ } }
+    showView('landing', []);
+    return;
+  }
   let name = 'desk', params = [];
   for (const [re, n] of ROUTES) { const m = hs.match(re); if (m) { name = n; params = m.slice(1).filter(x => x !== undefined); break; } }
   showView(name, params);
@@ -7331,7 +7490,10 @@ function showView(name, params) {
   updateChrome();
 }
 function updateNav(sec) {
-  for (const b of $$('[data-sec]')) { if (b.dataset.sec === sec) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  for (const b of $$('[data-sec]')) {
+    const on = b.dataset.sec === sec || (sec === 'daily' && b.dataset.sec === 'desk' && b.classList.contains('tab'));
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  }
 }
 
 /* =====================================================================
@@ -7348,17 +7510,35 @@ Views.landing = {
     this.render();
   },
   unmount() { this.timers.forEach(t => clearInterval(t)); this.timers = []; },
-  update(k) { if (k.has('auth')) this.render(); },
+  update(k) { if (k.has('auth') || k.has('daily')) this.render(); },
   ctas(where) {
-    if (signedIn()) return h('div', { class: 'cta' }, btn(P.mode === 'demo' && !P.hasFirebase ? 'Open the demo desk' : 'Go to your desk', () => go('#desk'), 'primary big', 'desk'));
+    const daily = where === 'daily';
+    // from the prompt section, land on the daily page after signing in
+    const then = fn => () => { if (daily) { try { localStorage.setItem('ink-next', '#daily'); } catch (e) { /* ignore */ } } fn(); };
+    if (signedIn()) {
+      if (daily) return h('div', { class: 'cta' }, btn('Write yours', () => go('#daily'), 'primary big', 'write'));
+      return h('div', { class: 'cta' }, btn(P.mode === 'demo' && !P.hasFirebase ? 'Open the demo desk' : 'Go to your desk', () => go('#desk'), 'primary big', 'desk'));
+    }
     if (P.mode === 'firebase') {
       const app = inAppBrowser();
-      if (app) return h('div', { class: 'cta' }, inAppNotice(app, () => emailSheet('signup')));
+      if (app) return h('div', { class: 'cta' }, inAppNotice(app, then(() => emailSheet('signup'))));
       return h('div', { class: 'cta' },
-        btn('Continue with Google', () => P.auth.google(), 'primary big', 'user'),
-        btn('Sign in with email', () => emailSheet('signin'), 'big', 'mail'));
+        btn('Continue with Google', then(() => P.auth.google()), 'primary big', 'user'),
+        btn('Sign in with email', then(() => emailSheet('signin')), 'big', 'mail'));
     }
-    return h('div', { class: 'cta' }, btn('Open Inkcircle', () => go('#desk'), 'primary big'));
+    return h('div', { class: 'cta' }, btn('Open Inkcircle', () => go(daily ? '#daily' : '#desk'), 'primary big'));
+  },
+  dailySection() {
+    const day = istDay(), p = Daily.prompt(day);
+    return h('section', { class: 'land-daily', id: 'today' },
+      h('div', { class: 'ld-card' },
+        h('div', { class: 'ld-k' }, h('span', { text: "Today's prompt" }), h('span', { class: 'ld-date', text: dayLabel(day, { day: 'numeric', month: 'long' }) })),
+        h('p', { class: 'ld-q', raw: p.main }),
+        p.alt ? h('p', { class: 'ld-alt', raw: p.alt }) : null),
+      h('div', { class: 'ld-copy' },
+        h('h2', { class: 'land-h', text: 'One prompt a day. Write yours in ten minutes.' }),
+        h('p', { text: "Every writer on Inkcircle gets the same prompt. Post a poem, a scene or a memory, and the day's writing opens: read what everyone else made of it." }),
+        this.ctas('daily')));
   },
   render() {
     this.unmount();
@@ -7394,10 +7574,11 @@ Views.landing = {
       ['Find your circle', 'Join one, or start a circle for your genre, your city or your schedule.'],
       ['Sprint together', 'Pick 15 minutes and write. Word counts show up live; your words stay private.'],
     ];
-    const page = h('div', { class: 'land' },
+    const page = h('div', { class: 'land' + (/^#daily/.test(location.hash) ? ' daily-first' : '') },
       h('header', { class: 'land-top' },
         h('a', { class: 'brand', href: '#welcome', 'aria-label': 'Inkcircle' }, markSvg(true), h('span', { class: 'word', text: 'Inkcircle' })),
         h('nav', { class: 'land-nav' }, landLang(), h('a', { href: '#how', class: 'land-link', text: 'How it works', onClick: e => { e.preventDefault(); const t = $('#how', this.el); if (t) t.scrollIntoView({ behavior: 'smooth' }); } }), topRight)),
+      /^#daily/.test(location.hash) ? this.dailySection() : null,
       h('section', { class: 'hero' },
         h('div', { class: 'hero-copy' },
           h('h1', { text: 'Your writing desk, shared with your circle.' }),
@@ -7405,6 +7586,7 @@ Views.landing = {
           invited ? h('p', { class: 'invite-note' }, icon('circles'), h('span', { text: "You've been invited to a writing circle. Sign in and it opens right away." })) : null,
           this.ctas('hero'), demoLink),
         scene),
+      /^#daily/.test(location.hash) ? null : this.dailySection(),
       h('section', { class: 'pillars' },
         h('h2', { class: 'land-h', text: 'What you can do here' }),
         h('div', { class: 'pillar-grid' }, pillars.map(([t, k, d]) => h('article', { class: 'pillar', style: { '--k': `var(--k-${k})` } }, h('h3', { text: t }), h('p', { text: d }))))),
@@ -7476,7 +7658,8 @@ Views.privacy = {
             h('li', { text: 'Everyone on Inkcircle: any signed-in writer can read it.' })),
           'Sprint pages are private. Other writers only see your word count.',
           'Circle chats are visible to the members of that circle. Chats in circles that anyone can join are visible to every signed-in writer.',
-          'In a circle, members can see who has read their messages.'),
+          'In a circle, members can see who has read their messages.',
+          'Pieces you post for the daily prompt can be read by every signed-in writer. You can edit or delete yours at any time.'),
         sec('What we keep',
           'Your name, profile photo and email address, from the Google account or email you sign in with. Other writers see your name and photo, never your email address.',
           'What you create: projects, boards, sketches, messages, notes, and your daily word counts.',
@@ -7924,6 +8107,7 @@ Views.desk = {
     const key = liveSprints().length + ':' + comingSprints().length;
     if (this.sprintKey !== undefined && this.sprintKey !== key) this.render();
     this.sprintKey = key;
+    if (this.dayK && this.dayK !== istDay()) this.render();
   },
   todayLine() {
     const days = (S.state && S.state.days) || {};
@@ -8007,6 +8191,8 @@ Views.desk = {
       h('div', { class: 'acts hide-sm' }, btn('New', newMenu, 'primary', 'plus'))));
     const news = notifyNews() || cmailNews();
     if (news) wrap.appendChild(news);
+    wrap.appendChild(dailyDeskCard());
+    this.dayK = istDay();
     const left = h('div');
     left.appendChild(S.ready.has('projects') ? this.hero() : h('article', { class: 'ms' }, skeleton(2)));
     const mineP = visibleProjects().filter(x => isItemMember(x));
@@ -8059,6 +8245,414 @@ Views.desk = {
     this.el.scrollTop = st;
   },
 };
+
+// ---------- Daily prompt ----------
+// One prompt a day for every writer; the day turns at midnight India time. Post a piece and the day's writing opens.
+// A document daily/<YYYY-MM-DD> with fields en, mr, hi (set in the Firebase console) replaces that day's prompt.
+const DAILY_START = Date.UTC(2026, 11, 10) / 864e5;
+const DAILY = [
+  ['A letter you never sent', 'न पाठवलेलं पत्र', 'वो चिट्ठी जो कभी भेजी नहीं'],
+  ['Winter morning, before anyone else is awake', 'कुणी उठायच्या आधीची थंडीतली सकाळ', 'सर्दियों की सुबह, सबके जागने से पहले'],
+  ["Your grandmother's kitchen", 'आजीचं स्वयंपाकघर', 'नानी की रसोई'],
+  ['Begin with: “Nobody believed me when…”', 'सुरुवात अशी करा: “माझ्यावर कुणीच विश्वास ठेवला नाही, जेव्हा…”', 'शुरुआत ऐसे करें: “किसी ने मेरा यक़ीन नहीं किया, जब…”'],
+  ['The last train home', 'घरी जाणारी शेवटची लोकल', 'घर जाने वाली आख़िरी ट्रेन'],
+  ['An empty place at the table', 'जेवायला बसताना एक रिकामी जागा', 'खाने पर एक खाली जगह'],
+  ['Write about rain without using the word “rain”', '“पाऊस” हा शब्द न वापरता पावसाबद्दल लिहा', '“बारिश” शब्द इस्तेमाल किए बिना बारिश के बारे में लिखें'],
+  ['Something you lost as a child', 'लहानपणी हरवलेली एक वस्तू', 'बचपन में खोई हुई एक चीज़'],
+  ['Your city at 5 a.m.', 'पहाटे पाच वाजताचं तुमचं शहर', 'सुबह पाँच बजे आपका शहर'],
+  ['A promise you kept', 'पाळलेलं एक वचन', 'निभाया हुआ एक वादा'],
+  ['What the walls of your old house heard', 'जुन्या घराच्या भिंतींनी ऐकलेलं', 'पुराने घर की दीवारों ने जो सुना'],
+  ['Two strangers share an umbrella', 'दोन अनोळखी, एक छत्री', 'दो अजनबी, एक छाता'],
+  ["Your mother's handwriting", 'आईचं हस्ताक्षर', 'माँ की लिखावट'],
+  ['A scene told only in dialogue', 'फक्त संवादांतून सांगितलेला एक प्रसंग', 'सिर्फ़ संवादों में कहा गया एक दृश्य'],
+  ['The smell of wet earth', 'ओल्या मातीचा वास', 'भीगी मिट्टी की ख़ुशबू'],
+  ['A shop that no longer exists', 'आता नसलेलं एक दुकान', 'एक दुकान जो अब नहीं रही'],
+  ['Describe the sea to someone who has never seen it', 'ज्याने कधीच समुद्र पाहिला नाही, त्याला समुद्राबद्दल सांगा', 'जिसने कभी समंदर नहीं देखा, उसे समंदर के बारे में बताएँ'],
+  ["Tea at four o'clock", 'चार वाजताचा चहा', 'चार बजे की चाय'],
+  ['Something you were too afraid to say', 'बोलायची हिंमत झाली नाही असं काहीतरी', 'कुछ ऐसा जो कहने की हिम्मत नहीं हुई'],
+  ['A festival without someone', 'कुणाशिवाय साजरा केलेला सण', 'किसी के बिना मनाया गया त्योहार'],
+  ['In the voice of an old tree', 'एका जुन्या झाडाच्या आवाजात', 'एक पुराने पेड़ की आवाज़ में'],
+  ['The first lie you remember telling', 'आठवणीतलं तुमचं पहिलं खोटं', 'पहला झूठ जो आपको याद है'],
+  ['A road you walked every day', 'रोजचा रस्ता', 'रोज़ का रास्ता'],
+  ['The night before an exam', 'परीक्षेच्या आदल्या रात्री', 'परीक्षा से पहले की रात'],
+  ['A message sent to the wrong number', 'चुकीच्या नंबरवर गेलेला मेसेज', 'ग़लत नंबर पर गया एक मैसेज'],
+  ['Hands', 'हात', 'हाथ'],
+  ['A goodbye at the bus stand', 'एसटी स्टँडवरचा निरोप', 'बस अड्डे पर एक विदाई'],
+  ['A colour, without naming it', 'रंगाचं नाव न घेता एक रंग', 'नाम लिए बिना एक रंग'],
+  ['What the moon saw last night', 'काल रात्री चंद्राने काय पाहिलं', 'कल रात चाँद ने क्या देखा'],
+  ['A recipe that carries a memory', 'आठवण जपून ठेवलेली एक पाककृती', 'एक नुस्ख़ा जिसमें कोई याद बसी है'],
+  ['End with: “…and then the lights came back on.”', 'शेवट असा करा: “…आणि मग लाईट आली.”', 'अंत ऐसे करें: “…और फिर बिजली आ गई।”'],
+  ['Waiting', 'वाट पाहणं', 'इंतज़ार'],
+  ['A song your father used to hum', 'बाबा गुणगुणायचे ते गाणं', 'वो गाना जो पापा गुनगुनाते थे'],
+  ['Your first day somewhere new', 'नव्या ठिकाणचा पहिला दिवस', 'किसी नई जगह पर पहला दिन'],
+  ['The house after everyone has left', 'सगळे गेल्यानंतरचं घर', 'सबके चले जाने के बाद का घर'],
+  ['A small thing that changed everything', 'सगळं बदलून टाकणारी एक छोटीशी गोष्ट', 'एक छोटी-सी बात जिसने सब कुछ बदल दिया'],
+  ['Silence', 'शांतता', 'ख़ामोशी'],
+  ['A kite caught in a tree', 'झाडात अडकलेला पतंग', 'पेड़ में अटकी पतंग'],
+  ['A letter to your younger self', 'लहानपणीच्या स्वतःला पत्र', 'अपने बचपन के नाम एक ख़त'],
+  ['A wedding, seen by the cook', 'आचाऱ्याच्या नजरेतून एक लग्न', 'हलवाई की नज़र से एक शादी'],
+  ['Your favourite word, and why', 'तुमचा आवडता शब्द, आणि का', 'आपका पसंदीदा शब्द, और क्यों'],
+  ['A stranger who helped', 'मदत करणारा एक अनोळखी माणूस', 'मदद करने वाला एक अजनबी'],
+  ['The last page of a diary', 'डायरीचं शेवटचं पान', 'डायरी का आख़िरी पन्ना'],
+  ['A temple bell at dusk', 'संध्याकाळची देवळातली घंटा', 'शाम को मंदिर की घंटी'],
+  ['A fight between best friends', 'जिवलग मित्रांमधलं भांडण', 'पक्के दोस्तों का झगड़ा'],
+  ["What's in your pocket right now", 'आत्ता तुमच्या खिशात काय आहे', 'अभी आपकी जेब में क्या है'],
+  ['A village you visit only in dreams', 'फक्त स्वप्नात दिसणारं गाव', 'एक गाँव जो सिर्फ़ सपनों में दिखता है'],
+  ['A book that found you at the right time', 'योग्य वेळी भेटलेलं पुस्तक', 'सही वक़्त पर मिली एक किताब'],
+  ['Hunger', 'भूक', 'भूख'],
+  ['A photograph you wish you had', 'तुमच्याकडे असायला हवा होता असा एक फोटो', 'एक तस्वीर जो काश आपके पास होती'],
+  ['Leaving home', 'घर सोडताना', 'घर छोड़ते हुए'],
+  ['A love that was never said', 'कधीच न सांगितलेलं प्रेम', 'वो प्यार जो कभी कहा नहीं गया'],
+  ['Anklets on a staircase', 'जिन्यावर पैंजणांचा आवाज', 'सीढ़ियों पर पायल की आवाज़'],
+  ['Courage', 'धाडस', 'हिम्मत'],
+  ['A letter to a river', 'नदीला पत्र', 'नदी के नाम एक ख़त'],
+  ['The day the power went out', 'लाईट गेली तो दिवस', 'जिस दिन बिजली चली गई'],
+  ['Someone you lost touch with', 'संपर्क तुटलेली एक व्यक्ती', 'कोई जिससे संपर्क टूट गया'],
+  ['A door that was always locked', 'नेहमी कुलूप असलेलं दार', 'एक दरवाज़ा जो हमेशा बंद रहता था'],
+  ['Midnight', 'मध्यरात्र', 'आधी रात'],
+  ['Begin with: “This is the last time I…”', 'सुरुवात अशी करा: “ही शेवटची वेळ, मी…”', 'शुरुआत ऐसे करें: “यह आख़िरी बार है जब मैं…”'],
+  ['The first rain of the year', 'वर्षातला पहिला पाऊस', 'साल की पहली बारिश'],
+  ['A terrace at night', 'रात्रीची गच्ची', 'रात की छत'],
+  ['An argument with God', 'देवाशी भांडण', 'भगवान से एक बहस'],
+  ['The neighbour everyone talked about', 'ज्याची अख्ख्या गल्लीत चर्चा व्हायची, तो शेजारी', 'वो पड़ोसी जिसकी पूरी गली में चर्चा होती थी'],
+  ['Three lines, one image', 'तीन ओळी, एक दृश्य', 'तीन पंक्तियाँ, एक दृश्य'],
+  ['What you would save from a fire', 'आगीतून तुम्ही काय वाचवाल', 'आग से आप क्या बचाएँगे'],
+  ['A walk with someone who is gone', 'आता नसलेल्या कुणासोबत एक फेरफटका', 'किसी ऐसे के साथ सैर जो अब नहीं है'],
+];
+const DAILY_MAX = 1200;
+const istDay = (t = Date.now()) => new Date(t + 330 * 60000).toISOString().slice(0, 10);
+const dayShift = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const okDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(Date.parse(d + 'T00:00:00Z'));
+function dayLabel(day, opts) {
+  try { return new Intl.DateTimeFormat(LOCALE, Object.assign({ timeZone: 'UTC' }, opts || { weekday: 'long', day: 'numeric', month: 'long' })).format(new Date(day + 'T00:00:00Z')); }
+  catch (e) { return day; }
+}
+const Daily = {
+  over: {}, overAt: {},
+  mine: { key: '', entry: undefined, at: 0, busy: false },
+  // The day's prompt in the reader's language, plus a second language underneath.
+  prompt(day) {
+    const n = Math.round(Date.parse(day + 'T00:00:00Z') / 864e5) - DAILY_START;
+    const b = DAILY[((n % DAILY.length) + DAILY.length) % DAILY.length];
+    const p = { en: b[0], mr: b[1], hi: b[2] };
+    const o = this.over[day];
+    if (o) {
+      const pick = k => (typeof o[k] === 'string' ? o[k].trim().slice(0, 240) : '');
+      const any = pick(LANG) || pick('mr') || pick('en') || pick('hi');
+      if (any) for (const k of ['en', 'mr', 'hi']) p[k] = pick(k) || any;
+    } else if (o === undefined) this.loadOver(day);
+    const main = p[LANG] || p.en, alt = LANG === 'en' ? p.mr : p.en;
+    return { main, alt: alt !== main ? alt : '' };
+  },
+  async loadOver(day) {
+    if (!P.db || (this.overAt[day] && Date.now() - this.overAt[day] < 600000)) return;
+    this.overAt[day] = Date.now();
+    const d = await dget('daily/' + day);
+    const had = this.over[day];
+    this.over[day] = d || false;
+    if (d || had) emitChange('daily');
+  },
+  // My piece for a day, kept for the desk card; the daily page keeps it current while open.
+  loadMine(day) {
+    if (!signedIn() || !P.db) return;
+    const key = day + '/' + meId();
+    if (this.mine.key === key && (this.mine.busy || Date.now() - this.mine.at < 60000)) return;
+    this.mine = { key, entry: this.mine.key === key ? this.mine.entry : undefined, at: Date.now(), busy: true };
+    dget(`daily/${day}/entries/${meId()}`).then(e => {
+      if (this.mine.key !== key) return;
+      Object.assign(this.mine, { entry: e, at: Date.now(), busy: false });
+      emitChange('daily');
+    });
+  },
+  setMine(day, e) {
+    const key = day + '/' + meId();
+    const same = this.mine.key === key && JSON.stringify(this.mine.entry || null) === JSON.stringify(e || null);
+    this.mine = { key, entry: e || null, at: Date.now(), busy: false };
+    if (!same) emitChange('daily');
+  },
+  mineFor(day) { return this.mine.key === day + '/' + meId() ? this.mine.entry : undefined; },
+};
+function dailyState() { return (S.state && S.state.daily) || {}; }
+function dailyStreak() {
+  const d = dailyState(), today = istDay();
+  return d.last === today || d.last === dayShift(today, -1) ? Number(d.streak) || 0 : 0;
+}
+// What posting on a day does to the streak; patch is null when that day already counted.
+function dailyNext(day) {
+  const d = dailyState();
+  if (d.last === day) return { streak: Number(d.streak) || 1, patch: null };
+  const streak = d.last === dayShift(day, -1) ? (Number(d.streak) || 0) + 1 : 1;
+  return { streak, patch: { daily: { last: day, streak, best: Math.max(Number(d.best) || 0, streak), count: (Number(d.count) || 0) + 1 } } };
+}
+function dailyDone() {
+  const day = istDay(), m = Daily.mineFor(day);
+  return m ? true : m === null ? false : dailyState().last === day;
+}
+const likesOf = e => Object.keys((e && e.h) || {}).filter(k => e.h[k]);
+function dailyLink() { return location.origin + location.pathname + '#daily'; }
+async function inviteToDaily(day) {
+  const text = fmt('Today\'s prompt on Inkcircle: {0}', '“' + Daily.prompt(day).main + '”') + '\n' + T('Write yours, then read what others wrote.');
+  const url = dailyLink();
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Inkcircle', text, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  copyText(text + '\n' + url, 'Link copied. Send it to a writer friend.');
+}
+function shareDailyCard(day, text) {
+  cardSheet(text, { title: Daily.prompt(day).main, kicker: T('Daily prompt') + ' · ' + dayLabel(day, { day: 'numeric', month: 'long' }) });
+}
+function flameChip(n, cls = '') {
+  return h('span', { class: 'dp-s ' + cls, title: fmt('{0}-day streak', n) }, icon('flame'), h('span', { class: 'num', text: num(n) }));
+}
+// The card at the top of the desk.
+function dailyDeskCard() {
+  const day = istDay(), p = Daily.prompt(day);
+  Daily.loadMine(day);
+  const mine = Daily.mineFor(day), done = dailyDone(), st = dailyStreak();
+  return h('section', { class: 'dp-card' },
+    h('div', { class: 'dp-card-top' },
+      h('span', { class: 'dp-k' }, icon('spark'), h('span', { text: "Today's prompt" })),
+      st ? flameChip(st) : null),
+    h('button', { class: 'dp-card-q', type: 'button', onClick: () => go('#daily') }, h('span', { class: 'q', raw: p.main }), p.alt ? h('span', { class: 'alt', raw: p.alt }) : null),
+    h('div', { class: 'dp-card-foot' },
+      done
+        ? [h('span', { class: 'dp-done' }, icon('check'), h('span', { text: 'You wrote today' })),
+          mine && likesOf(mine).length ? h('span', { class: 'dp-likes', title: 'Likes' }, icon('heart'), h('span', { class: 'num', text: num(likesOf(mine).length) })) : null,
+          h('span', { class: 'grow' }),
+          btn('Read what others wrote', () => go('#daily'), 'small dark')]
+        : [btn('Write yours', () => go('#daily'), 'primary', 'write'),
+          h('span', { class: 'small muted', text: st ? fmt('Keep your {0}-day streak going.', st) : 'Ten minutes is enough.' })]));
+}
+
+Views.daily = {
+  mount(el, params) {
+    this.el = el;
+    const today = istDay();
+    this.day = okDay(params[0]) && params[0] < today ? params[0] : today;
+    this.today = this.day === today;
+    this.entries = null; this.err = null; this.editing = false; this.busy = false;
+    this.sort = 'new'; this.writeKey = null; this.wallKey = null;
+    this.headEl = h('div'); this.writeEl = h('div'); this.wallEl = h('section', { class: 'sec dp-wall' });
+    fill(el, h('div', { class: 'wrap dp-page' }, this.headEl, this.writeEl, this.wallEl, this.daysNav()));
+    this.unsubs = [];
+    if (P.db) {
+      const q = P.db.collection(`daily/${this.day}/entries`).orderBy('at', 'desc').limit(150);
+      this.unsubs.push(watch(q, snap => {
+        const m = toMap(snap);
+        this.entries = Array.from(m.values());
+        this.err = null;
+        Daily.setMine(this.day, m.get(meId()) || null);
+        this.render();
+      }, 'daily', err => { this.err = (err && err.code) || 'error'; this.render(); }));
+    }
+    this.render();
+  },
+  unmount() { this.unsubs.forEach(u => u()); this.unsubs = []; },
+  update(k) { if (k.has('people') || k.has('daily') || k.has('state')) this.render(); },
+  tick() {
+    // at midnight, move to the new prompt, unless someone is mid-sentence or has just posted
+    if (!this.today || istDay() === this.day) return;
+    if ((this.ta && this.ta.isConnected && this.ta.value.trim()) || Date.now() - (this.postedAt || 0) < 120000) return;
+    showView('daily', []);
+  },
+  mine() { return (this.entries || []).find(e => e.id === meId()) || Daily.mineFor(this.day) || null; },
+  render() {
+    fill(this.headEl, this.head());
+    this.renderWrite();
+    this.renderWall();
+  },
+  head() {
+    const p = Daily.prompt(this.day), st = dailyStreak();
+    return h('header', { class: 'dp-head' },
+      h('div', { class: 'dp-head-top' },
+        h('span', { class: 'dp-k' }, icon('spark'), h('span', { text: this.today ? "Today's prompt" : 'Daily prompt' })),
+        h('span', { class: 'dp-date', text: dayLabel(this.day) })),
+      h('h1', { class: 'dp-q', raw: p.main }),
+      p.alt ? h('p', { class: 'dp-alt', raw: p.alt }) : null,
+      this.today ? h('div', { class: 'dp-meta' },
+        st ? h('span', { class: 'streak dp-streak' }, icon('flame'), h('span', { text: fmt('{0}-day streak', st) })) : null,
+        h('span', { class: 'small muted', text: 'A new prompt every day at midnight, India time.' })) : null);
+  },
+  renderWrite(force) {
+    const mine = this.mine();
+    const key = mine ? JSON.stringify([this.editing, mine.text, mine.ed || 0, likesOf(mine).length, mine.at, People.name(meId())]) : (this.today ? 'compose' : 'closed');
+    if (!force && key === this.writeKey) return;
+    this.writeKey = key;
+    if (mine && !this.editing) fill(this.writeEl, this.mineCard(mine));
+    else if (this.today || (mine && this.editing)) fill(this.writeEl, this.composer(mine));
+    else fill(this.writeEl);
+  },
+  composer(mine) {
+    const editing = !!(mine && this.editing);
+    let draft = '';
+    try { const d = JSON.parse(localStorage.getItem('ink-daily-draft') || 'null'); if (d && d.day === this.day) draft = String(d.text || ''); } catch (e) { /* ignore */ }
+    const ta = h('textarea', { class: 'dp-ta', maxlength: String(DAILY_MAX), rows: '5', placeholder: 'A poem, a scene, a memory. A few lines are enough.', 'aria-label': 'Your piece' });
+    ta.value = editing ? mine.text : draft;
+    const count = h('span', { class: 'dp-count num small faint' });
+    const post = btn(editing ? 'Save' : 'Post', () => this.post(ta.value), 'primary', editing ? 'check' : 'send');
+    const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.max(168, ta.scrollHeight + 2) + 'px'; };
+    const paint = () => { count.textContent = num(ta.value.length) + ' / ' + num(DAILY_MAX); post.disabled = !ta.value.trim() || this.busy; };
+    ta.addEventListener('input', () => {
+      paint(); grow();
+      if (!editing) { try { localStorage.setItem('ink-daily-draft', JSON.stringify({ day: this.day, text: ta.value })); } catch (e) { /* ignore */ } }
+    });
+    ta.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); if (!post.disabled) post.click(); } });
+    paint();
+    requestAnimationFrame(grow);
+    this.ta = ta; this.postBtn = post;
+    return h('section', { class: 'dp-write' },
+      editing ? null : h('p', { class: 'dp-hint', text: 'Write first. Everyone else\'s pieces open once yours is posted.' }),
+      ta,
+      h('div', { class: 'dp-write-foot' }, count, h('span', { class: 'grow' }),
+        editing ? btn('Cancel', () => { this.editing = false; this.renderWrite(true); }, 'ghost') : null,
+        post));
+  },
+  mineCard(e) {
+    const likes = likesOf(e);
+    return h('section', { class: 'dp-mine' },
+      h('div', { class: 'dp-mine-h' },
+        h('span', { class: 'dp-k', text: 'Your piece' }),
+        h('span', { class: 'small faint', text: ago(e.at) }),
+        e.ed ? h('span', { class: 'small faint', text: 'edited' }) : null,
+        h('span', { class: 'grow' }),
+        h('button', { class: 'dp-like', type: 'button', 'aria-label': 'Who liked it', disabled: !likes.length, onClick: () => this.likesSheet(likes) }, icon('heart'), h('span', { class: 'num', text: num(likes.length) }))),
+      h('div', { class: 'dp-text', raw: e.text }),
+      h('div', { class: 'dp-mine-acts' },
+        btn('Share as an image', () => shareDailyCard(this.day, e.text), 'primary small', 'image'),
+        this.today ? btn('Invite a friend', () => inviteToDaily(this.day), 'small', 'people') : null,
+        h('span', { class: 'grow' }),
+        this.today ? ibtn('write', 'Edit', () => { this.editing = true; this.renderWrite(true); requestAnimationFrame(() => { if (this.ta) this.ta.focus(); }); }) : null,
+        ibtn('trash', 'Delete', () => this.remove())));
+  },
+  async post(raw) {
+    const text = String(raw || '').replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim().slice(0, DAILY_MAX);
+    if (!text) { toast('Write a few words first.'); return; }
+    if (this.busy || !signedIn()) return;
+    const path = `daily/${this.day}/entries/${meId()}`;
+    const mine = this.mine();
+    this.busy = true;
+    if (this.postBtn) this.postBtn.disabled = true;
+    try {
+      if (mine) {
+        if (text !== mine.text && !(await dupdate(path, { text, ed: Date.now() }))) return;
+        this.editing = false;
+        this.renderWrite(true);
+        toast('Saved.');
+        return;
+      }
+      if (!this.today) return;
+      const next = dailyNext(this.day);
+      const entry = { by: meId(), text, at: Date.now(), h: {}, s: next.streak };
+      if (!(await dset(path, entry))) return;
+      if (next.patch) patchState(next.patch);
+      addWords(countWords(text));
+      bumpCounter('daily');
+      try { localStorage.removeItem('ink-daily-draft'); } catch (e) { /* ignore */ }
+      Daily.setMine(this.day, Object.assign({ id: meId() }, entry));
+      this.postedAt = Date.now();
+      this.render();
+      toast(next.streak > 1 ? fmt('Posted. That\'s a {0}-day streak.', next.streak) : 'Posted. Now read what others wrote.');
+      requestAnimationFrame(() => { try { this.wallEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ } });
+    } finally {
+      this.busy = false;
+      if (this.postBtn && this.ta) this.postBtn.disabled = !this.ta.value.trim();
+    }
+  },
+  async remove() {
+    const yes = await confirmSheet({ title: 'Delete your piece?', text: "It's removed from the day's writing for everyone." });
+    if (!yes) return;
+    if (await ddel(`daily/${this.day}/entries/${meId()}`)) {
+      this.editing = false;
+      Daily.setMine(this.day, null);
+      toast('Deleted.');
+    }
+  },
+  renderWall(force) {
+    const me = meId();
+    const list = (this.entries || []).filter(e => e.id !== me && e.by === e.id && !isBlocked(e.by) && typeof e.text === 'string' && e.text.trim());
+    const open = !this.today || !!this.mine();
+    const key = JSON.stringify([this.err, !!this.entries, open, this.sort, list.map(e => [e.id, e.text.length, e.ed || 0, likesOf(e).length, !!(e.h || {})[me], People.name(e.by)])]);
+    if (!force && key === this.wallKey) return;
+    this.wallKey = key;
+    const head = h('div', { class: 'sec-h' },
+      h('h2', { text: this.today ? "Today's writing" : 'Writing from this day' }),
+      open && list.length > 1 ? chipGroup([['new', 'Newest'], ['liked', 'Most liked']], this.sort, { onChange: v => { this.sort = v; this.renderWall(); } }) : null);
+    let body;
+    if (this.err) body = h('p', { class: 'muted', text: this.err === 'quota_exceeded' ? fmt("Inkcircle reached today's free reading limit. It resets at {0}.", quotaReset()) : "Today's writing isn't open yet. Try again in a little while." });
+    else if (!this.entries) body = skeleton(3);
+    else if (!open) body = this.gate(list);
+    else if (!list.length) {
+      body = this.today
+        ? emptyState('Nobody else has written yet today. Invite a writer friend to answer the same prompt.', btn('Invite a friend', () => inviteToDaily(this.day), 'dark', 'people'))
+        : h('p', { class: 'muted', text: 'Nobody else wrote on this day.' });
+    } else {
+      const sorted = list.slice().sort(this.sort === 'liked' ? (a, b) => likesOf(b).length - likesOf(a).length || (b.at || 0) - (a.at || 0) : (a, b) => (b.at || 0) - (a.at || 0));
+      body = h('div', { class: 'dp-list' }, sorted.map(e => this.entryCard(e)));
+    }
+    fill(this.wallEl, head, body);
+  },
+  gate(list) {
+    const ids = list.map(e => e.by);
+    return h('div', { class: 'dp-gate' },
+      ids.length ? h('div', { class: 'dp-ghosts', 'aria-hidden': 'true' }, ids.slice(0, 3).map(() => h('div', { class: 'dp-ghost' }, h('i'), h('i'), h('i'), h('i')))) : null,
+      h('div', { class: 'dp-gate-msg' },
+        ids.length ? avatarStack(ids, 6, 30) : null,
+        h('b', { text: !ids.length ? 'Be the first to write today.' : ids.length === 1 ? 'One writer has written today.' : fmt('{0} writers have written today.', num(ids.length)) }),
+        h('span', { class: 'muted', text: ids.length ? 'Post yours to read theirs.' : 'Writers who come later will read yours.' })));
+  },
+  entryCard(e) {
+    const me = meId(), p = People.get(e.by), likes = likesOf(e), liked = !!(e.h || {})[me], s = Number(e.s) || 0;
+    return h('article', { class: 'dp-entry', style: { '--wc': p.color } },
+      h('header', { class: 'dp-entry-h' },
+        h('button', { class: 'dp-who', type: 'button', onClick: () => openProfile(e.by) }, avatar(e.by, 28), h('span', { class: 'nm', raw: p.name })),
+        s >= 2 ? flameChip(s, 'small') : null,
+        h('span', { class: 'small faint', text: ago(e.at) }),
+        h('span', { class: 'grow' }),
+        ibtn('more', 'More', () => this.entryMenu(e))),
+      h('div', { class: 'dp-text', raw: e.text }),
+      h('footer', { class: 'dp-entry-f' },
+        h('button', { class: 'dp-like', type: 'button', 'aria-pressed': String(liked), 'aria-label': 'Like', onClick: () => this.like(e, !liked) }, icon('heart'), h('span', { class: 'num', text: likes.length ? num(likes.length) : '' }))));
+  },
+  async like(e, on) {
+    const me = meId();
+    if (!me || e.by === me) return;
+    e.h = Object.assign({}, e.h || {});
+    if (on) e.h[me] = true; else delete e.h[me];
+    this.renderWall();
+    await dupdate(`daily/${this.day}/entries/${e.id}`, { ['h.' + me]: on ? true : DEL }, true);
+  },
+  likesSheet(ids) {
+    openSheet({ title: 'Who liked it', body: h('div', { class: 'people-list' }, ids.map(id => personBtn(id, null, 34))) });
+  },
+  entryMenu(e) {
+    const opt = (ic, t, fn) => h('button', { class: 'row', type: 'button', onClick: () => { s.close(); fn(); } }, icon(ic), h('span', { class: 'grow', text: t }));
+    const s = openSheet({
+      title: 'This piece', body: h('div', { class: 'pick-list' },
+        opt('user', 'View profile', () => openProfile(e.by)),
+        opt('info', 'Report this piece', () => reportSheet({ type: 'message', about: e.by, ref: `daily/${this.day}/entries/${e.id}`, text: e.text, label: 'Report this piece' })),
+        opt('lock', fmt('Block {0}', People.name(e.by)), () => blockSheet(e.by))),
+    });
+  },
+  daysNav() {
+    const today = istDay(), prev = dayShift(this.day, -1), next = dayShift(this.day, 1);
+    return h('nav', { class: 'dp-days', 'aria-label': 'Other days' },
+      prev >= dayShift(today, -14) ? btn(this.today ? "Yesterday's writing" : 'Previous day', () => go('#daily-' + prev), 'ghost small', 'back') : null,
+      h('span', { class: 'grow' }),
+      this.today ? null : btn(next === today ? 'Back to today' : 'Next day', () => go(next === today ? '#daily' : '#daily-' + next), 'ghost small'));
+  },
+};
+// Sample pieces so the demo's daily page has something to read.
+async function seedDailyDemo() {
+  if (!P.db) return;
+  const base = `daily/${istDay()}/entries/`;
+  if (await dget(base + 'demo-maya')) return;
+  const now = Date.now();
+  const put = (id, text, before, likes, s) => dset(base + id, { by: id, text, at: now - before, h: Object.fromEntries(likes.map(x => [x, true])), s }, true);
+  await put('demo-maya', 'My grandmother kept every receipt in a biscuit tin. When we opened it after she died, there were forty years of milk bills and, at the very bottom, one train ticket to a town none of us had heard of.', 5 * 3600e3, ['demo-arjun', 'demo-lena'], 12);
+  await put('demo-arjun', 'आज लिहायला बसलो,\nआणि खिडकीतून वारा आत आला.\nविषय त्याचा होता की माझा,\nहे ठरवायचं राहूनच गेलं.', 3 * 3600e3, ['demo-maya'], 6);
+  await put('demo-lena', 'Ten minutes, one cup of tea, no editing. That was the deal. The first sentence was terrible. The fourth one surprised me.', 40 * 60e3, [], 2);
+}
 
 // ---------- Write ----------
 Views.write = {
