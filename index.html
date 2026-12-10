@@ -721,6 +721,11 @@ body.public #main { background: var(--desk); }
 }
 .invite-note .ico { color: var(--red); }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.inapp { flex: 1 1 100%; max-width: 520px; box-sizing: border-box; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; text-align: left; }
+.inapp-t { margin: 0 0 6px; font-weight: 700; font-size: 1.05rem; }
+.inapp-p { margin: 0 0 12px; color: var(--ink-2); font-size: .95rem; line-height: 1.45; }
+.inapp-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.signin .inapp { max-width: none; border: 0; padding: 0; background: none; }
 .btn.big { min-height: 50px; padding: 12px 20px; font-size: 17px; border-radius: 10px; }
 .btn.wide { width: 100%; }
 .fine { color: var(--ink-3); font-size: 14.5px; margin: 16px 0 0; max-width: 54ch; }
@@ -5808,6 +5813,46 @@ Object.assign(TR, {
 "English": [
 "English",
 "English"
+],
+"Open Inkcircle in your browser": [
+"Inkcircle तुमच्या ब्राउझरमध्ये उघडा",
+"Inkcircle अपने ब्राउज़र में खोलें"
+],
+"{0} opens links in its own browser, where Google sign-in is blocked.": [
+"{0} लिंक स्वतःच्या ब्राउझरमध्ये उघडतं, आणि तिथे Google ने साइन इन करता येत नाही.",
+"{0} लिंक अपने ही ब्राउज़र में खोलता है, जहाँ Google से साइन इन नहीं हो पाता।"
+],
+"This app opens links in its own browser, where Google sign-in is blocked.": [
+"हे app लिंक स्वतःच्या ब्राउझरमध्ये उघडतं, आणि तिथे Google ने साइन इन करता येत नाही.",
+"यह ऐप लिंक अपने ही ब्राउज़र में खोलता है, जहाँ Google से साइन इन नहीं हो पाता।"
+],
+"Tap the ⋯ menu at the top, then choose to open the page in your browser.": [
+"वरच्या ⋯ मेनूवर टॅप करा आणि पान ब्राउझरमध्ये उघडा.",
+"ऊपर ⋯ मेनू पर टैप करें और पेज को अपने ब्राउज़र में खोलें।"
+],
+"Open in Chrome": [
+"Chrome मध्ये उघडा",
+"Chrome में खोलें"
+],
+"Or sign in with email right here. It works in any browser.": [
+"किंवा इथेच ईमेलने साइन इन करा. हे कुठल्याही ब्राउझरमध्ये चालतं.",
+"या यहीं ईमेल से साइन इन करें। यह किसी भी ब्राउज़र में चलता है।"
+],
+"Link copied. Paste it into Chrome or Safari.": [
+"लिंक कॉपी झाली. Chrome किंवा Safari मध्ये पेस्ट करा.",
+"लिंक कॉपी हो गया। Chrome या Safari में पेस्ट करें।"
+],
+"Copy this link": [
+"ही लिंक कॉपी करा",
+"यह लिंक कॉपी करें"
+],
+"Paste it into Chrome or Safari.": [
+"Chrome किंवा Safari मध्ये पेस्ट करा.",
+"Chrome या Safari में पेस्ट करें।"
+],
+"Link": [
+"लिंक",
+"लिंक"
 ]
 });
 Object.assign(NOUNS, {"word": {"mr": ["शब्द", "शब्द"], "hi": ["शब्द", "शब्द"]}, "member": {"mr": ["सदस्य", "सदस्य"], "hi": ["सदस्य", "सदस्य"]}, "writer": {"mr": ["लेखक", "लेखक"], "hi": ["लेखक", "लेखक"]}, "card": {"mr": ["कार्ड", "कार्डं"], "hi": ["कार्ड", "कार्ड"]}, "part": {"mr": ["भाग", "भाग"], "hi": ["हिस्सा", "हिस्से"]}});
@@ -7144,6 +7189,8 @@ Views.landing = {
   ctas(where) {
     if (signedIn()) return h('div', { class: 'cta' }, btn(P.mode === 'demo' && !P.hasFirebase ? 'Open the demo desk' : 'Go to your desk', () => go('#desk'), 'primary big', 'desk'));
     if (P.mode === 'firebase') {
+      const app = inAppBrowser();
+      if (app) return h('div', { class: 'cta' }, inAppNotice(app, () => emailSheet('signup')));
       return h('div', { class: 'cta' },
         btn('Continue with Google', () => P.auth.google(), 'primary big', 'user'),
         btn('Sign in with email', () => emailSheet('signin'), 'big', 'mail'));
@@ -7295,12 +7342,58 @@ function startDemoFromLanding() {
   location.hash = '#desk';
   location.reload();
 }
+// Instagram, Facebook and LinkedIn open links in their own browser, and Google refuses to sign anyone in there
+// (Error 403: disallowed_useragent). Email sign-in works, so in those browsers we offer that and a way out.
+function inAppBrowser() {
+  const ua = navigator.userAgent || '';
+  if (/Instagram/i.test(ua)) return 'Instagram';
+  if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(ua)) return 'Facebook';
+  if (/LinkedInApp/i.test(ua)) return 'LinkedIn';
+  if (/Android/i.test(ua) && /; wv\)/.test(ua)) return 'app';
+  return '';
+}
+// the page's own address, with the hash carried in ?to= (an Android intent link can't hold a # of its own)
+function outsideUrl() {
+  const u = new URL(location.origin + location.pathname);
+  let hash = location.hash.replace(/^#/, ''), invite = '';
+  try { invite = localStorage.getItem('ink-invite') || ''; } catch (e) { /* ignore */ }
+  if (invite && hash === 'c-' + invite) hash = 'join-' + invite;  // keep an invite link an invite link
+  if (/^[\w-]{1,120}$/.test(hash)) u.searchParams.set('to', hash);
+  return u.toString();
+}
+function openOutside() {
+  const url = outsideUrl();
+  location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+}
+async function copyOutsideLink() {
+  const url = outsideUrl();
+  try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it into Chrome or Safari.'); return; } catch (e) { /* no clipboard here: show it instead */ }
+  const inp = h('input', { class: 'inp', readonly: 'readonly', value: url, 'aria-label': 'Link' });
+  const s = openSheet({ title: 'Copy this link', sub: 'Paste it into Chrome or Safari.', body: inp, actions: [btn('Done', () => s.close(), 'dark')] });
+  setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) { /* ignore */ } }, 60);
+}
+function inAppNotice(app, onEmail) {
+  const android = /Android/i.test(navigator.userAgent || '');
+  return h('div', { class: 'inapp' },
+    h('p', { class: 'inapp-t', text: 'Open Inkcircle in your browser' }),
+    app === 'app'
+      ? h('p', { class: 'inapp-p', text: 'This app opens links in its own browser, where Google sign-in is blocked.' })
+      : h('p', { class: 'inapp-p', raw: fmt('{0} opens links in its own browser, where Google sign-in is blocked.', app) }),
+    android ? null : h('p', { class: 'inapp-p', text: 'Tap the ⋯ menu at the top, then choose to open the page in your browser.' }),
+    h('div', { class: 'inapp-acts' },
+      android ? btn('Open in Chrome', openOutside, 'primary', 'globe') : null,
+      btn('Copy link', copyOutsideLink, android ? '' : 'primary', 'copy')),
+    h('p', { class: 'inapp-p', text: 'Or sign in with email right here. It works in any browser.' }),
+    btn('Sign in with email', onEmail, 'big wide', 'mail'));
+}
 function signInSheet() {
+  const app = inAppBrowser();
   const s = openSheet({
     title: 'Sign in to Inkcircle', sub: 'New here? Signing in creates your account.',
     body: h('div', { class: 'signin' },
-      btn('Continue with Google', () => { s.close(); P.auth.google(); }, 'primary big wide', 'user'),
-      btn('Sign in with email', () => { s.close(); emailSheet('signin'); }, 'big wide', 'mail'),
+      app ? inAppNotice(app, () => { s.close(); emailSheet('signup'); }) : [
+        btn('Continue with Google', () => { s.close(); P.auth.google(); }, 'primary big wide', 'user'),
+        btn('Sign in with email', () => { s.close(); emailSheet('signin'); }, 'big wide', 'mail')],
       h('p', { class: 'hint', style: { marginTop: '12px' } }, 'Inkcircle only uses your name, photo and email address to set up your profile.', ' ', h('a', { href: '#privacy', text: 'Privacy and terms', onClick: () => s.close() }))),
   });
 }
@@ -11250,7 +11343,18 @@ function onAuth(user) {
 }
 
 // ---------- boot ----------
+// A link opened from an in-app browser carries its page in ?to= (see outsideUrl): put it back in the hash.
+function carryHash() {
+  try {
+    const u = new URL(location.href), to = u.searchParams.get('to');
+    if (to == null) return;
+    u.searchParams.delete('to');
+    const q = u.searchParams.toString();
+    history.replaceState(null, '', u.pathname + (q ? '?' + q : '') + (/^[\w-]{1,120}$/.test(to) ? '#' + to : location.hash));
+  } catch (e) { /* ignore */ }
+}
 async function boot() {
+  carryHash();
   initLang();
   applyTheme();
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme()); } catch (e) { /* older browsers */ }
