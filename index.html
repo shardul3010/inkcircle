@@ -1190,6 +1190,45 @@ a.btn { text-decoration: none; }
 @media (min-width: 860px) { .land-daily { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
 .dp-card .grow, .dp-page .grow { flex: 1; min-width: 0; }
 .dp-s .ico path:first-child, .dp-streak .ico path:first-child { fill: currentColor; fill-opacity: .18; }
+
+/* ---------- Phase 1: writing on the welcome card, the शंभर कविता count, shared pieces ---------- */
+.ld-card.writing { transform: none; }
+.ld-card.writing:focus-within { box-shadow: 0 0 0 2px var(--focus), 0 30px 60px -40px rgba(var(--shadow), .7); }
+.ld-write { margin-top: 4px; }
+.ld-ta {
+  display: block; width: 100%; min-height: 148px; resize: none; border: 0; outline: none; padding: 4px 2px 0; margin: 0;
+  font-family: var(--display); font-size: 19px; line-height: 32px; color: var(--ink); background-color: transparent;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 30px, var(--rule) 30px 31px, transparent 31px 32px); background-attachment: local;
+}
+.ld-ta::placeholder { color: var(--ink-3); font-style: italic; }
+html:lang(mr) .ld-ta::placeholder, html:lang(hi) .ld-ta::placeholder,
+html:lang(mr) .dp-ta::placeholder, html:lang(hi) .dp-ta::placeholder { font-style: normal; }
+.ld-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-top: 12px; }
+.ld-acts .small { flex: 1; min-width: 160px; }
+
+.ld-count { margin: 0 0 24px; max-width: 46ch; }
+.ld-count:empty { display: none; }
+.sm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.sm-top > b { font-family: var(--display); font-size: 17px; line-height: 1.3; }
+.sm-n { color: var(--ink-2); white-space: nowrap; }
+.sm-n b { color: var(--red); font-size: 18px; }
+.sm-prog { margin-bottom: 6px; }
+.sm-line p { margin: 0; }
+.sm-panel { background: var(--card); border-radius: 4px; padding: 12px 18px; margin: 0 0 18px; border-left: 3px solid var(--red); }
+
+.dp-pub { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.dp-pub .check-row { flex: 1; min-width: 220px; align-items: flex-start; }
+.dp-pub .hint { display: block; }
+
+.piece-page .pc-wrap { max-width: 760px; margin: 0 auto; padding: 18px 20px 44px; }
+.pc-card { background: var(--card); border-radius: 4px; padding: 0 28px 22px; box-shadow: 0 1px 0 rgba(var(--shadow), .05), 0 30px 60px -40px rgba(var(--shadow), .7); }
+.pc-q { font-family: var(--display); font-style: italic; color: var(--ink-2); font-size: 20px; line-height: 1.4; margin: 14px 0 0; }
+html:lang(mr) .pc-q, html:lang(hi) .pc-q { font-style: normal; }
+.pc-text { font-family: var(--display); font-size: clamp(20px, 2.4vw, 24px); line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; margin: 18px 0 8px; }
+.pc-by { font-family: var(--display); color: var(--ink-2); margin: 0 0 16px; }
+.pc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.pc-none { padding: 36px 0 8px; }
+.pc-none h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 8px; }
 </style>
 </head>
 <body>
@@ -5983,6 +6022,7 @@ Object.assign(TR, {
 });
 Object.assign(TR, {"Share as an image": ["चित्र म्हणून शेअर करा", "तस्वीर के रूप में शेयर करें"], "Share these lines as an image": ["या ओळी चित्र म्हणून शेअर करा", "इन पंक्तियों को तस्वीर के रूप में शेयर करें"], "For WhatsApp status, Instagram and anywhere else.": ["WhatsApp स्टेटस, Instagram आणि कुठेही.", "WhatsApp स्टेटस, Instagram और कहीं भी।"], "Preview of the image": ["चित्राचा प्रीव्ह्यू", "तस्वीर का प्रीव्यू"], "Text on the image": ["चित्रावरचा मजकूर", "तस्वीर पर लिखा पाठ"], "Too long to fit, so the end is cut off. Shorten it, or try Story.": ["मजकूर बसत नाही, म्हणून शेवट कापला आहे. थोडा कमी करा, किंवा स्टोरी आकार वापरून पाहा.", "पाठ पूरा नहीं आ रहा, इसलिए आख़िरी हिस्सा कट गया है। थोड़ा छोटा करें, या स्टोरी आकार आज़माएँ।"], "Style": ["शैली", "शैली"], "Shape": ["आकार", "आकार"], "Letters": ["अक्षरं", "अक्षर"], "Alignment": ["मांडणी", "संरेखण"], "Paper": ["कागद", "काग़ज़"], "Night": ["रात्र", "रात"], "Ink": ["शाई", "स्याही"], "Monsoon": ["पावसाळा", "मानसून"], "Dusk": ["संध्याकाळ", "सांझ"], "Portrait": ["उभा", "खड़ा"], "Story": ["स्टोरी", "स्टोरी"], "Book": ["पुस्तकी", "किताबी"], "Plain": ["साधी", "सादा"], "Centre": ["मध्यभागी", "बीच में"], "Left": ["डावीकडे", "बाईं ओर"], "Show my name": ["माझं नाव दाखवा", "मेरा नाम दिखाएँ"], "Share": ["शेअर करा", "शेयर करें"], "Save image": ["चित्र सेव्ह करा", "तस्वीर सेव करें"], "Nothing to put on the image yet. Write a few lines first.": ["चित्रावर टाकायला अजून काही नाही. आधी काही ओळी लिहा.", "तस्वीर पर डालने को अभी कुछ नहीं है। पहले कुछ पंक्तियाँ लिखें।"]});
 Object.assign(TR, {"Today's prompt on Inkcircle: {0}": ["Inkcircle वरचा आजचा विषय: {0}", "Inkcircle पर आज का विषय: {0}"], "Write yours, then read what others wrote.": ["तुमचं लिहा, मग इतरांनी काय लिहिलं ते वाचा.", "अपना लिखें, फिर पढ़ें कि दूसरों ने क्या लिखा।"], "Link copied. Send it to a writer friend.": ["लिंक कॉपी झाली. लेखक मित्राला पाठवा.", "लिंक कॉपी हो गया। किसी लेखक दोस्त को भेजें।"], "Daily prompt": ["रोजचा विषय", "रोज़ का विषय"], "{0}-day streak": ["सलग {0} दिवस", "लगातार {0} दिन"], "Today's prompt": ["आजचा विषय", "आज का विषय"], "You wrote today": ["आज तुम्ही लिहिलंत", "आज आपने लिखा"], "Likes": ["पसंती", "पसंद"], "Read what others wrote": ["इतरांनी काय लिहिलं ते वाचा", "पढ़ें दूसरों ने क्या लिखा"], "Write yours": ["तुमचं लिहा", "अपना लिखें"], "Keep your {0}-day streak going.": ["सलग {0} दिवसांची लय सोडू नका.", "लगातार {0} दिनों की लय बनाए रखें।"], "Ten minutes is enough.": ["दहा मिनिटं पुरेत.", "दस मिनट काफ़ी हैं।"], "A new prompt every day at midnight, India time.": ["रोज मध्यरात्री (भारतीय वेळेनुसार) नवा विषय.", "हर रोज़ आधी रात (भारतीय समय) को नया विषय।"], "A poem, a scene, a memory. A few lines are enough.": ["कविता, प्रसंग, आठवण. चार ओळीसुद्धा पुरेत.", "कविता, दृश्य, कोई याद। चार पंक्तियाँ भी काफ़ी हैं।"], "Your piece": ["तुमचं लेखन", "आपकी रचना"], "Post": ["पोस्ट करा", "पोस्ट करें"], "Write first. Everyone else's pieces open once yours is posted.": ["आधी लिहा. तुमचं पोस्ट झालं की इतरांचं लेखन उघडतं.", "पहले लिखें। आपकी रचना पोस्ट होते ही बाक़ी सबकी रचनाएँ खुल जाती हैं।"], "edited": ["बदललेलं", "संपादित"], "Who liked it": ["कोणाकोणाला आवडलं", "किस-किस को पसंद आया"], "Invite a friend": ["मित्राला बोलवा", "दोस्त को बुलाएँ"], "Edit": ["बदला", "बदलें"], "Write a few words first.": ["आधी थोडं तरी लिहा.", "पहले कुछ तो लिखें।"], "Posted. That's a {0}-day streak.": ["पोस्ट झालं. सलग {0} दिवस!", "पोस्ट हो गया। लगातार {0} दिन!"], "Posted. Now read what others wrote.": ["पोस्ट झालं. आता इतरांनी काय लिहिलं ते वाचा.", "पोस्ट हो गया। अब पढ़ें कि दूसरों ने क्या लिखा।"], "Delete your piece?": ["तुमचं लेखन हटवायचं?", "अपनी रचना हटाएँ?"], "It's removed from the day's writing for everyone.": ["त्या दिवसाच्या लेखनातून ते सगळ्यांसाठी हटवलं जाईल.", "उस दिन के लेखन से यह सबके लिए हट जाएगी।"], "Today's writing": ["आजचं लेखन", "आज का लेखन"], "Writing from this day": ["या दिवसाचं लेखन", "इस दिन का लेखन"], "Newest": ["नवीन आधी", "नए पहले"], "Most liked": ["सर्वाधिक पसंतीचं", "सबसे ज़्यादा पसंद"], "Today's writing isn't open yet. Try again in a little while.": ["आजचं लेखन अजून उघडलेलं नाही. थोड्या वेळाने पुन्हा पाहा.", "आज का लेखन अभी खुला नहीं है। थोड़ी देर बाद फिर देखें।"], "Nobody else has written yet today. Invite a writer friend to answer the same prompt.": ["आज अजून इतर कोणी लिहिलेलं नाही. याच विषयावर लिहायला एखाद्या लेखक मित्राला बोलवा.", "आज अभी तक किसी और ने नहीं लिखा। इसी विषय पर लिखने के लिए किसी लेखक दोस्त को बुलाएँ।"], "Nobody else wrote on this day.": ["या दिवशी इतर कोणी लिहिलं नाही.", "इस दिन किसी और ने नहीं लिखा।"], "Be the first to write today.": ["आज सगळ्यात आधी तुम्ही लिहा.", "आज सबसे पहले आप लिखें।"], "One writer has written today.": ["आज एका लेखकाने लिहिलं आहे.", "आज एक लेखक ने लिखा है।"], "{0} writers have written today.": ["आज {0} लेखकांनी लिहिलं आहे.", "आज {0} लेखकों ने लिखा है।"], "Post yours to read theirs.": ["तुमचं पोस्ट करा, मग त्यांचं वाचा.", "अपनी रचना पोस्ट करें, फिर उनकी पढ़ें।"], "Writers who come later will read yours.": ["नंतर येणारे लेखक तुमचं वाचतील.", "बाद में आने वाले लेखक आपकी रचना पढ़ेंगे।"], "Like": ["आवडलं", "पसंद"], "This piece": ["हे लेखन", "यह रचना"], "Report this piece": ["या लेखनाची तक्रार करा", "इस रचना की शिकायत करें"], "Other days": ["इतर दिवस", "दूसरे दिन"], "Yesterday's writing": ["कालचं लेखन", "कल का लेखन"], "Previous day": ["आदला दिवस", "पिछला दिन"], "Back to today": ["आजच्या विषयावर परत", "आज के विषय पर लौटें"], "Next day": ["पुढचा दिवस", "अगला दिन"], "Show the prompt": ["विषय दाखवा", "विषय दिखाएँ"], "This piece is sent with your report. The writer is not told who reported it.": ["हे लेखन तुमच्या तक्रारीसोबत पाठवलं जातं. तक्रार कोणी केली हे लेखकाला सांगितलं जात नाही.", "यह रचना आपकी शिकायत के साथ भेजी जाती है। लेखक को नहीं बताया जाता कि शिकायत किसने की।"], "Not written yet today": ["आज अजून लिहिलं नाही", "आज अभी लिखा नहीं"], "One prompt a day. Write yours in ten minutes.": ["रोज एक विषय. दहा मिनिटांत तुमचं लिहा.", "रोज़ एक विषय। दस मिनट में अपना लिखें।"], "Every writer on Inkcircle gets the same prompt. Post a poem, a scene or a memory, and the day's writing opens: read what everyone else made of it.": ["Inkcircle वरच्या प्रत्येक लेखकाला रोज एकच विषय मिळतो. कविता, प्रसंग किंवा आठवण पोस्ट करा, की त्या दिवसाचं लेखन उघडतं: इतरांनी त्या विषयावर काय लिहिलं ते वाचा.", "Inkcircle पर हर लेखक को रोज़ एक ही विषय मिलता है। कविता, दृश्य या कोई याद पोस्ट करें, और उस दिन का लेखन खुल जाता है: पढ़ें कि बाक़ी सबने उस विषय पर क्या लिखा।"], "Pieces you post for the daily prompt can be read by every signed-in writer. You can edit or delete yours at any time.": ["रोजच्या विषयावर तुम्ही पोस्ट केलेलं लेखन साइन इन केलेला प्रत्येक लेखक वाचू शकतो. तुमचं लेखन तुम्ही कधीही बदलू किंवा हटवू शकता.", "रोज़ के विषय पर आपकी पोस्ट की गई रचनाएँ साइन इन किया हुआ हर लेखक पढ़ सकता है। आप अपनी रचना कभी भी बदल या हटा सकते हैं।"]});
+Object.assign(TR, {"100 poems for the 100th Sammelan": ["शंभराव्या संमेलनासाठी शंभर कविता", "सौवें सम्मेलन के लिए सौ कविताएँ"], "Starts 15 December. Every piece posted until 27 January counts toward 100.": ["15 डिसेंबरपासून सुरू. 27 जानेवारीपर्यंत पोस्ट केलेलं प्रत्येक लेखन शंभरात मोजलं जाईल.", "15 दिसंबर से शुरू। 27 जनवरी तक पोस्ट की गई हर रचना सौ में गिनी जाएगी।"], "Every piece posted here until 27 January counts, for the Marathi Sahitya Sammelan in Pune.": ["पुण्यातल्या मराठी साहित्य संमेलनासाठी: 27 जानेवारीपर्यंत इथे पोस्ट केलेलं प्रत्येक लेखन मोजलं जातं.", "पुणे के मराठी साहित्य सम्मेलन के लिए: 27 जनवरी तक यहाँ पोस्ट की गई हर रचना गिनी जाती है।"], "Thank you. See you at the Sammelan in Pune, 27–30 January.": ["धन्यवाद. 27–30 जानेवारीला पुण्यात संमेलनात भेटू.", "धन्यवाद। 27–30 जनवरी को पुणे में सम्मेलन में मिलते हैं।"], "You missed yesterday. Write today and your weekly freeze keeps the streak.": ["काल लिहायचं राहिलं. आज लिहा, आठवड्यातली एक सूट तुमची सलग लय टिकवेल.", "कल लिखना छूट गया। आज लिखें, हफ़्ते की एक छूट आपकी लय बनाए रखेगी।"], "Write today and your weekly freeze keeps your streak.": ["आज लिहा, आठवड्यातली एक सूट तुमची लय टिकवेल.", "आज लिखें, हफ़्ते की एक छूट आपकी लय बनाए रखेगी।"], "Your weekly freeze covered yesterday. That's a {0}-day streak.": ["आठवड्यातल्या सुटीने कालचा दिवस सांभाळला. सलग {0} दिवस!", "हफ़्ते की छूट ने कल का दिन संभाल लिया। लगातार {0} दिन!"], "Anyone with the link can read this piece": ["लिंक असलेलं कोणीही हे लेखन वाचू शकेल", "लिंक वाला कोई भी यह रचना पढ़ सकता है"], "Your name shows with it. Turn this off any time.": ["त्यासोबत तुमचं नाव दिसेल. हे कधीही बंद करता येईल.", "इसके साथ आपका नाम दिखेगा। इसे कभी भी बंद कर सकते हैं।"], "Share link": ["लिंक शेअर करा", "लिंक शेयर करें"], "Anyone with the link can now read this piece.": ["आता लिंक असलेलं कोणीही हे लेखन वाचू शकेल.", "अब लिंक वाला कोई भी यह रचना पढ़ सकता है।"], "My piece on the Inkcircle prompt {0}": ["Inkcircle वरच्या {0} या विषयावरचं माझं लेखन", "Inkcircle के विषय {0} पर मेरी रचना"], "Write yours here. A few lines are enough.": ["तुमचं इथे लिहा. चार ओळीसुद्धा पुरेत.", "अपना यहाँ लिखें। चार पंक्तियाँ भी काफ़ी हैं।"], "You'll sign in once, and your piece posts right after.": ["एकदा साइन इन करा, लगेच तुमचं लेखन पोस्ट होईल.", "एक बार साइन इन करें, फिर आपकी रचना तुरंत पोस्ट हो जाएगी।"], "You had already posted today.": ["तुम्ही आज आधीच पोस्ट केलं आहे.", "आप आज पहले ही पोस्ट कर चुके हैं।"], "This piece isn't shared publicly.": ["हे लेखन सगळ्यांसाठी खुलं नाही.", "यह रचना सबके लिए खुली नहीं है।"], "Its writer may have made it private or deleted it.": ["लेखकाने ते खासगी केलं असेल किंवा हटवलं असेल.", "शायद लेखक ने इसे निजी कर दिया है या हटा दिया है।"], "Open on the daily page": ["रोजच्या विषयाच्या पानावर उघडा", "रोज़ के विषय वाले पेज पर खोलें"], "If you open a piece to anyone with the link, that piece and your name can be read without signing in.": ["एखादं लेखन लिंक असलेल्या सगळ्यांसाठी खुलं केलं, तर ते लेखन आणि तुमचं नाव साइन इन न करताही वाचता येतं.", "अगर आप कोई रचना लिंक वाले सभी लोगों के लिए खोलते हैं, तो वह रचना और आपका नाम बिना साइन इन किए भी पढ़ा जा सकता है।"]});
 Object.assign(NOUNS, {"word": {"mr": ["शब्द", "शब्द"], "hi": ["शब्द", "शब्द"]}, "member": {"mr": ["सदस्य", "सदस्य"], "hi": ["सदस्य", "सदस्य"]}, "writer": {"mr": ["लेखक", "लेखक"], "hi": ["लेखक", "लेखक"]}, "card": {"mr": ["कार्ड", "कार्डं"], "hi": ["कार्ड", "कार्ड"]}, "part": {"mr": ["भाग", "भाग"], "hi": ["हिस्सा", "हिस्से"]}});
 
 /* =====================================================================
@@ -6809,6 +6849,10 @@ async function drawCard(canvas, o) {
     ctx.font = `italic 500 ${Math.round(Math.max(30, L.fs * 0.62))}px ${family}`;
     ctx.fillText('— ' + o.name, x, y + 64);
   }
+  if (o.badge) {
+    ctx.textAlign = 'center'; ctx.fillStyle = accent; ctx.font = `700 27px ${family}`;
+    ctx.fillText(o.badge, W / 2, H - (story ? 380 : 152));
+  }
   // the mark and where to find it
   const host = cardHost(), fy = H - (story ? 300 : 92), r = 18;
   ctx.font = 'italic 700 36px "Alegreya", serif';
@@ -6828,7 +6872,7 @@ function cardSheet(text, extra = {}) {
   text = str(text, 1200).trim();
   if (!text) { toast('Nothing to put on the image yet. Write a few lines first.'); return; }
   const pref = cardPrefs();
-  const o = { text, style: pref.style || 'paper', shape: pref.shape || 'square', font: pref.font || 'serif', align: pref.align || 'center', name: pref.name !== false, title: str(extra.title, 240), kicker: str(extra.kicker, 80), showTitle: true };
+  const o = { text, style: pref.style || 'paper', shape: pref.shape || 'square', font: pref.font || 'serif', align: pref.align || 'center', name: pref.name !== false, title: str(extra.title, 240), kicker: str(extra.kicker, 80), badge: str(extra.badge, 90), showTitle: true };
   const myName = str(People.name(meId()), 60);
   const save = () => { try { localStorage.setItem('ink-card', JSON.stringify({ style: o.style, shape: o.shape, font: o.font, align: o.align, name: o.name })); } catch (e) { /* ignore */ } };
   const canvas = h('canvas', { class: 'card-canvas', role: 'img', 'aria-label': 'Preview of the image' });
@@ -6839,7 +6883,7 @@ function cardSheet(text, extra = {}) {
     clearTimeout(timer);
     timer = setTimeout(async () => {
       const my = ++seq;
-      const r = await drawCard(canvas, Object.assign({}, o, { name: o.name && myName ? myName : '', title: o.showTitle ? o.title : '', kicker: o.showTitle ? o.kicker : '' }));
+      const r = await drawCard(canvas, Object.assign({}, o, { name: o.name && myName ? myName : '', title: o.showTitle ? o.title : '', kicker: o.showTitle ? o.kicker : '', badge: o.showTitle ? o.badge : '' }));
       if (my === seq) warn.style.display = r.cut ? '' : 'none';
     }, wait);
   };
@@ -7447,6 +7491,8 @@ function route() {
     else { try { localStorage.setItem('ink-invite', jm[1]); } catch (e) { /* ignore */ } }
   }
   if (hs === '#privacy') { showView('privacy', []); return; }
+  const pc = hs.match(/^#piece-(\d{4}-\d{2}-\d{2})-([\w-]{1,64})$/);
+  if (pc) { showView('piece', [pc[1], pc[2]]); return; }
   // Links from emails and posts: #emails opens the email settings, #templates the genre templates.
   if (hs === '#emails' || hs === '#templates') {
     if (!signedIn()) { try { localStorage.setItem('ink-next', hs); } catch (e) { /* ignore */ } showView('landing', []); return; }
@@ -7510,7 +7556,7 @@ Views.landing = {
     this.render();
   },
   unmount() { this.timers.forEach(t => clearInterval(t)); this.timers = []; },
-  update(k) { if (k.has('auth') || k.has('daily')) this.render(); },
+  update(k) { if (k.has('auth')) this.render(); else if (k.has('daily')) (this.secs || []).forEach(s => s.paint()); },
   ctas(where) {
     const daily = where === 'daily';
     // from the prompt section, land on the daily page after signing in
@@ -7528,20 +7574,10 @@ Views.landing = {
     }
     return h('div', { class: 'cta' }, btn('Open Inkcircle', () => go(daily ? '#daily' : '#desk'), 'primary big'));
   },
-  dailySection() {
-    const day = istDay(), p = Daily.prompt(day);
-    return h('section', { class: 'land-daily', id: 'today' },
-      h('div', { class: 'ld-card' },
-        h('div', { class: 'ld-k' }, h('span', { text: "Today's prompt" }), h('span', { class: 'ld-date', text: dayLabel(day, { day: 'numeric', month: 'long' }) })),
-        h('p', { class: 'ld-q', raw: p.main }),
-        p.alt ? h('p', { class: 'ld-alt', raw: p.alt }) : null),
-      h('div', { class: 'ld-copy' },
-        h('h2', { class: 'land-h', text: 'One prompt a day. Write yours in ten minutes.' }),
-        h('p', { text: "Every writer on Inkcircle gets the same prompt. Post a poem, a scene or a memory, and the day's writing opens: read what everyone else made of it." }),
-        this.ctas('daily')));
-  },
+  dailySection() { const s = promptSection(); (this.secs = this.secs || []).push(s); return s; },
   render() {
     this.unmount();
+    this.secs = [];
     const demoLink = P.mode === 'firebase' && !signedIn()
       ? h('p', { class: 'fine' }, 'Free while Inkcircle is in beta. Want a look first? ', h('button', { class: 'linkish', type: 'button', text: 'Try the demo', onClick: startDemoFromLanding }), '. It runs in your browser and saves nothing to our servers.')
       : h('p', { class: 'fine', text: P.mode === 'demo' && !P.hasFirebase ? 'This preview keeps everything in your browser.' : 'Free while Inkcircle is in beta.' });
@@ -7659,7 +7695,8 @@ Views.privacy = {
           'Sprint pages are private. Other writers only see your word count.',
           'Circle chats are visible to the members of that circle. Chats in circles that anyone can join are visible to every signed-in writer.',
           'In a circle, members can see who has read their messages.',
-          'Pieces you post for the daily prompt can be read by every signed-in writer. You can edit or delete yours at any time.'),
+          'Pieces you post for the daily prompt can be read by every signed-in writer. You can edit or delete yours at any time.',
+          'If you open a piece to anyone with the link, that piece and your name can be read without signing in.'),
         sec('What we keep',
           'Your name, profile photo and email address, from the Google account or email you sign in with. Other writers see your name and photo, never your email address.',
           'What you create: projects, boards, sketches, messages, notes, and your daily word counts.',
@@ -7704,8 +7741,10 @@ function outsideUrl() {
   let hash = location.hash.replace(/^#/, ''), invite = '';
   try { invite = localStorage.getItem('ink-invite') || ''; } catch (e) { /* ignore */ }
   if (invite && hash === 'c-' + invite) hash = 'join-' + invite;  // keep an invite link an invite link
+  const carry = guestCarry();
+  if (carry) hash = 'daily';
   if (/^[\w-]{1,120}$/.test(hash)) u.searchParams.set('to', hash);
-  return u.toString();
+  return u.toString() + (carry ? '&d=' + carry : '');
 }
 function openOutside() {
   const url = outsideUrl();
@@ -7812,7 +7851,7 @@ async function runOnboarding() {
       toast('Adding the example story to your desk…');
       const { pid } = await writeExampleStory({ owner: meId(), members: [], vis: 'private', quiet: false });
       go('#p-' + pid);
-    } else go(invitedCid ? back : '#desk');
+    } else go(invitedCid || /^#daily/.test(back) ? back : '#desk');
   };
   const step1 = () => {
     setStep(0);
@@ -8373,16 +8412,33 @@ const Daily = {
   mineFor(day) { return this.mine.key === day + '/' + meId() ? this.mine.entry : undefined; },
 };
 function dailyState() { return (S.state && S.state.daily) || {}; }
+const dayDiff = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
+// One missed day in any seven doesn't break a streak: the weekly freeze covers it.
+function freezeReady(missed) { const fz = dailyState().fz; return !fz || dayDiff(fz, missed) >= 7; }
 function dailyStreak() {
   const d = dailyState(), today = istDay();
-  return d.last === today || d.last === dayShift(today, -1) ? Number(d.streak) || 0 : 0;
+  if (!d.last) return 0;
+  const gap = dayDiff(d.last, today);
+  if (gap <= 1) return Number(d.streak) || 0;
+  if (gap === 2 && freezeReady(dayShift(today, -1))) return Number(d.streak) || 0;
+  return 0;
+}
+// Missed yesterday, and writing today will use the freeze to keep the streak.
+function freezeCovering() {
+  const d = dailyState(), today = istDay();
+  return !!d.last && dayDiff(d.last, today) === 2 && (Number(d.streak) || 0) > 0 && freezeReady(dayShift(today, -1));
 }
 // What posting on a day does to the streak; patch is null when that day already counted.
 function dailyNext(day) {
   const d = dailyState();
-  if (d.last === day) return { streak: Number(d.streak) || 1, patch: null };
-  const streak = d.last === dayShift(day, -1) ? (Number(d.streak) || 0) + 1 : 1;
-  return { streak, patch: { daily: { last: day, streak, best: Math.max(Number(d.best) || 0, streak), count: (Number(d.count) || 0) + 1 } } };
+  if (d.last === day) return { streak: Number(d.streak) || 1, patch: null, froze: false };
+  const gap = d.last ? dayDiff(d.last, day) : 99;
+  let streak = 1, froze = false;
+  if (gap === 1) streak = (Number(d.streak) || 0) + 1;
+  else if (gap === 2 && (Number(d.streak) || 0) > 0 && freezeReady(dayShift(day, -1))) { streak = (Number(d.streak) || 0) + 1; froze = true; }
+  const patch = { daily: { last: day, streak, best: Math.max(Number(d.best) || 0, streak), count: (Number(d.count) || 0) + 1 } };
+  if (froze) patch.daily.fz = dayShift(day, -1);
+  return { streak, patch, froze };
 }
 function dailyDone() {
   const day = istDay(), m = Daily.mineFor(day);
@@ -8400,7 +8456,8 @@ async function inviteToDaily(day) {
   copyText(text + '\n' + url, 'Link copied. Send it to a writer friend.');
 }
 function shareDailyCard(day, text) {
-  cardSheet(text, { title: Daily.prompt(day).main, kicker: T('Daily prompt') + ' · ' + dayLabel(day, { day: 'numeric', month: 'long' }) });
+  const badge = Sammelan.inWindow(day) ? T('100 poems for the 100th Sammelan') + (Sammelan.count() ? ' · ' + num(Sammelan.count()) + ' / ' + num(SAMMELAN.goal) : '') : '';
+  cardSheet(text, { title: Daily.prompt(day).main, kicker: T('Daily prompt') + ' · ' + dayLabel(day, { day: 'numeric', month: 'long' }), badge });
 }
 function flameChip(n, cls = '') {
   return h('span', { class: 'dp-s ' + cls, title: fmt('{0}-day streak', n) }, icon('flame'), h('span', { class: 'num', text: num(n) }));
@@ -8422,7 +8479,7 @@ function dailyDeskCard() {
           h('span', { class: 'grow' }),
           btn('Read what others wrote', () => go('#daily'), 'small dark')]
         : [btn('Write yours', () => go('#daily'), 'primary', 'write'),
-          h('span', { class: 'small muted', text: st ? fmt('Keep your {0}-day streak going.', st) : 'Ten minutes is enough.' })]));
+          h('span', { class: 'small muted', text: freezeCovering() ? 'Write today and your weekly freeze keeps your streak.' : st ? fmt('Keep your {0}-day streak going.', st) : 'Ten minutes is enough.' })]));
 }
 
 Views.daily = {
@@ -8447,6 +8504,19 @@ Views.daily = {
       }, 'daily', err => { this.err = (err && err.code) || 'error'; this.render(); }));
     }
     this.render();
+    setTimeout(() => this.autoPost(), 0);
+  },
+  // A piece written on the welcome page before signing in posts itself once the writer is in.
+  async autoPost() {
+    let flag = null, draft = '';
+    try { flag = localStorage.getItem('ink-daily-post'); localStorage.removeItem('ink-daily-post'); } catch (e) { /* ignore */ }
+    if (!flag || !this.today || flag !== this.day || !signedIn()) return;
+    try { const d = JSON.parse(localStorage.getItem('ink-daily-draft') || 'null'); if (d && d.day === this.day) draft = String(d.text || ''); } catch (e) { /* ignore */ }
+    if (!cleanPiece(draft)) return;
+    for (let i = 0; i < 60 && !S.state; i++) await sleep(100);   // the streak needs the saved state
+    if (await dget(`daily/${this.day}/entries/${meId()}`)) { toast('You had already posted today.'); return; }
+    if (this.ta && !this.ta.value.trim()) this.ta.value = draft;
+    this.post(draft);
   },
   unmount() { this.unsubs.forEach(u => u()); this.unsubs = []; },
   update(k) { if (k.has('people') || k.has('daily') || k.has('state')) this.render(); },
@@ -8463,8 +8533,9 @@ Views.daily = {
     this.renderWall();
   },
   head() {
-    const p = Daily.prompt(this.day), st = dailyStreak();
-    return h('header', { class: 'dp-head' },
+    const p = Daily.prompt(this.day), st = dailyStreak(), cover = this.today && !this.mine() && freezeCovering();
+    const sm = this.today ? sammelanLine() : null;
+    return h('div', null, h('header', { class: 'dp-head' },
       h('div', { class: 'dp-head-top' },
         h('span', { class: 'dp-k' }, icon('spark'), h('span', { text: this.today ? "Today's prompt" : 'Daily prompt' })),
         h('span', { class: 'dp-date', text: dayLabel(this.day) })),
@@ -8472,11 +8543,12 @@ Views.daily = {
       p.alt ? h('p', { class: 'dp-alt', raw: p.alt }) : null,
       this.today ? h('div', { class: 'dp-meta' },
         st ? h('span', { class: 'streak dp-streak' }, icon('flame'), h('span', { text: fmt('{0}-day streak', st) })) : null,
-        h('span', { class: 'small muted', text: 'A new prompt every day at midnight, India time.' })) : null);
+        h('span', { class: 'small muted', text: cover ? 'You missed yesterday. Write today and your weekly freeze keeps the streak.' : 'A new prompt every day at midnight, India time.' })) : null),
+      sm ? h('div', { class: 'sm-panel' }, sm) : null);
   },
   renderWrite(force) {
     const mine = this.mine();
-    const key = mine ? JSON.stringify([this.editing, mine.text, mine.ed || 0, likesOf(mine).length, mine.at, People.name(meId())]) : (this.today ? 'compose' : 'closed');
+    const key = mine ? JSON.stringify([this.editing, mine.text, mine.ed || 0, likesOf(mine).length, mine.at, !!mine.pub, People.name(meId())]) : (this.today ? 'compose' : 'closed');
     if (!force && key === this.writeKey) return;
     this.writeKey = key;
     if (mine && !this.editing) fill(this.writeEl, this.mineCard(mine));
@@ -8510,6 +8582,7 @@ Views.daily = {
   },
   mineCard(e) {
     const likes = likesOf(e);
+    const pubBox = h('input', { type: 'checkbox', checked: !!e.pub, onChange: () => this.setPub(!!pubBox.checked) });
     return h('section', { class: 'dp-mine' },
       h('div', { class: 'dp-mine-h' },
         h('span', { class: 'dp-k', text: 'Your piece' }),
@@ -8523,10 +8596,18 @@ Views.daily = {
         this.today ? btn('Invite a friend', () => inviteToDaily(this.day), 'small', 'people') : null,
         h('span', { class: 'grow' }),
         this.today ? ibtn('write', 'Edit', () => { this.editing = true; this.renderWrite(true); requestAnimationFrame(() => { if (this.ta) this.ta.focus(); }); }) : null,
-        ibtn('trash', 'Delete', () => this.remove())));
+        ibtn('trash', 'Delete', () => this.remove())),
+      h('div', { class: 'dp-pub' },
+        h('label', { class: 'check-row' }, pubBox, h('span', null, h('span', { text: 'Anyone with the link can read this piece' }), h('span', { class: 'hint', text: 'Your name shows with it. Turn this off any time.' }))),
+        e.pub ? btn('Share link', () => sharePiece(this.day, Object.assign({ by: meId() }, e)), 'small', 'link') : null));
+  },
+  async setPub(on) {
+    const ok = await dupdate(`daily/${this.day}/entries/${meId()}`, on ? { pub: true, pn: publicName() } : { pub: false });
+    if (ok && on) toast('Anyone with the link can now read this piece.');
+    if (!ok) this.renderWrite(true);
   },
   async post(raw) {
-    const text = String(raw || '').replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim().slice(0, DAILY_MAX);
+    const text = cleanPiece(raw);
     if (!text) { toast('Write a few words first.'); return; }
     if (this.busy || !signedIn()) return;
     const path = `daily/${this.day}/entries/${meId()}`;
@@ -8548,11 +8629,12 @@ Views.daily = {
       if (next.patch) patchState(next.patch);
       addWords(countWords(text));
       bumpCounter('daily');
+      Sammelan.add(this.day);
       try { localStorage.removeItem('ink-daily-draft'); } catch (e) { /* ignore */ }
       Daily.setMine(this.day, Object.assign({ id: meId() }, entry));
       this.postedAt = Date.now();
       this.render();
-      toast(next.streak > 1 ? fmt('Posted. That\'s a {0}-day streak.', next.streak) : 'Posted. Now read what others wrote.');
+      toast(next.froze ? fmt("Your weekly freeze covered yesterday. That's a {0}-day streak.", next.streak) : next.streak > 1 ? fmt('Posted. That\'s a {0}-day streak.', next.streak) : 'Posted. Now read what others wrote.');
       requestAnimationFrame(() => { try { this.wallEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ } });
     } finally {
       this.busy = false;
@@ -8645,14 +8727,199 @@ Views.daily = {
 // Sample pieces so the demo's daily page has something to read.
 async function seedDailyDemo() {
   if (!P.db) return;
+  if (!(await dget('stats/sammelan'))) {
+    const p = {};
+    for (let i = 0; i < 36; i++) p[dayShift(SAMMELAN.from, i % 9) + '_demo-w' + i] = true;
+    await dset('stats/sammelan', { p, last: '' }, true);
+  }
   const base = `daily/${istDay()}/entries/`;
   if (await dget(base + 'demo-maya')) return;
   const now = Date.now();
-  const put = (id, text, before, likes, s) => dset(base + id, { by: id, text, at: now - before, h: Object.fromEntries(likes.map(x => [x, true])), s }, true);
-  await put('demo-maya', 'My grandmother kept every receipt in a biscuit tin. When we opened it after she died, there were forty years of milk bills and, at the very bottom, one train ticket to a town none of us had heard of.', 5 * 3600e3, ['demo-arjun', 'demo-lena'], 12);
+  const put = (id, text, before, likes, s, extra) => dset(base + id, Object.assign({ by: id, text, at: now - before, h: Object.fromEntries(likes.map(x => [x, true])), s }, extra || {}), true);
+  await put('demo-maya', 'My grandmother kept every receipt in a biscuit tin. When we opened it after she died, there were forty years of milk bills and, at the very bottom, one train ticket to a town none of us had heard of.', 5 * 3600e3, ['demo-arjun', 'demo-lena'], 12, { pub: true, pn: 'Maya Rao' });
   await put('demo-arjun', 'आज लिहायला बसलो,\nआणि खिडकीतून वारा आत आला.\nविषय त्याचा होता की माझा,\nहे ठरवायचं राहूनच गेलं.', 3 * 3600e3, ['demo-maya'], 6);
   await put('demo-lena', 'Ten minutes, one cup of tea, no editing. That was the deal. The first sentence was terrible. The fourth one surprised me.', 40 * 60e3, [], 2);
 }
+
+// ---------- शंभर कविता: 100 pieces for the 100th Marathi Sahitya Sammelan (Pune, 27–30 January 2027) ----------
+// stats/sammelan holds one key per piece, "<day>_<writer id>", which only that writer can add (see the rules).
+const SAMMELAN = { from: '2026-12-15', to: '2027-01-27', goal: 100 };
+const Sammelan = {
+  doc: undefined, at: 0, busy: false,
+  inWindow(day) { return day >= SAMMELAN.from && day <= SAMMELAN.to; },
+  load() {
+    if (!P.db || this.busy || Date.now() - this.at < 300000) return;
+    this.busy = true;
+    dget('stats/sammelan').then(d => { this.doc = d || null; this.at = Date.now(); this.busy = false; emitChange('daily'); });
+  },
+  count() {
+    const p = (this.doc && this.doc.p) || {};
+    return Object.keys(p).filter(k => p[k] === true && this.inWindow(k.slice(0, 10))).length;
+  },
+  add(day) {
+    if (!this.inWindow(day) || !signedIn()) return;
+    const key = day + '_' + meId();
+    const p = Object.assign({}, (this.doc && this.doc.p) || {});
+    if (p[key]) return;
+    p[key] = true;
+    this.doc = Object.assign({}, this.doc || {}, { p });
+    dmerge('stats/sammelan', { p: { [key]: true }, last: key }, true);
+    emitChange('daily');
+  },
+};
+function sammelanLine() {
+  const today = istDay();
+  if (today > dayShift(SAMMELAN.to, 3)) return null;
+  Sammelan.load();
+  const started = today >= SAMMELAN.from, n = Sammelan.count();
+  return h('div', { class: 'sm-line' },
+    h('div', { class: 'sm-top' },
+      h('b', { text: '100 poems for the 100th Sammelan' }),
+      started ? h('span', { class: 'sm-n num' }, h('b', { text: num(n) }), ' / ' + num(SAMMELAN.goal)) : null),
+    h('div', { class: 'prog sm-prog', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(SAMMELAN.goal), 'aria-valuenow': String(n) },
+      h('i', { style: { width: Math.min(100, Math.round(n / SAMMELAN.goal * 100)) + '%' } })),
+    h('p', { class: 'small muted', text: !started ? 'Starts 15 December. Every piece posted until 27 January counts toward 100.'
+      : today > SAMMELAN.to ? 'Thank you. See you at the Sammelan in Pune, 27–30 January.'
+        : 'Every piece posted here until 27 January counts, for the Marathi Sahitya Sammelan in Pune.' }));
+}
+
+// ---------- shared pieces and writing before signing in ----------
+function cleanPiece(raw) {
+  return String(raw || '').replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{4,}/g, '\n\n\n').trim().slice(0, DAILY_MAX);
+}
+// The name on a public piece comes from the profile only, and never when it is just the first part of an email address.
+function publicName() {
+  const n = S.profile ? str(S.profile.name, 60).trim() : '';
+  const local = P.me && P.me.email ? String(P.me.email).split('@')[0].trim().toLowerCase() : '';
+  return n && n.toLowerCase() !== local ? n : '';
+}
+function pieceLink(day, uid) { return location.origin + location.pathname + '#piece-' + day + '-' + uid; }
+async function sharePiece(day, e) {
+  const url = pieceLink(day, e.by || e.id);
+  const text = fmt('My piece on the Inkcircle prompt {0}', '“' + Daily.prompt(day).main + '”');
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Inkcircle', text, url }); return; }
+    catch (x) { if (x && x.name === 'AbortError') return; }
+  }
+  copyText(url, 'Link copied.');
+}
+function guestDraft(day) {
+  try { const d = JSON.parse(localStorage.getItem('ink-daily-draft') || 'null'); return d && d.day === day ? String(d.text || '') : ''; } catch (e) { return ''; }
+}
+function guestComposer() {
+  const day = istDay();
+  const ta = h('textarea', { class: 'ld-ta', maxlength: String(DAILY_MAX), rows: '4', placeholder: 'Write yours here. A few lines are enough.', 'aria-label': 'Your piece' });
+  ta.value = guestDraft(day);
+  const post = btn('Post', () => guestPost(ta.value), 'primary', 'send');
+  const paint = () => { post.disabled = !ta.value.trim(); };
+  const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.max(148, ta.scrollHeight + 2) + 'px'; };
+  ta.addEventListener('input', () => {
+    paint(); grow();
+    try { localStorage.setItem('ink-daily-draft', JSON.stringify({ day, text: ta.value })); } catch (e) { /* ignore */ }
+  });
+  paint();
+  requestAnimationFrame(grow);
+  return h('div', { class: 'ld-write' }, ta,
+    h('div', { class: 'ld-acts' }, h('span', { class: 'small muted', text: "You'll sign in once, and your piece posts right after." }), post));
+}
+function guestPost(raw) {
+  const text = cleanPiece(raw);
+  if (!text) { toast('Write a few words first.'); return; }
+  const day = istDay();
+  try {
+    localStorage.setItem('ink-daily-draft', JSON.stringify({ day, text }));
+    localStorage.setItem('ink-daily-post', day);
+    localStorage.setItem('ink-next', '#daily');
+  } catch (e) { /* ignore */ }
+  if (signedIn()) go('#daily');
+  else signInSheet();
+}
+// A piece written before signing in, carried along when leaving an in-app browser (only if the link stays short).
+function guestCarry() {
+  try {
+    const day = istDay();
+    if (localStorage.getItem('ink-daily-post') !== day) return '';
+    const d = encodeURIComponent(guestDraft(day));
+    return d && d.length <= 4000 ? d : '';
+  } catch (e) { return ''; }
+}
+function takeGuestCarry(u) {
+  const d = u.searchParams.get('d');
+  if (d == null) return;
+  u.searchParams.delete('d');
+  const text = cleanPiece(d);
+  if (!text) return;
+  try {
+    localStorage.setItem('ink-daily-draft', JSON.stringify({ day: istDay(), text }));
+    localStorage.setItem('ink-daily-post', istDay());
+    localStorage.setItem('ink-next', '#daily');
+  } catch (e) { /* ignore */ }
+}
+// Today's prompt, the count, and (for visitors) a place to write: on the welcome page and under shared pieces.
+function promptSection() {
+  const day = istDay();
+  const promptBox = h('div', { class: 'ld-prompt' }), countBox = h('div', { class: 'ld-count' });
+  const paint = () => {
+    const p = Daily.prompt(day);
+    fill(promptBox, h('p', { class: 'ld-q', raw: p.main }), p.alt ? h('p', { class: 'ld-alt', raw: p.alt }) : null);
+    fill(countBox, sammelanLine());
+  };
+  paint();
+  const guest = !signedIn() && P.mode === 'firebase';
+  const sec = h('section', { class: 'land-daily', id: 'today' },
+    h('div', { class: 'ld-card' + (guest ? ' writing' : '') },
+      h('div', { class: 'ld-k' }, h('span', { text: "Today's prompt" }), h('span', { class: 'ld-date', text: dayLabel(day, { day: 'numeric', month: 'long' }) })),
+      promptBox,
+      guest ? guestComposer() : null),
+    h('div', { class: 'ld-copy' },
+      h('h2', { class: 'land-h', text: 'One prompt a day. Write yours in ten minutes.' }),
+      h('p', { text: "Every writer on Inkcircle gets the same prompt. Post a poem, a scene or a memory, and the day's writing opens: read what everyone else made of it." }),
+      countBox,
+      Views.landing.ctas('daily')));
+  sec.paint = paint;
+  return sec;
+}
+// A piece its writer chose to share: anyone with the link can read it, signed in or not.
+Views.piece = {
+  public: true,
+  mount(el, params) {
+    this.el = el; this.day = params[0]; this.uid = params[1]; this.entry = undefined; this.sec = null;
+    this.render();
+    if (!P.db || !okDay(this.day)) { this.entry = null; this.render(); return; }
+    dget(`daily/${this.day}/entries/${this.uid}`).then(e => {
+      this.entry = e && typeof e.text === 'string' && e.by === this.uid && (e.pub === true || e.by === meId()) ? e : null;
+      this.render();
+    });
+  },
+  update(k) {
+    if (k.has('auth')) this.render();
+    else if (k.has('daily') && this.sec) this.sec.paint();
+  },
+  render() {
+    const e = this.entry, mine = !!(e && e.by === meId());
+    let body;
+    if (e === undefined) body = loadingNote();
+    else if (!e) body = h('div', { class: 'pc-none' }, h('h1', { text: "This piece isn't shared publicly." }), h('p', { class: 'muted', text: 'Its writer may have made it private or deleted it.' }));
+    else {
+      const name = str(e.pn, 60) || (signedIn() ? People.name(e.by) : '') || T('A writer');
+      body = h('article', { class: 'pc-card' },
+        h('div', { class: 'ld-k' }, h('span', { text: 'Daily prompt' }), h('span', { class: 'ld-date', text: dayLabel(this.day, { day: 'numeric', month: 'long', year: 'numeric' }) })),
+        h('p', { class: 'pc-q', raw: Daily.prompt(this.day).main }),
+        h('div', { class: 'pc-text', raw: e.text }),
+        h('p', { class: 'pc-by', raw: '— ' + name }),
+        h('div', { class: 'pc-acts' },
+          btn('Share', () => sharePiece(this.day, e), 'small', 'share'),
+          mine ? btn('Open on the daily page', () => go(this.day === istDay() ? '#daily' : '#daily-' + this.day), 'small ghost') : null));
+    }
+    this.sec = promptSection();
+    const top = h('header', { class: 'land-top' },
+      h('a', { class: 'brand', href: '#welcome', 'aria-label': 'Inkcircle' }, markSvg(false), h('span', { class: 'word', text: 'Inkcircle' })),
+      h('nav', { class: 'land-nav' }, landLang(),
+        signedIn() ? btn('Your desk', () => go('#desk'), 'small dark') : P.mode === 'firebase' ? btn('Sign in', () => signInSheet(), 'small dark') : null));
+    fill(this.el, h('div', { class: 'land piece-page' }, top, h('main', { class: 'pc-wrap' }, body), this.sec,
+      h('footer', { class: 'land-foot' }, markSvg(false), h('p', null, h('a', { href: '#privacy', text: 'Privacy and terms' })))));
+  },
+};
 
 // ---------- Write ----------
 Views.write = {
@@ -12119,6 +12386,7 @@ function carryHash() {
     const u = new URL(location.href), to = u.searchParams.get('to');
     if (to == null) return;
     u.searchParams.delete('to');
+    takeGuestCarry(u);
     const q = u.searchParams.toString();
     history.replaceState(null, '', u.pathname + (q ? '?' + q : '') + (/^[\w-]{1,120}$/.test(to) ? '#' + to : location.hash));
   } catch (e) { /* ignore */ }
