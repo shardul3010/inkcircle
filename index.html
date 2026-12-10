@@ -1065,6 +1065,15 @@ a.btn { text-decoration: none; }
 .ed.zen .ed-plan { display: none !important; }
 .r-plan { color: var(--ink-2); font-size: 14.5px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
+
+.card-maker { display: grid; gap: 18px; }
+@media (min-width: 760px) { .card-maker { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.card-prev { display: flex; justify-content: center; align-items: center; background: var(--card-2); border-radius: 12px; padding: 14px; }
+.card-canvas { display: block; max-width: 100%; max-height: 46vh; width: auto; height: auto; border-radius: 6px; box-shadow: 0 8px 24px rgba(20, 28, 46, .16); }
+.card-ctl .field { margin-bottom: 12px; }
+.card-ta { width: 100%; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+.card-warn { margin: -4px 0 12px; color: var(--red); font-size: 14px; }
+@media (max-width: 759px) { .card-canvas { max-height: 34vh; } }
 </style>
 </head>
 <body>
@@ -5855,6 +5864,7 @@ Object.assign(TR, {
 "लिंक"
 ]
 });
+Object.assign(TR, {"Share as an image": ["चित्र म्हणून शेअर करा", "तस्वीर के रूप में शेयर करें"], "Share these lines as an image": ["या ओळी चित्र म्हणून शेअर करा", "इन पंक्तियों को तस्वीर के रूप में शेयर करें"], "For WhatsApp status, Instagram and anywhere else.": ["WhatsApp स्टेटस, Instagram आणि कुठेही.", "WhatsApp स्टेटस, Instagram और कहीं भी।"], "Preview of the image": ["चित्राचा प्रीव्ह्यू", "तस्वीर का प्रीव्यू"], "Text on the image": ["चित्रावरचा मजकूर", "तस्वीर पर लिखा पाठ"], "Too long to fit, so the end is cut off. Shorten it, or try Story.": ["मजकूर बसत नाही, म्हणून शेवट कापला आहे. थोडा कमी करा, किंवा स्टोरी आकार वापरून पाहा.", "पाठ पूरा नहीं आ रहा, इसलिए आख़िरी हिस्सा कट गया है। थोड़ा छोटा करें, या स्टोरी आकार आज़माएँ।"], "Style": ["शैली", "शैली"], "Shape": ["आकार", "आकार"], "Letters": ["अक्षरं", "अक्षर"], "Alignment": ["मांडणी", "संरेखण"], "Paper": ["कागद", "काग़ज़"], "Night": ["रात्र", "रात"], "Ink": ["शाई", "स्याही"], "Monsoon": ["पावसाळा", "मानसून"], "Dusk": ["संध्याकाळ", "सांझ"], "Portrait": ["उभा", "खड़ा"], "Story": ["स्टोरी", "स्टोरी"], "Book": ["पुस्तकी", "किताबी"], "Plain": ["साधी", "सादा"], "Centre": ["मध्यभागी", "बीच में"], "Left": ["डावीकडे", "बाईं ओर"], "Show my name": ["माझं नाव दाखवा", "मेरा नाम दिखाएँ"], "Share": ["शेअर करा", "शेयर करें"], "Save image": ["चित्र सेव्ह करा", "तस्वीर सेव करें"], "Nothing to put on the image yet. Write a few lines first.": ["चित्रावर टाकायला अजून काही नाही. आधी काही ओळी लिहा.", "तस्वीर पर डालने को अभी कुछ नहीं है। पहले कुछ पंक्तियाँ लिखें।"]});
 Object.assign(NOUNS, {"word": {"mr": ["शब्द", "शब्द"], "hi": ["शब्द", "शब्द"]}, "member": {"mr": ["सदस्य", "सदस्य"], "hi": ["सदस्य", "सदस्य"]}, "writer": {"mr": ["लेखक", "लेखक"], "hi": ["लेखक", "लेखक"]}, "card": {"mr": ["कार्ड", "कार्डं"], "hi": ["कार्ड", "कार्ड"]}, "part": {"mr": ["भाग", "भाग"], "hi": ["हिस्सा", "हिस्से"]}});
 
 /* =====================================================================
@@ -6545,7 +6555,7 @@ async function offerDownload(filename, data) {
     else toast("Downloads aren't available here.", { kind: 'error' });
   }
 }
-const slug = s => str(s, 80).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'inkcircle';
+const slug = s => str(s, 80).replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'inkcircle';
 const isTouch = () => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
 
 // ---------- theme ----------
@@ -6565,6 +6575,159 @@ function textSizeSheet() {
     applyTheme();
   } });
   const s = openSheet({ title: 'Text size', sub: 'For writing and reading on this device.', body: h('div', null, g, sample), actions: [btn('Done', () => s.close(), 'dark')] });
+}
+
+// ---------- share as an image: a few lines on a card, for WhatsApp status and Instagram ----------
+const CARD_STYLES = [
+  ['paper', 'Paper', '#FBF8F1', '#1D2840', '#5F6982', '#C7303C'],
+  ['night', 'Night', '#1D2840', '#EEF1F6', '#A6B1C6', '#EF6670'],
+  ['ink', 'Ink', '#B92B37', '#FFF7F5', '#F8D7D4', '#FFFFFF'],
+  ['monsoon', 'Monsoon', '#0E6F78', '#F2FBFB', '#C3E6E8', '#FFFFFF'],
+  ['dusk', 'Dusk', '#6E46A6', '#FBF8FF', '#DDD0F1', '#FFFFFF'],
+];
+const CARD_SHAPES = { square: [1080, 1080], portrait: [1080, 1350], story: [1080, 1920] };
+// Text of a part or a selection, one line per paragraph, blank lines kept as stanza breaks.
+function cardText(html) {
+  const d = document.createElement('div');
+  d.innerHTML = sanitizeHtml(html).replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|h2|h3|blockquote|li|div)>/gi, '$&\n');
+  d.querySelectorAll('figure, img, hr').forEach(n => n.remove());
+  return d.textContent.replace(/[ \t ]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function cardPrefs() { try { return JSON.parse(localStorage.getItem('ink-card') || '{}') || {}; } catch (e) { return {}; } }
+function cardHost() { const s = location.host; return /\./.test(s) && !/^(localhost|127\.|\[)/.test(s) ? s : ''; }
+async function cardFonts() {
+  if (!document.fonts || !document.fonts.load) return;
+  const want = ['500 40px "Alegreya"', 'italic 700 40px "Alegreya"', '500 40px "Noto Serif Devanagari"', '500 40px "Alegreya Sans"', '500 40px "Mukta"'];
+  try { await Promise.race([Promise.all(want.map(f => document.fonts.load(f, 'Aअ'))), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* draw with what is here */ }
+}
+// The largest size at which the text fits the box; at the smallest size, as many lines as fit and cut: true.
+function cardLayout(ctx, text, family, maxW, maxH, big, small) {
+  const at = fs => {
+    ctx.font = `500 ${fs}px ${family}`;
+    const lh = Math.round(fs * 1.55), gap = Math.round(fs * 0.7), lines = [];
+    let height = 0, wide = false;
+    for (const para of text.split('\n')) {
+      if (!para.trim()) { if (lines.length && !lines[lines.length - 1].gap) { lines.push({ gap: true }); height += gap; } continue; }
+      let line = '';
+      for (const word of para.split(/(\s+)/)) {
+        if (!word) continue;
+        if (!line.trim() || ctx.measureText((line + word).trim()).width <= maxW) line += word;
+        else { lines.push({ t: line.trim() }); height += lh; line = word.trimStart(); }
+        if (ctx.measureText(word.trim()).width > maxW) wide = true;
+      }
+      if (line.trim()) { lines.push({ t: line.trim() }); height += lh; }
+    }
+    while (lines.length && lines[lines.length - 1].gap) { lines.pop(); height -= gap; }
+    return { fs, lh, gap, lines, height, wide };
+  };
+  for (let fs = big; fs > small; fs -= 2) { const L = at(fs); if (!L.wide && L.height <= maxH) return L; }
+  const L = at(small);
+  if (L.height <= maxH) return L;
+  let h2 = 0; const kept = [];
+  for (const ln of L.lines) { const add = ln.gap ? L.gap : L.lh; if (h2 + add > maxH) break; kept.push(ln); h2 += add; }
+  while (kept.length && kept[kept.length - 1].gap) { kept.pop(); h2 -= L.gap; }
+  if (kept.length) kept[kept.length - 1] = { t: kept[kept.length - 1].t.replace(/[\s.,;:!?।]*$/, '') + '…' };
+  return Object.assign(L, { lines: kept, height: h2, cut: true });
+}
+async function drawCard(canvas, o) {
+  await cardFonts();
+  const [W, H] = CARD_SHAPES[o.shape] || CARD_SHAPES.square;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const [, , bg, fg, sub, accent] = CARD_STYLES.find(s => s[0] === o.style) || CARD_STYLES[0];
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const family = o.font === 'sans' ? '"Alegreya Sans", "Mukta", sans-serif' : '"Alegreya", "Noto Serif Devanagari", serif';
+  const story = o.shape === 'story';
+  const padX = 120, top = story ? 360 : 170, bottom = story ? 420 : 200, nameH = o.name ? 100 : 0;
+  const maxW = W - padX * 2, maxH = H - top - bottom - nameH;
+  const L = cardLayout(ctx, o.text || '', family, maxW, maxH, story ? 84 : 76, 30);
+  const center = o.align !== 'left', x = center ? W / 2 : padX;
+  let y = top + Math.max(0, (maxH - L.height) / 2);
+  ctx.textAlign = center ? 'center' : 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = accent;
+  ctx.fillRect(center ? W / 2 - 32 : padX, y - 56, 64, 6);
+  ctx.fillStyle = fg;
+  ctx.font = `500 ${L.fs}px ${family}`;
+  for (const ln of L.lines) {
+    if (ln.gap) { y += L.gap; continue; }
+    ctx.fillText(ln.t, x, y + Math.round(L.fs * 1.12));
+    y += L.lh;
+  }
+  if (o.name) {
+    ctx.fillStyle = sub;
+    ctx.font = `italic 500 ${Math.round(Math.max(30, L.fs * 0.62))}px ${family}`;
+    ctx.fillText('— ' + o.name, x, y + 64);
+  }
+  // the mark and where to find it
+  const host = cardHost(), fy = H - (story ? 300 : 92), r = 18;
+  ctx.font = 'italic 700 36px "Alegreya", serif';
+  const w1 = ctx.measureText('Inkcircle').width;
+  ctx.font = '500 28px "Alegreya Sans", sans-serif';
+  const w2 = host ? ctx.measureText(host).width : 0;
+  let fx = (W - (r * 2 + 14 + w1 + (host ? 22 + w2 : 0))) / 2;
+  ctx.strokeStyle = accent; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(fx + r, fy - 12, r, -82 * Math.PI / 180, 248 * Math.PI / 180); ctx.stroke();
+  fx += r * 2 + 14;
+  ctx.textAlign = 'left'; ctx.fillStyle = fg;
+  ctx.font = 'italic 700 36px "Alegreya", serif'; ctx.fillText('Inkcircle', fx, fy);
+  if (host) { ctx.fillStyle = sub; ctx.font = '500 28px "Alegreya Sans", sans-serif'; ctx.fillText(host, fx + w1 + 22, fy); }
+  return { cut: !!L.cut };
+}
+function cardSheet(text) {
+  text = str(text, 1200).trim();
+  if (!text) { toast('Nothing to put on the image yet. Write a few lines first.'); return; }
+  const pref = cardPrefs();
+  const o = { text, style: pref.style || 'paper', shape: pref.shape || 'square', font: pref.font || 'serif', align: pref.align || 'center', name: pref.name !== false };
+  const myName = str(People.name(meId()), 60);
+  const save = () => { try { localStorage.setItem('ink-card', JSON.stringify({ style: o.style, shape: o.shape, font: o.font, align: o.align, name: o.name })); } catch (e) { /* ignore */ } };
+  const canvas = h('canvas', { class: 'card-canvas', role: 'img', 'aria-label': 'Preview of the image' });
+  const warn = h('p', { class: 'card-warn', text: 'Too long to fit, so the end is cut off. Shorten it, or try Story.' });
+  warn.style.display = 'none';
+  let seq = 0, timer = null;
+  const redraw = (wait = 90) => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const my = ++seq;
+      const r = await drawCard(canvas, Object.assign({}, o, { name: o.name && myName ? myName : '' }));
+      if (my === seq) warn.style.display = r.cut ? '' : 'none';
+    }, wait);
+  };
+  const ta = h('textarea', { class: 'inp card-ta', rows: '5', maxlength: '1200', onInput: () => { o.text = ta.value; redraw(); } });
+  ta.value = o.text;
+  const pick = (key, opts) => chipGroup(opts, o[key], { onChange: v => { o[key] = v; save(); redraw(0); } });
+  const nameBox = h('input', { type: 'checkbox', checked: o.name, onChange: () => { o.name = nameBox.checked; save(); redraw(0); } });
+  const imageFile = async () => {
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const base = slug(o.text.split('\n')[0]).slice(0, 40) || 'inkcircle';
+    return new File([blob], base + '.png', { type: 'image/png' });
+  };
+  let shareFiles = false;
+  try { shareFiles = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'], { type: 'image/png' })], 'x.png', { type: 'image/png' })] })); } catch (e) { /* no sharing */ }
+  const saveImage = async () => { const f = await imageFile(); offerDownload(f.name, f); };
+  const shareImage = async () => {
+    const f = await imageFile();
+    try { await navigator.share({ files: [f], title: 'Inkcircle' }); }
+    catch (e) { if (e && e.name !== 'AbortError') offerDownload(f.name, f); }
+  };
+  openSheet({
+    title: 'Share as an image', sub: 'For WhatsApp status, Instagram and anywhere else.', size: 'lg',
+    body: h('div', { class: 'card-maker' },
+      h('div', { class: 'card-prev' }, canvas),
+      h('div', { class: 'card-ctl' },
+        field('Text on the image', ta),
+        warn,
+        group('Style', pick('style', CARD_STYLES.map(s => [s[0], s[1]]))),
+        group('Shape', pick('shape', [['square', 'Square'], ['portrait', 'Portrait'], ['story', 'Story']])),
+        group('Letters', pick('font', [['serif', 'Book'], ['sans', 'Plain']])),
+        group('Alignment', pick('align', [['center', 'Centre'], ['left', 'Left']])),
+        myName ? h('label', { class: 'check-row' }, nameBox, h('span', { text: 'Show my name' })) : null)),
+    actions: [
+      shareFiles ? btn('Save image', saveImage, 'ghost', 'download') : null,
+      shareFiles ? btn('Share', shareImage, 'primary', 'share') : btn('Save image', saveImage, 'primary', 'download'),
+    ],
+  });
+  redraw(0);
 }
 
 // ---------- profile & settings ----------
@@ -9132,12 +9295,25 @@ const ChapterView = {
       : emptyState('No sketches to insert yet. Draw one and it will be linked to this project.', 'brush', btn('Draw a sketch', () => { s.close(); this.flush(); Views.draw.preset = { project: this.pid }; go('#draw'); }, 'dark', 'brush'));
     const s = openSheet({ title: 'Insert a sketch', body, size: 'lg' });
   },
+  pickedText() {
+    try {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
+      const r = sel.getRangeAt(0);
+      if (!this.page.contains(r.commonAncestorContainer)) return '';
+      const d = document.createElement('div');
+      d.appendChild(r.cloneContents());
+      return cardText(d.innerHTML);
+    } catch (e) { return ''; }
+  },
   moreMenu() {
     const p = S.projects.get(this.pid);
+    const picked = this.pickedText();
     const opt = (ic, t, fn) => h('button', { class: 'row', type: 'button', onClick: () => { s.close(); fn(); } }, icon(ic), h('span', { class: 'grow', text: t }));
     const items = [
       opt('download', 'Export this part as Markdown', () => { const md = '## ' + (str(this.ch && this.ch.title, 140) || 'Untitled') + '\n\n' + htmlToMarkdown(this.page.innerHTML) + '\n'; offerDownload(slug((p && p.title) + ' ' + (this.ch && this.ch.title)) + '.md', md); }),
       p ? opt('book', 'Export the whole project', () => exportProject(p)) : null,
+      p && canEditProject(p) ? opt('image', picked ? 'Share these lines as an image' : 'Share as an image', () => cardSheet(picked || cardText(this.page.innerHTML))) : null,
       opt('copy', 'Copy the text of this part', () => copyText(htmlToText(this.page.innerHTML))),
       opt('expand', this.root.classList.contains('zen') ? 'Leave focus mode' : 'Focus mode', () => this.toggleZen()),
       this.ch && this.ch.plan && this.planHidden() ? opt('list', 'Show the plan', () => this.setPlanHidden(false))
