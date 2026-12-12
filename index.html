@@ -1229,6 +1229,34 @@ html:lang(mr) .pc-q, html:lang(hi) .pc-q { font-style: normal; }
 .pc-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .pc-none { padding: 36px 0 8px; }
 .pc-none h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 0 0 8px; }
+
+/* ---------- Phase 2: वा!, the line that stayed with you, the daily reminder ---------- */
+.dp-like.wah { border: 1.5px solid color-mix(in srgb, var(--red) 45%, transparent); color: var(--red); padding: 4px 12px; gap: 6px; }
+.wah-t { font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1; }
+.dp-like.wah[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.dp-likes.wah { color: var(--red); }
+.dp-mine .dp-like.wah:disabled { opacity: .55; }
+
+.dp-lines { white-space: normal; }
+.dp-lines .dp-ln { display: block; width: calc(100% + 12px); text-align: left; font: inherit; line-height: inherit; color: inherit; background: none; border: 0; padding: 1px 6px; margin: 0 -6px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp-lines .dp-ln[aria-pressed] { cursor: pointer; }
+.dp-lines .dp-ln:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* the hover tint only with a mouse (a tap would leave it stuck on a phone), and never over a mark */
+@media (hover: hover) and (pointer: fine) { .dp-lines .dp-ln[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--hi) 38%, transparent); } }
+.dp-lines.prose .dp-ln { display: inline; width: auto; margin: 0; padding: 0; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.dp-lines .dp-gap { display: block; height: .7em; }
+/* a highlighter stroke under the line */
+.dp-lines .dp-ln.on > span, .dp-lines .dp-ln.top > span:first-child { background: linear-gradient(transparent 50%, color-mix(in srgb, var(--hi) 92%, transparent) 50%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.dp-ln-n { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; font-family: var(--ui); font-size: 13px; font-weight: 700; color: var(--c5); vertical-align: 2px; white-space: nowrap; }
+.dp-ln-n .ico { width: 14px; height: 14px; }
+.dp-hint2 { display: flex; align-items: center; gap: 6px; margin: -4px 0 12px; }
+.dp-hint2 .ico { width: 15px; height: 15px; color: var(--c5); flex: none; }
+.dp-mine .dp-hint2 { margin: 10px 0 0; }
+
+.dp-rem { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--card-2); }
+.dp-rem > .ico { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
+.dp-rem.on > .ico { color: var(--ok); }
+.dp-rem-sel { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -1328,6 +1356,7 @@ const ICONS = {
   people: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.6.6 2.7 2.3 3 4.9"/>',
   user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/>',
   flame: '<path d="M12 21.2c-3.8 0-6.6-2.7-6.6-6.3 0-2.4 1.1-4.2 2.6-5.8.3 1.5 1 2.5 2.1 3-.5-3.6 1.3-6.8 4.4-9 .1 3.1 1.5 5 3 6.8 1.2 1.5 2.1 3.1 2.1 5.2 0 3.6-3 6.1-7.6 6.1z"/><path d="M12.2 21.2c-1.7 0-2.9-1.2-2.9-2.8 0-1.8 1.4-3 3-4.8.4 1.5 2.7 2.6 2.7 4.8 0 1.6-1.2 2.8-2.8 2.8z"/>',
+  mark: '<path d="M4 20h6"/><path d="M14.5 4.5l5 5L11 18H6v-5z"/><path d="M12 7l5 5"/>',
   heart: '<path d="M12 19.5s-7.5-4.3-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.3-7.5 9.6-7.5 9.6z"/>',
   share: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.8 6.7M8.2 13.2l7.6 4.1"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
@@ -6023,6 +6052,7 @@ Object.assign(TR, {
 Object.assign(TR, {"Share as an image": ["चित्र म्हणून शेअर करा", "तस्वीर के रूप में शेयर करें"], "Share these lines as an image": ["या ओळी चित्र म्हणून शेअर करा", "इन पंक्तियों को तस्वीर के रूप में शेयर करें"], "For WhatsApp status, Instagram and anywhere else.": ["WhatsApp स्टेटस, Instagram आणि कुठेही.", "WhatsApp स्टेटस, Instagram और कहीं भी।"], "Preview of the image": ["चित्राचा प्रीव्ह्यू", "तस्वीर का प्रीव्यू"], "Text on the image": ["चित्रावरचा मजकूर", "तस्वीर पर लिखा पाठ"], "Too long to fit, so the end is cut off. Shorten it, or try Story.": ["मजकूर बसत नाही, म्हणून शेवट कापला आहे. थोडा कमी करा, किंवा स्टोरी आकार वापरून पाहा.", "पाठ पूरा नहीं आ रहा, इसलिए आख़िरी हिस्सा कट गया है। थोड़ा छोटा करें, या स्टोरी आकार आज़माएँ।"], "Style": ["शैली", "शैली"], "Shape": ["आकार", "आकार"], "Letters": ["अक्षरं", "अक्षर"], "Alignment": ["मांडणी", "संरेखण"], "Paper": ["कागद", "काग़ज़"], "Night": ["रात्र", "रात"], "Ink": ["शाई", "स्याही"], "Monsoon": ["पावसाळा", "मानसून"], "Dusk": ["संध्याकाळ", "सांझ"], "Portrait": ["उभा", "खड़ा"], "Story": ["स्टोरी", "स्टोरी"], "Book": ["पुस्तकी", "किताबी"], "Plain": ["साधी", "सादा"], "Centre": ["मध्यभागी", "बीच में"], "Left": ["डावीकडे", "बाईं ओर"], "Show my name": ["माझं नाव दाखवा", "मेरा नाम दिखाएँ"], "Share": ["शेअर करा", "शेयर करें"], "Save image": ["चित्र सेव्ह करा", "तस्वीर सेव करें"], "Nothing to put on the image yet. Write a few lines first.": ["चित्रावर टाकायला अजून काही नाही. आधी काही ओळी लिहा.", "तस्वीर पर डालने को अभी कुछ नहीं है। पहले कुछ पंक्तियाँ लिखें।"]});
 Object.assign(TR, {"Today's prompt on Inkcircle: {0}": ["Inkcircle वरचा आजचा विषय: {0}", "Inkcircle पर आज का विषय: {0}"], "Write yours, then read what others wrote.": ["तुमचं लिहा, मग इतरांनी काय लिहिलं ते वाचा.", "अपना लिखें, फिर पढ़ें कि दूसरों ने क्या लिखा।"], "Link copied. Send it to a writer friend.": ["लिंक कॉपी झाली. लेखक मित्राला पाठवा.", "लिंक कॉपी हो गया। किसी लेखक दोस्त को भेजें।"], "Daily prompt": ["रोजचा विषय", "रोज़ का विषय"], "{0}-day streak": ["सलग {0} दिवस", "लगातार {0} दिन"], "Today's prompt": ["आजचा विषय", "आज का विषय"], "You wrote today": ["आज तुम्ही लिहिलंत", "आज आपने लिखा"], "Likes": ["पसंती", "पसंद"], "Read what others wrote": ["इतरांनी काय लिहिलं ते वाचा", "पढ़ें दूसरों ने क्या लिखा"], "Write yours": ["तुमचं लिहा", "अपना लिखें"], "Keep your {0}-day streak going.": ["सलग {0} दिवसांची लय सोडू नका.", "लगातार {0} दिनों की लय बनाए रखें।"], "Ten minutes is enough.": ["दहा मिनिटं पुरेत.", "दस मिनट काफ़ी हैं।"], "A new prompt every day at midnight, India time.": ["रोज मध्यरात्री (भारतीय वेळेनुसार) नवा विषय.", "हर रोज़ आधी रात (भारतीय समय) को नया विषय।"], "A poem, a scene, a memory. A few lines are enough.": ["कविता, प्रसंग, आठवण. चार ओळीसुद्धा पुरेत.", "कविता, दृश्य, कोई याद। चार पंक्तियाँ भी काफ़ी हैं।"], "Your piece": ["तुमचं लेखन", "आपकी रचना"], "Post": ["पोस्ट करा", "पोस्ट करें"], "Write first. Everyone else's pieces open once yours is posted.": ["आधी लिहा. तुमचं पोस्ट झालं की इतरांचं लेखन उघडतं.", "पहले लिखें। आपकी रचना पोस्ट होते ही बाक़ी सबकी रचनाएँ खुल जाती हैं।"], "edited": ["बदललेलं", "संपादित"], "Who liked it": ["कोणाकोणाला आवडलं", "किस-किस को पसंद आया"], "Invite a friend": ["मित्राला बोलवा", "दोस्त को बुलाएँ"], "Edit": ["बदला", "बदलें"], "Write a few words first.": ["आधी थोडं तरी लिहा.", "पहले कुछ तो लिखें।"], "Posted. That's a {0}-day streak.": ["पोस्ट झालं. सलग {0} दिवस!", "पोस्ट हो गया। लगातार {0} दिन!"], "Posted. Now read what others wrote.": ["पोस्ट झालं. आता इतरांनी काय लिहिलं ते वाचा.", "पोस्ट हो गया। अब पढ़ें कि दूसरों ने क्या लिखा।"], "Delete your piece?": ["तुमचं लेखन हटवायचं?", "अपनी रचना हटाएँ?"], "It's removed from the day's writing for everyone.": ["त्या दिवसाच्या लेखनातून ते सगळ्यांसाठी हटवलं जाईल.", "उस दिन के लेखन से यह सबके लिए हट जाएगी।"], "Today's writing": ["आजचं लेखन", "आज का लेखन"], "Writing from this day": ["या दिवसाचं लेखन", "इस दिन का लेखन"], "Newest": ["नवीन आधी", "नए पहले"], "Most liked": ["सर्वाधिक पसंतीचं", "सबसे ज़्यादा पसंद"], "Today's writing isn't open yet. Try again in a little while.": ["आजचं लेखन अजून उघडलेलं नाही. थोड्या वेळाने पुन्हा पाहा.", "आज का लेखन अभी खुला नहीं है। थोड़ी देर बाद फिर देखें।"], "Nobody else has written yet today. Invite a writer friend to answer the same prompt.": ["आज अजून इतर कोणी लिहिलेलं नाही. याच विषयावर लिहायला एखाद्या लेखक मित्राला बोलवा.", "आज अभी तक किसी और ने नहीं लिखा। इसी विषय पर लिखने के लिए किसी लेखक दोस्त को बुलाएँ।"], "Nobody else wrote on this day.": ["या दिवशी इतर कोणी लिहिलं नाही.", "इस दिन किसी और ने नहीं लिखा।"], "Be the first to write today.": ["आज सगळ्यात आधी तुम्ही लिहा.", "आज सबसे पहले आप लिखें।"], "One writer has written today.": ["आज एका लेखकाने लिहिलं आहे.", "आज एक लेखक ने लिखा है।"], "{0} writers have written today.": ["आज {0} लेखकांनी लिहिलं आहे.", "आज {0} लेखकों ने लिखा है।"], "Post yours to read theirs.": ["तुमचं पोस्ट करा, मग त्यांचं वाचा.", "अपनी रचना पोस्ट करें, फिर उनकी पढ़ें।"], "Writers who come later will read yours.": ["नंतर येणारे लेखक तुमचं वाचतील.", "बाद में आने वाले लेखक आपकी रचना पढ़ेंगे।"], "Like": ["आवडलं", "पसंद"], "This piece": ["हे लेखन", "यह रचना"], "Report this piece": ["या लेखनाची तक्रार करा", "इस रचना की शिकायत करें"], "Other days": ["इतर दिवस", "दूसरे दिन"], "Yesterday's writing": ["कालचं लेखन", "कल का लेखन"], "Previous day": ["आदला दिवस", "पिछला दिन"], "Back to today": ["आजच्या विषयावर परत", "आज के विषय पर लौटें"], "Next day": ["पुढचा दिवस", "अगला दिन"], "Show the prompt": ["विषय दाखवा", "विषय दिखाएँ"], "This piece is sent with your report. The writer is not told who reported it.": ["हे लेखन तुमच्या तक्रारीसोबत पाठवलं जातं. तक्रार कोणी केली हे लेखकाला सांगितलं जात नाही.", "यह रचना आपकी शिकायत के साथ भेजी जाती है। लेखक को नहीं बताया जाता कि शिकायत किसने की।"], "Not written yet today": ["आज अजून लिहिलं नाही", "आज अभी लिखा नहीं"], "One prompt a day. Write yours in ten minutes.": ["रोज एक विषय. दहा मिनिटांत तुमचं लिहा.", "रोज़ एक विषय। दस मिनट में अपना लिखें।"], "Every writer on Inkcircle gets the same prompt. Post a poem, a scene or a memory, and the day's writing opens: read what everyone else made of it.": ["Inkcircle वरच्या प्रत्येक लेखकाला रोज एकच विषय मिळतो. कविता, प्रसंग किंवा आठवण पोस्ट करा, की त्या दिवसाचं लेखन उघडतं: इतरांनी त्या विषयावर काय लिहिलं ते वाचा.", "Inkcircle पर हर लेखक को रोज़ एक ही विषय मिलता है। कविता, दृश्य या कोई याद पोस्ट करें, और उस दिन का लेखन खुल जाता है: पढ़ें कि बाक़ी सबने उस विषय पर क्या लिखा।"], "Pieces you post for the daily prompt can be read by every signed-in writer. You can edit or delete yours at any time.": ["रोजच्या विषयावर तुम्ही पोस्ट केलेलं लेखन साइन इन केलेला प्रत्येक लेखक वाचू शकतो. तुमचं लेखन तुम्ही कधीही बदलू किंवा हटवू शकता.", "रोज़ के विषय पर आपकी पोस्ट की गई रचनाएँ साइन इन किया हुआ हर लेखक पढ़ सकता है। आप अपनी रचना कभी भी बदल या हटा सकते हैं।"]});
 Object.assign(TR, {"100 poems for the 100th Sammelan": ["शंभराव्या संमेलनासाठी शंभर कविता", "सौवें सम्मेलन के लिए सौ कविताएँ"], "Starts 15 December. Every piece posted until 27 January counts toward 100.": ["15 डिसेंबरपासून सुरू. 27 जानेवारीपर्यंत पोस्ट केलेलं प्रत्येक लेखन शंभरात मोजलं जाईल.", "15 दिसंबर से शुरू। 27 जनवरी तक पोस्ट की गई हर रचना सौ में गिनी जाएगी।"], "Every piece posted here until 27 January counts, for the Marathi Sahitya Sammelan in Pune.": ["पुण्यातल्या मराठी साहित्य संमेलनासाठी: 27 जानेवारीपर्यंत इथे पोस्ट केलेलं प्रत्येक लेखन मोजलं जातं.", "पुणे के मराठी साहित्य सम्मेलन के लिए: 27 जनवरी तक यहाँ पोस्ट की गई हर रचना गिनी जाती है।"], "Thank you. See you at the Sammelan in Pune, 27–30 January.": ["धन्यवाद. 27–30 जानेवारीला पुण्यात संमेलनात भेटू.", "धन्यवाद। 27–30 जनवरी को पुणे में सम्मेलन में मिलते हैं।"], "You missed yesterday. Write today and your weekly freeze keeps the streak.": ["काल लिहायचं राहिलं. आज लिहा, आठवड्यातली एक सूट तुमची सलग लय टिकवेल.", "कल लिखना छूट गया। आज लिखें, हफ़्ते की एक छूट आपकी लय बनाए रखेगी।"], "Write today and your weekly freeze keeps your streak.": ["आज लिहा, आठवड्यातली एक सूट तुमची लय टिकवेल.", "आज लिखें, हफ़्ते की एक छूट आपकी लय बनाए रखेगी।"], "Your weekly freeze covered yesterday. That's a {0}-day streak.": ["आठवड्यातल्या सुटीने कालचा दिवस सांभाळला. सलग {0} दिवस!", "हफ़्ते की छूट ने कल का दिन संभाल लिया। लगातार {0} दिन!"], "Anyone with the link can read this piece": ["लिंक असलेलं कोणीही हे लेखन वाचू शकेल", "लिंक वाला कोई भी यह रचना पढ़ सकता है"], "Your name shows with it. Turn this off any time.": ["त्यासोबत तुमचं नाव दिसेल. हे कधीही बंद करता येईल.", "इसके साथ आपका नाम दिखेगा। इसे कभी भी बंद कर सकते हैं।"], "Share link": ["लिंक शेअर करा", "लिंक शेयर करें"], "Anyone with the link can now read this piece.": ["आता लिंक असलेलं कोणीही हे लेखन वाचू शकेल.", "अब लिंक वाला कोई भी यह रचना पढ़ सकता है।"], "My piece on the Inkcircle prompt {0}": ["Inkcircle वरच्या {0} या विषयावरचं माझं लेखन", "Inkcircle के विषय {0} पर मेरी रचना"], "Write yours here. A few lines are enough.": ["तुमचं इथे लिहा. चार ओळीसुद्धा पुरेत.", "अपना यहाँ लिखें। चार पंक्तियाँ भी काफ़ी हैं।"], "You'll sign in once, and your piece posts right after.": ["एकदा साइन इन करा, लगेच तुमचं लेखन पोस्ट होईल.", "एक बार साइन इन करें, फिर आपकी रचना तुरंत पोस्ट हो जाएगी।"], "You had already posted today.": ["तुम्ही आज आधीच पोस्ट केलं आहे.", "आप आज पहले ही पोस्ट कर चुके हैं।"], "This piece isn't shared publicly.": ["हे लेखन सगळ्यांसाठी खुलं नाही.", "यह रचना सबके लिए खुली नहीं है।"], "Its writer may have made it private or deleted it.": ["लेखकाने ते खासगी केलं असेल किंवा हटवलं असेल.", "शायद लेखक ने इसे निजी कर दिया है या हटा दिया है।"], "Open on the daily page": ["रोजच्या विषयाच्या पानावर उघडा", "रोज़ के विषय वाले पेज पर खोलें"], "If you open a piece to anyone with the link, that piece and your name can be read without signing in.": ["एखादं लेखन लिंक असलेल्या सगळ्यांसाठी खुलं केलं, तर ते लेखन आणि तुमचं नाव साइन इन न करताही वाचता येतं.", "अगर आप कोई रचना लिंक वाले सभी लोगों के लिए खोलते हैं, तो वह रचना और आपका नाम बिना साइन इन किए भी पढ़ा जा सकता है।"]});
+Object.assign(TR, {"Wah!": ["वा!", "वाह!"], "Tap the line that stayed with you.": ["मनात राहिलेल्या ओळीवर टॅप करा.", "जो पंक्ति मन में रह गई, उस पर टैप करें।"], "This line stayed with me": ["ही ओळ मनात राहिली", "यह पंक्ति मन में रह गई"], "One reader marked this line": ["एका वाचकाने ही ओळ निवडली", "एक पाठक ने यह पंक्ति चुनी"], "{0} readers marked this line": ["{0} वाचकांनी ही ओळ निवडली", "{0} पाठकों ने यह पंक्ति चुनी"], "Highlighted: the line readers marked most.": ["हायलाइट केलेली ओळ वाचकांनी सर्वाधिक निवडली आहे.", "हाइलाइट की गई पंक्ति पाठकों ने सबसे ज़्यादा चुनी है।"], "Every day at {0}": ["रोज {0}", "हर रोज़ {0}"], "Reminders need notifications that work when Inkcircle is closed, and this browser couldn't set them up.": ["आठवणीसाठी Inkcircle बंद असतानाही येणारी नोटिफिकेशन्स लागतात, आणि या ब्राउझरमध्ये ती सुरू होऊ शकली नाहीत.", "रिमाइंडर के लिए ऐसी सूचनाएँ चाहिए जो Inkcircle बंद होने पर भी आएँ, और इस ब्राउज़र में वे चालू नहीं हो सकीं।"], "The reminder couldn't be saved. Try again in a moment.": ["आठवण सेव्ह झाली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.", "रिमाइंडर सेव नहीं हो सका। थोड़ी देर में फिर कोशिश करें।"], "Done. You'll get the day's prompt at {0} on days you haven't written.": ["झालं. ज्या दिवशी तुम्ही लिहिलं नसेल, त्या दिवशी {0} ला त्या दिवसाचा विषय येईल.", "हो गया। जिस दिन आपने नहीं लिखा होगा, उस दिन {0} पर उस दिन का विषय आएगा।"], "Daily reminder turned off.": ["रोजची आठवण बंद केली.", "रोज़ का रिमाइंडर बंद कर दिया।"], "Add Inkcircle to your Home Screen to get a daily reminder.": ["रोजची आठवण मिळवण्यासाठी Inkcircle होम स्क्रीनवर जोडा.", "रोज़ का रिमाइंडर पाने के लिए Inkcircle को होम स्क्रीन पर जोड़ें।"], "How to add it": ["कसं जोडायचं", "कैसे जोड़ें"], "Notifications are blocked for this site, so reminders can't reach you.": ["या साइटसाठी नोटिफिकेशन्स बंद आहेत, त्यामुळे आठवण पोहोचू शकत नाही.", "इस साइट के लिए सूचनाएँ बंद हैं, इसलिए रिमाइंडर नहीं पहुँच सकता।"], "Reminder time": ["आठवणीची वेळ", "रिमाइंडर का समय"], "Daily reminder at": ["रोजची आठवण", "रोज़ का रिमाइंडर"], "Remind me to write every day at": ["रोज लिहायची आठवण करून द्या:", "रोज़ लिखने की याद दिलाएँ:"], "Turn off": ["बंद करा", "बंद करें"], "Daily prompt reminder": ["रोजच्या विषयाची आठवण", "रोज़ के विषय का रिमाइंडर"], "One notification a day with the day's prompt. Days you've already written are skipped.": ["रोज एक नोटिफिकेशन, त्या दिवशीच्या विषयासह. ज्या दिवशी तुम्ही आधीच लिहिलं असेल, तो दिवस वगळला जातो.", "हर रोज़ एक सूचना, उस दिन के विषय के साथ। जिस दिन आप पहले ही लिख चुके हैं, वह दिन छोड़ दिया जाता है।"], "Time": ["वेळ", "समय"], "If you turn on the daily reminder, the same service keeps your reminder time and time zone, and sends at most one reminder a day.": ["रोजची आठवण सुरू केली, तर तीच सेवा तुमची आठवणीची वेळ आणि टाइम झोन ठेवते, आणि दिवसातून जास्तीत जास्त एकच आठवण पाठवते.", "अगर आप रोज़ का रिमाइंडर चालू करते हैं, तो वही सेवा आपके रिमाइंडर का समय और टाइम ज़ोन रखती है, और दिन में ज़्यादा से ज़्यादा एक रिमाइंडर भेजती है।"]});
 Object.assign(NOUNS, {"word": {"mr": ["शब्द", "शब्द"], "hi": ["शब्द", "शब्द"]}, "member": {"mr": ["सदस्य", "सदस्य"], "hi": ["सदस्य", "सदस्य"]}, "writer": {"mr": ["लेखक", "लेखक"], "hi": ["लेखक", "लेखक"]}, "card": {"mr": ["कार्ड", "कार्डं"], "hi": ["कार्ड", "कार्ड"]}, "part": {"mr": ["भाग", "भाग"], "hi": ["हिस्सा", "हिस्से"]}});
 
 /* =====================================================================
@@ -6990,6 +7020,7 @@ function openSettings() {
     h('div', { class: 'pick-list', style: { marginTop: '6px' } },
       opt('user', 'Your profile', 'Pen name, bio and what you write', () => openProfile(meId())),
       opt('bell', 'Notifications', NOTIFY_LABEL[notifyState()], () => (notifyState() === 'on' ? disableNotify() : notifyState() === 'open' && pushReady() ? enableNotify() : notifyOn() ? disableNotify() : enableNotify())),
+      remindReady() && notifyState() !== 'unsupported' ? opt('spark', 'Daily prompt reminder', remindLabel(), () => remindSheet()) : null,
       cmailReady() && cmailPref() !== 'na' ? opt('mail', 'Circle emails', CMAIL_LABEL[(CMAIL.status && CMAIL.status.mode) || cmailPref()] || 'Off', () => cmailSheet()) : null,
       installReady() ? opt('download', 'Install Inkcircle', 'Put it on your home screen like an app', () => installApp()) : null,
       blockedList().length ? opt('lock', 'Blocked writers', plural(blockedList().length, 'writer'), () => blockedSheet()) : null,
@@ -7705,6 +7736,7 @@ Views.privacy = {
           'Sign-in and storage are provided by Google Firebase. Your work is stored on Google Cloud servers. The person who runs Inkcircle can access the database to keep the service working and to act on reports.'),
         sec('Notifications and emails',
           'If you turn on notifications or circle emails, a small Inkcircle service on Cloudflare keeps what it needs to send them: the address of your device for notifications, and for emails your email address, your language and how often you want them.',
+          'If you turn on the daily reminder, the same service keeps your reminder time and time zone, and sends at most one reminder a day.',
           'Circle emails go only to members of the circle. They can include other members\' names, short parts of their messages and notes, and the titles of work they shared. Emails are sent through Resend, an email delivery service.',
           'You can turn emails off in Settings or with the link at the end of any email. That deletes your email address from the service.'),
         sec('Be a good circle member',
@@ -8445,9 +8477,25 @@ function dailyDone() {
   return m ? true : m === null ? false : dailyState().last === day;
 }
 const likesOf = e => Object.keys((e && e.h) || {}).filter(k => e.h[k]);
+const quoted = q => (/[“"]/.test(q) ? q : '“' + q + '”');
+// In Marathi and Hindi the heart is a वा! (वाह!), the word a kavi sammelan audience calls out.
+const wahLabel = () => (LANG === 'en' ? icon('heart') : h('span', { class: 'wah-t', text: 'Wah!' }));
+const wahCls = () => (LANG === 'en' ? '' : ' wah');
+// A piece as the lines a reader can mark: its own lines, or its sentences when it is one paragraph of prose.
+function pieceLines(text) {
+  const t = String(text || ''), lines = t.split('\n');
+  if (lines.filter(l => l.trim()).length > 1 || t.length < 90) return { lines, prose: false };
+  const parts = (t.match(/[^.!?।]+(?:[.!?।]+["”’)]*|$)\s*/g) || []).map(x => x.trim()).filter(Boolean);
+  return parts.length > 1 ? { lines: parts, prose: true } : { lines, prose: false };
+}
+function lineMarks(e) {
+  const f = (e && e.f) || {}, counts = {};
+  for (const k of Object.keys(f)) { const i = Number(f[k]); if (Number.isInteger(i) && i >= 0) counts[i] = (counts[i] || 0) + 1; }
+  return counts;
+}
 function dailyLink() { return location.origin + location.pathname + '#daily'; }
 async function inviteToDaily(day) {
-  const text = fmt('Today\'s prompt on Inkcircle: {0}', '“' + Daily.prompt(day).main + '”') + '\n' + T('Write yours, then read what others wrote.');
+  const text = fmt('Today\'s prompt on Inkcircle: {0}', quoted(Daily.prompt(day).main)) + '\n' + T('Write yours, then read what others wrote.');
   const url = dailyLink();
   if (navigator.share) {
     try { await navigator.share({ title: 'Inkcircle', text, url }); return; }
@@ -8475,7 +8523,7 @@ function dailyDeskCard() {
     h('div', { class: 'dp-card-foot' },
       done
         ? [h('span', { class: 'dp-done' }, icon('check'), h('span', { text: 'You wrote today' })),
-          mine && likesOf(mine).length ? h('span', { class: 'dp-likes', title: 'Likes' }, icon('heart'), h('span', { class: 'num', text: num(likesOf(mine).length) })) : null,
+          mine && likesOf(mine).length ? h('span', { class: 'dp-likes' + wahCls(), title: 'Likes' }, wahLabel(), h('span', { class: 'num', text: num(likesOf(mine).length) })) : null,
           h('span', { class: 'grow' }),
           btn('Read what others wrote', () => go('#daily'), 'small dark')]
         : [btn('Write yours', () => go('#daily'), 'primary', 'write'),
@@ -8519,7 +8567,7 @@ Views.daily = {
     this.post(draft);
   },
   unmount() { this.unsubs.forEach(u => u()); this.unsubs = []; },
-  update(k) { if (k.has('people') || k.has('daily') || k.has('state')) this.render(); },
+  update(k) { if (k.has('people') || k.has('daily') || k.has('state') || k.has('notify')) this.render(); },
   tick() {
     // at midnight, move to the new prompt, unless someone is mid-sentence or has just posted
     if (!this.today || istDay() === this.day) return;
@@ -8548,7 +8596,7 @@ Views.daily = {
   },
   renderWrite(force) {
     const mine = this.mine();
-    const key = mine ? JSON.stringify([this.editing, mine.text, mine.ed || 0, likesOf(mine).length, mine.at, !!mine.pub, People.name(meId())]) : (this.today ? 'compose' : 'closed');
+    const key = mine ? JSON.stringify([this.editing, mine.text, mine.ed || 0, likesOf(mine).length, mine.at, !!mine.pub, People.name(meId()), JSON.stringify(mine.f || {}), JSON.stringify(remindState()), remindReady() ? notifyState() : '', LANG]) : (this.today ? 'compose' : 'closed');
     if (!force && key === this.writeKey) return;
     this.writeKey = key;
     if (mine && !this.editing) fill(this.writeEl, this.mineCard(mine));
@@ -8589,8 +8637,8 @@ Views.daily = {
         h('span', { class: 'small faint', text: ago(e.at) }),
         e.ed ? h('span', { class: 'small faint', text: 'edited' }) : null,
         h('span', { class: 'grow' }),
-        h('button', { class: 'dp-like', type: 'button', 'aria-label': 'Who liked it', disabled: !likes.length, onClick: () => this.likesSheet(likes) }, icon('heart'), h('span', { class: 'num', text: num(likes.length) }))),
-      h('div', { class: 'dp-text', raw: e.text }),
+        h('button', { class: 'dp-like' + wahCls(), type: 'button', 'aria-label': 'Who liked it', disabled: !likes.length, onClick: () => this.likesSheet(likes) }, wahLabel(), h('span', { class: 'num', text: num(likes.length) }))),
+      this.writerText(e),
       h('div', { class: 'dp-mine-acts' },
         btn('Share as an image', () => shareDailyCard(this.day, e.text), 'primary small', 'image'),
         this.today ? btn('Invite a friend', () => inviteToDaily(this.day), 'small', 'people') : null,
@@ -8599,7 +8647,8 @@ Views.daily = {
         ibtn('trash', 'Delete', () => this.remove())),
       h('div', { class: 'dp-pub' },
         h('label', { class: 'check-row' }, pubBox, h('span', null, h('span', { text: 'Anyone with the link can read this piece' }), h('span', { class: 'hint', text: 'Your name shows with it. Turn this off any time.' }))),
-        e.pub ? btn('Share link', () => sharePiece(this.day, Object.assign({ by: meId() }, e)), 'small', 'link') : null));
+        e.pub ? btn('Share link', () => sharePiece(this.day, Object.assign({ by: meId() }, e)), 'small', 'link') : null),
+      this.today ? remindRow() : null);
   },
   async setPub(on) {
     const ok = await dupdate(`daily/${this.day}/entries/${meId()}`, on ? { pub: true, pn: publicName() } : { pub: false });
@@ -8630,6 +8679,7 @@ Views.daily = {
       addWords(countWords(text));
       bumpCounter('daily');
       Sammelan.add(this.day);
+      remindDone(this.day, next.streak);
       try { localStorage.removeItem('ink-daily-draft'); } catch (e) { /* ignore */ }
       Daily.setMine(this.day, Object.assign({ id: meId() }, entry));
       this.postedAt = Date.now();
@@ -8654,7 +8704,7 @@ Views.daily = {
     const me = meId();
     const list = (this.entries || []).filter(e => e.id !== me && e.by === e.id && !isBlocked(e.by) && typeof e.text === 'string' && e.text.trim());
     const open = !this.today || !!this.mine();
-    const key = JSON.stringify([this.err, !!this.entries, open, this.sort, list.map(e => [e.id, e.text.length, e.ed || 0, likesOf(e).length, !!(e.h || {})[me], People.name(e.by)])]);
+    const key = JSON.stringify([this.err, !!this.entries, open, this.sort, list.map(e => [e.id, e.text.length, e.ed || 0, likesOf(e).length, !!(e.h || {})[me], (e.f || {})[me] ?? -1, People.name(e.by)])]);
     if (!force && key === this.wallKey) return;
     this.wallKey = key;
     const head = h('div', { class: 'sec-h' },
@@ -8672,7 +8722,8 @@ Views.daily = {
       const sorted = list.slice().sort(this.sort === 'liked' ? (a, b) => likesOf(b).length - likesOf(a).length || (b.at || 0) - (a.at || 0) : (a, b) => (b.at || 0) - (a.at || 0));
       body = h('div', { class: 'dp-list' }, sorted.map(e => this.entryCard(e)));
     }
-    fill(this.wallEl, head, body);
+    const hint = open && list.length ? h('p', { class: 'dp-hint2 small muted' }, icon('mark'), h('span', { text: 'Tap the line that stayed with you.' })) : null;
+    fill(this.wallEl, head, hint, body);
   },
   gate(list) {
     const ids = list.map(e => e.by);
@@ -8692,9 +8743,46 @@ Views.daily = {
         h('span', { class: 'small faint', text: ago(e.at) }),
         h('span', { class: 'grow' }),
         ibtn('more', 'More', () => this.entryMenu(e))),
-      h('div', { class: 'dp-text', raw: e.text }),
+      this.readerText(e),
       h('footer', { class: 'dp-entry-f' },
-        h('button', { class: 'dp-like', type: 'button', 'aria-pressed': String(liked), 'aria-label': 'Like', onClick: () => this.like(e, !liked) }, icon('heart'), h('span', { class: 'num', text: likes.length ? num(likes.length) : '' }))));
+        h('button', { class: 'dp-like' + wahCls(), type: 'button', 'aria-pressed': String(liked), 'aria-label': 'Like', onClick: () => this.like(e, !liked) }, wahLabel(), h('span', { class: 'num', text: likes.length ? num(likes.length) : '' }))));
+  },
+  // Readers tap the line that stayed with them; one line per reader per piece, tap again to take it back.
+  readerText(e) {
+    const me = meId(), { lines, prose } = pieceLines(e.text), f = e.f || {};
+    const mine = Object.prototype.hasOwnProperty.call(f, me) ? Number(f[me]) : -1;
+    return h('div', { class: 'dp-text dp-lines' + (prose ? ' prose' : '') }, lines.map((ln, i) => {
+      if (!ln.trim()) return h('span', { class: 'dp-gap', 'aria-hidden': 'true' });
+      const on = mine === i, toggle = () => this.markLine(e, on ? null : i);
+      // a line of a poem is a button; a sentence of prose stays inline text, so the paragraph still reads as one
+      const kind = prose
+        ? { role: 'button', tabindex: '0', onKeydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } } }
+        : { type: 'button' };
+      return h(prose ? 'span' : 'button', Object.assign({ class: 'dp-ln' + (on ? ' on' : ''), 'aria-pressed': String(on), title: 'This line stayed with me', onClick: toggle }, kind), h('span', { raw: prose ? ln + ' ' : ln }));
+    }));
+  },
+  // The writer sees how many readers marked each line, and the most marked one highlighted.
+  writerText(e) {
+    const { lines, prose } = pieceLines(e.text), counts = lineMarks(e);
+    let top = -1, max = 0;
+    for (const k of Object.keys(counts)) if (counts[k] > max) { max = counts[k]; top = Number(k); }
+    return h('div', null,
+      h('div', { class: 'dp-text dp-lines' + (prose ? ' prose' : '') }, lines.map((ln, i) => {
+        if (!ln.trim()) return h('span', { class: 'dp-gap', 'aria-hidden': 'true' });
+        const n = counts[i] || 0;
+        return h('span', { class: 'dp-ln ro' + (i === top ? ' top' : '') }, h('span', { raw: prose && !counts[i] ? ln + ' ' : ln }),
+          n ? h('span', { class: 'dp-ln-n', title: n === 1 ? 'One reader marked this line' : fmt('{0} readers marked this line', n) }, icon('mark'), h('span', { class: 'num', text: num(n) })) : null,
+          n && prose ? ' ' : null);
+      })),
+      top >= 0 ? h('p', { class: 'dp-hint2 small muted' }, icon('mark'), h('span', { text: 'Highlighted: the line readers marked most.' })) : null);
+  },
+  async markLine(e, idx) {
+    const me = meId();
+    if (!me || e.by === me) return;
+    e.f = Object.assign({}, e.f || {});
+    if (idx == null) delete e.f[me]; else e.f[me] = idx;
+    this.renderWall();
+    await dupdate(`daily/${this.day}/entries/${e.id}`, { ['f.' + me]: idx == null ? DEL : idx }, true);
   },
   async like(e, on) {
     const me = meId();
@@ -8796,7 +8884,7 @@ function publicName() {
 function pieceLink(day, uid) { return location.origin + location.pathname + '#piece-' + day + '-' + uid; }
 async function sharePiece(day, e) {
   const url = pieceLink(day, e.by || e.id);
-  const text = fmt('My piece on the Inkcircle prompt {0}', '“' + Daily.prompt(day).main + '”');
+  const text = fmt('My piece on the Inkcircle prompt {0}', quoted(Daily.prompt(day).main));
   if (navigator.share) {
     try { await navigator.share({ title: 'Inkcircle', text, url }); return; }
     catch (x) { if (x && x.name === 'AbortError') return; }
@@ -8920,6 +9008,63 @@ Views.piece = {
       h('footer', { class: 'land-foot' }, markSvg(false), h('p', null, h('a', { href: '#privacy', text: 'Privacy and terms' })))));
   },
 };
+
+// ---------- the daily reminder: one notification a day with the prompt, sent by the Inkcircle Worker ----------
+// The Worker keeps the time and time zone, and skips a day once the writer has posted (remindDone).
+const REMIND_HOURS = [6, 7, 8, 9, 12, 13, 17, 18, 19, 20, 21, 22];
+const remindReady = () => !!(P.pushUrl && P.mode === 'firebase' && signedIn());
+function remindState() {
+  const r = (S.state && S.state.remind) || {};
+  return { on: r.on === true, hour: Number.isInteger(r.hour) && r.hour >= 0 && r.hour <= 23 ? r.hour : 20 };
+}
+function hourLabel(hr) {
+  try { return new Intl.DateTimeFormat(LOCALE, { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, hr, 0)); } catch (e) { return hr + ':00'; }
+}
+function remindLabel() { const r = remindState(); return r.on ? fmt('Every day at {0}', hourLabel(r.hour)) : 'Off'; }
+function localTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata'; } catch (e) { return 'Asia/Kolkata'; } }
+async function setRemind(on, hour) {
+  if (!remindReady()) return false;
+  if (on && !pushOn()) {
+    if (!(await enableNotify())) return false;
+    if (!pushOn()) { toast("Reminders need notifications that work when Inkcircle is closed, and this browser couldn't set them up."); return false; }
+  }
+  const r = await pushCall('/remind', on ? { on: true, hour, minute: 0, tz: localTz(), lang: LANG, done: dailyDone() ? istDay() : '', streak: dailyStreak() } : { on: false });
+  if (!r || r.ok !== true || (on && r.available === false)) { toast("The reminder couldn't be saved. Try again in a moment."); return false; }
+  patchState({ remind: { on, hour: on ? hour : remindState().hour } });
+  toast(on ? fmt("Done. You'll get the day's prompt at {0} on days you haven't written.", hourLabel(hour)) : 'Daily reminder turned off.');
+  return true;
+}
+function remindDone(day, streak) {
+  if (remindReady() && remindState().on) pushCall('/done', { day, streak });
+}
+// On the daily page, under your piece: the best moment to offer it.
+function remindRow() {
+  if (!remindReady()) return null;
+  const st = notifyState(), r = remindState();
+  if (st === 'unsupported') return null;
+  if (st === 'ios') return h('div', { class: 'dp-rem' }, icon('bell'), h('span', { class: 'grow small', text: 'Add Inkcircle to your Home Screen to get a daily reminder.' }), btn('How to add it', () => installApp(), 'small ghost'));
+  if (st === 'blocked' && !r.on) return h('div', { class: 'dp-rem' }, icon('bell'), h('span', { class: 'grow small muted', text: "Notifications are blocked for this site, so reminders can't reach you." }));
+  const sel = h('select', { class: 'dp-rem-sel', 'aria-label': 'Reminder time', onChange: () => { if (remindState().on) setRemind(true, Number(sel.value)); } },
+    REMIND_HOURS.map(x => h('option', { value: String(x), text: hourLabel(x), selected: x === r.hour })));
+  return h('div', { class: 'dp-rem' + (r.on ? ' on' : '') }, icon('bell'),
+    h('span', { class: 'grow', text: r.on ? 'Daily reminder at' : 'Remind me to write every day at' }), sel,
+    r.on ? btn('Turn off', () => setRemind(false), 'small ghost') : btn('Turn on', () => setRemind(true, Number(sel.value)), 'small dark'));
+}
+// From Settings.
+function remindSheet() {
+  const r = remindState();
+  let hour = r.hour;
+  const chips = chipGroup(REMIND_HOURS.map(x => [String(x), hourLabel(x)]), String(hour), { onChange: v => { hour = Number(v); } });
+  const s = openSheet({
+    title: 'Daily prompt reminder',
+    sub: "One notification a day with the day's prompt. Days you've already written are skipped.",
+    body: group('Time', chips),
+    actions: [
+      r.on ? btn('Turn off', async () => { if (await setRemind(false)) s.close(); }, 'ghost') : null,
+      btn(r.on ? 'Save' : 'Turn on', async () => { if (await setRemind(true, hour)) s.close(); }, 'primary'),
+    ],
+  });
+}
 
 // ---------- Write ----------
 Views.write = {
